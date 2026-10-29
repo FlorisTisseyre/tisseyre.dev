@@ -10,7 +10,7 @@ On 9 September, at 17:28, after a build had broken and I had asked for the cause
 
 > By the way, how do we easily draw the lessons of a Claude session to improve the system continuously?
 
-Five minutes later I had a skill for it, a retrospective at the end of a session. Its first rule: no event, no lesson; never invent one. At 17:54, in another window: "It's a bit of a mess in my skills and instructions." I wanted all of it in a repository of my own, "so I keep version history and lose nothing if the computer crashes".
+Five minutes later I had a skill for it, a retrospective at the end of a session, whose first rule is: no event, no lesson; never invent one. At 17:54, in another window: "It's a bit of a mess in my skills and instructions." I wanted all of it in a repository of my own, "so I keep version history and lose nothing if the computer crashes".
 
 The next day a real error forced the first real tool. I was cleaning up translations across seven repositories, and at 14:01:
 
@@ -18,7 +18,7 @@ The next day a real error forced the first real tool. I was cleaning up translat
 
 The agent had been telling me, from its memory of the conversation, which commits were still to be pushed. Its memory was wrong. So the answer was a script that asks git, every time, across all my repositories in parallel. Its README states the lesson in one sentence: a summary written earlier in a conversation is never a source of truth. A state is measured, not told.
 
-That night, at 01:26, I gave an agent its first real autonomy: "I'm going to bed and I'd like to give you more autonomy… Before I go, tell me all the next steps, and any questions that would stop you or risk leading you astray." At 05:56 I complained that the summary I expected wasn't there. Later that day I explained what I had meant by caution:
+That night, at 01:26, I gave an agent its first real autonomy: "Before I go, tell me all the next steps, and any questions that would stop you or risk leading you astray." At 05:56 the summary I expected wasn't there. Later that day I explained what I had meant by caution:
 
 > When I recommend caution, it's not so that you ask me before every little change. It's so that you take a scientific approach: meeting a risk or a doubt should lead you to collect facts and evidence, and to set up tests.
 
@@ -54,11 +54,11 @@ At the start of October I was designing how to work with an autonomous agent on 
 
 I asked for "totally crazy" proposals instead. I needed, I wrote, to be able to *feel* when things were drifting, when the risk was too high, or when we could run more in parallel. The agent came back with eight ideas and one claim that stayed with me: agents report badly on themselves, so the signals have to come from measured behaviour, never from what the agent says about itself. It noted, honestly, that it hadn't checked its references.
 
-The next morning I rejected its screens again ("still this feeling of a hyper-complex dashboard") and at 11:02 wrote the closest thing I have to a creed:
+The next morning, after turning down its screens as "a hyper-complex dashboard" once more, I wrote at 11:02 the closest thing I have to a creed:
 
 > Doing without agents in October 2026 is suicide, and thinking autonomous agents will build products from A to Z is just as much. We call on the human for every decision that involves gut feeling, and on the agents for all the operational work. Our mission is to build the system that makes that possible.
 
-The agent's answer began: "I'm dropping my points and my ceilings: it was false precision." By the evening, the unit of work was no longer a bet but a doubt, because, as I put it, I was afraid nobody would take "bet" seriously. A doubt, the agent added, isn't validated. It is lifted.
+The agent's answer began: "I'm dropping my points and my ceilings: it was false precision." By the evening the unit of work was no longer a bet but a doubt. A doubt, the agent added, isn't validated. It is lifted.
 
 * * *
 
@@ -70,7 +70,7 @@ The agent's answer began: "I'm dropping my points and my ceilings: it was false 
 
 Reading diffs in a terminal, I added, was not a viable option for a human. The agent proposed three levels of attention. At 09:25 I pushed back with the idea from two days before: an agent is bad at judging itself, so a declaration by the agent can't be the only mechanism. An independent evaluator should listen to everything and judge on its own. The agent warned that a copy of itself would "take up the same reasoning and the same bias"; the judge needed a fresh context, ideally another model.
 
-By 10:50 it had replayed a first judge on ten of my past commits, at three cents each. Its verdict on its own creation: "the judge doesn't discriminate yet". It hadn't rated a single commit as safe, not even a trivial version bump. At 11:39 I asked to rate the same ten commits blind myself, with the review tool we were building, so the tool would be tested on the way. At 11:57: agreement, three out of ten. Recalibrated, six, which the agent itself called flattering, since it had been tuned on the same ten.
+By 10:50 a first judge had been replayed on ten of my past commits, at three cents each. The agent's verdict on its own creation: "the judge doesn't discriminate yet". It hadn't rated a single commit as safe, not even a trivial version bump. At 11:39 I asked to rate the same ten commits blind myself, with the review tool we were building, so the tool would be tested on the way. At 11:57: agreement, three out of ten. Recalibrated, six, which the agent itself called flattering, since it had been tuned on the same ten.
 
 At 12:09 I changed the question:
 
