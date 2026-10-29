@@ -157,8 +157,8 @@ function ContentFacts() {
   return (
     <Section title={t("Le dépôt d'exercices", "The exercise bank")}>
       <div className="grid grid-cols-2 gap-2">
-        <Stat value="10,957" label={t("exercices, de la 6e à la 3e", "exercises, grades 6–9")} />
-        <Stat value="≈ $45" label={t("pour trois niveaux complets", "for three full grade levels")} />
+        <Stat value={t("10\u202f957", "10,957")} label={t("exercices, de la 6e à la 3e", "exercises, grades 6–9")} />
+        <Stat value={t("≈ 45\u00a0$", "≈ $45")} label={t("pour trois niveaux complets", "for three full grade levels")} />
       </div>
       <p>
         {t(

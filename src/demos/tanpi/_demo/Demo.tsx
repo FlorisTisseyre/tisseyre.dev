@@ -123,7 +123,7 @@ function Welcome({ onTour, onExplore }: { onTour: () => void; onExplore: () => v
         </ul>
         <p className="text-xs leading-relaxed font-bold text-[#5c5a66]">
           {t(
-            "Vrais exercices ; sorties IA enregistrées depuis les vrais prompts (rien ici n'appelle un modèle) ; classe fictive. Le produit est en français : bascule FR quand tu veux.",
+            "Vrais exercices ; sorties IA enregistrées depuis les vrais prompts (rien ici n'appelle un modèle) ; classe fictive. Le produit est en français, comme ici ; bascule en EN quand tu veux.",
             "Real exercises; AI outputs recorded from the real prompts (nothing here calls a model); a fictional class. The real product is in French: switch to FR any time.",
           )}
         </p>
