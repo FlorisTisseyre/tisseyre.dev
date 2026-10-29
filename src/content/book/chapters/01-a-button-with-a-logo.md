@@ -23,7 +23,7 @@ At 01:08 I made the test easier to read and went to bed. The rules were mine, on
 
 On 28 March the screen learned to suggest a message even when it had no name to work with. I wrote the suggestions myself. Thirty of them, in English first, then in French, and the screen picked one at random.
 
-Thirty sentences written by hand, picked at random. Two days later I would ask a machine to write sentences of its own.
+Thirty sentences, written by hand. Two days later I would ask a machine to write its own.
 
 * * *
 
@@ -33,7 +33,7 @@ On 30 March, at 11:05, I committed one file. It held a single line, an SVG: the 
 
 The restaurants we served could read their customers' reviews in a back office and answer them. Answering a review is a small, delicate piece of writing that nobody in a restaurant has time for. At 14:39 the commits say the "generate reply" button was plugged into the code that fetched the reviews. At 14:56: `gpt button as first one`. The button with the logo went to the front of the row.
 
-I was not alone at the keyboard. Those commits carry a colleague's name next to mine, and one of them a second colleague's, which is how I know we were pairing that week. Whose idea the button was, and what prompt sat behind it, the history does not keep. I have a question about it written down at the end of this book.
+I was not alone at the keyboard. Those commits carry a colleague's name next to mine, and one of them a second colleague's, which is how I know we were pairing that week. Whose idea the button was, and what prompt sat behind it, the history does not keep. It is one of the questions this book leaves open.
 
 The next morning, 31 March, I touched it three more times. At 10:04 the reply got a better design. At 10:33 the button got a loading state, because the machine took long enough that a person needed to see it was thinking.
 
@@ -67,7 +67,7 @@ The tree had become a card. Smaller, plainer, scoped. I did not know then that, 
 
 <!-- scene: Folders on a laptop | June–December 2023 | The Alps -->
 
-The rest of 2023 is not in git. It is in the creation dates of folders on my laptop, and I want to be honest about how little a folder's birthday says. It says "not before". It does not say what I thought, or how long I kept the thing.
+The rest of my 2023 with AI is not in git. It is in the creation dates of folders on my laptop, and I want to be honest about how little a folder's birthday says. It says "not before". It does not say what I thought, or how long I kept the thing.
 
 On 13 June a configuration folder for GitHub Copilot appeared: the assistant had been installed in an editor. On 3 November a Hugging Face cache appeared, which means I had downloaded a model to run on my own machine. On 17 November Cursor was launched for the first time. Four days later, on 21 November, it opened its own tutorial folder, `.cursor-tutor`. Between Christmas and New Year, on 29 December, Ollama arrived, and with it the first models I ran entirely at home, with the network off if I wanted.
 
