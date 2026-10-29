@@ -43,6 +43,10 @@
       {
         "chapter": "08-a-badge-that-breaks",
         "text": "builds for real users, bets against teenagers, and loses the bet"
+      },
+      {
+        "chapter": "09-the-bottleneck-is-me",
+        "text": "becomes the bottleneck, builds a judge, and refuses to be the agents' police"
       }
     ],
     "links": [
@@ -108,6 +112,10 @@
       {
         "chapter": "08-a-badge-that-breaks",
         "text": "works a whole night alone, then is handed production"
+      },
+      {
+        "chapter": "09-the-bottleneck-is-me",
+        "text": "empties a quota in nine minutes, derails on a quarterly goal, and is made to prove its work"
       }
     ]
   },
@@ -191,6 +199,65 @@
       {
         "chapter": "08-a-badge-that-breaks",
         "text": "say a badge that breaks without consequence means nothing"
+      }
+    ]
+  },
+  {
+    "slug": "judge",
+    "name": "The judge",
+    "aliases": [
+      "the judge",
+      "a judge",
+      "judge"
+    ],
+    "role": "an independent model that reviews every agent commit, without the author's context",
+    "summary": "Born on 5 October 2026 because the commits were piling up waiting for me. It does not ask me questions; it asks the agents for evidence.",
+    "evolution": "From a first replay that agreed with me three times out of ten to the judge before the judge.",
+    "traits": "Cautious, then demanding. Holds commits it cannot verify, including the deletion of a rival.",
+    "links": [
+      {
+        "slug": "agents",
+        "text": "the agents it makes prove their work"
+      },
+      {
+        "slug": "narrator",
+        "text": "the engineer who only judges after it"
+      }
+    ],
+    "arc": [
+      {
+        "chapter": "09-the-bottleneck-is-me",
+        "text": "is built in five hours, calibrated against my own blind ratings"
+      }
+    ]
+  },
+  {
+    "slug": "jarvis",
+    "name": "Jarvis",
+    "aliases": [
+      "Jarvis",
+      "the system",
+      "my tooling",
+      "the repository"
+    ],
+    "role": "the system I built above my agents, first a repository of scripts",
+    "summary": "A personal tooling repository created on 15 September 2026, renamed Jarvis a month later: command lines, mods, a daemon, a view of every agent.",
+    "evolution": "From a folder of frugal scripts to a layer above the agents whose only goal is my mental load.",
+    "traits": "Deterministic first. Measures states instead of remembering them.",
+    "links": [
+      {
+        "slug": "narrator",
+        "text": "its only user, and its designer"
+      },
+      {
+        "slug": "judge",
+        "text": "its most important part"
+      }
+    ],
+    "arc": [
+      {
+        "chapter": "09-the-bottleneck-is-me",
+        "text": "is born as a repository because \"it's a bit of a mess\""
       }
     ]
   }

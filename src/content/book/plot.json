@@ -182,6 +182,41 @@
       "text": "The class changes the rule: a forgotten badge loses a level.",
       "chapter": "08-a-badge-that-breaks",
       "intensity": 3
+    },
+    {
+      "date": "2026-09-15",
+      "title": "A repository of one's own",
+      "text": "Frugal command lines, meant to be read by an agent.",
+      "chapter": "09-the-bottleneck-is-me",
+      "intensity": 2
+    },
+    {
+      "date": "2026-09-27",
+      "title": "2 min 15, not 4",
+      "text": "A board built by a fresh agent, and my own number corrected.",
+      "chapter": "09-the-bottleneck-is-me",
+      "intensity": 1
+    },
+    {
+      "date": "2026-10-05",
+      "title": "The bottleneck",
+      "text": "Commits pile up waiting for me; agents must prove what they did.",
+      "chapter": "09-the-bottleneck-is-me",
+      "intensity": 3
+    },
+    {
+      "date": "2026-10-08",
+      "title": "The first derailment",
+      "text": "I can't be the agents' police.",
+      "chapter": "09-the-bottleneck-is-me",
+      "intensity": 3
+    },
+    {
+      "date": "2026-10-10",
+      "title": "Delete Popper",
+      "text": "A rigorous reviewer deleted 24 hours and 40 minutes after it was built.",
+      "chapter": "09-the-bottleneck-is-me",
+      "intensity": 2
     }
   ]
 }
