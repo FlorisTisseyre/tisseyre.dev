@@ -1,13 +1,11 @@
-// Shared shape of the MDX collections (case studies, articles).
-// Each MDX file exports `metadata`; `draft: true` shows in dev only.
+import { showUncleared, type Flag } from "./clearance";
 
-/**
- * What must be agreed before a draft can go public:
- * - "employer-contract": built at or alongside the day job (Jarvis's code, the proof-review
- *   case, anything from work), waiting for the employment-contract check;
- * - "user-consent": tanpi, the writing studio, anything about the people they were built for.
- */
-export type Clearance = "employer-contract" | "user-consent";
+// Shared shape of the MDX collections (case studies, articles).
+// Each MDX file exports `metadata`. `draft: true` = unfinished writing, shown in dev and review builds;
+// `clearance` = the agreements it waits for (src/lib/clearance.ts): it publishes once they are all true.
+
+/** An agreement an entry waits for before it can go public (src/lib/clearance.ts). */
+export type Clearance = Flag;
 
 export type EntryMeta = {
   title: string;
@@ -21,7 +19,7 @@ export type EntryMeta = {
   demo?: string;
   /** Reading time or length, free text. */
   length?: string;
-  /** Agreements that block publication; a piece with any stays `draft: true`. */
+  /** Agreements that block publication until their flag is true in src/lib/clearance.ts. */
   clearance?: Clearance[];
 };
 
@@ -30,7 +28,8 @@ export type EntryModule<M extends EntryMeta = EntryMeta> = {
   metadata: M;
 };
 
-const showDrafts = process.env.NODE_ENV !== "production";
+// Drafts show where uncleared work shows: in dev and in SHOW_UNCLEARED=1 review builds.
+const showDrafts = showUncleared();
 
 export async function listEntries<M extends EntryMeta>(
   slugs: readonly string[],

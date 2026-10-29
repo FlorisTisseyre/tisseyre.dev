@@ -2,7 +2,17 @@ import Link from "next/link";
 import { ArrowRight } from "./icons";
 import { formatDate, type EntryMeta } from "@/lib/content";
 
-type Entry = EntryMeta & { slug: string };
+/** heldBy: agreements still missing, shown only where uncleared work shows (dev, review builds). */
+type Entry = EntryMeta & { slug: string; heldBy?: string[] };
+
+/** Review builds only: the entry is not public until these flags are true (src/lib/clearance.ts). */
+export function HeldBy({ flags }: { flags: string[] }) {
+  return (
+    <span className="ml-2 text-accent" title="Shown in dev and review builds only">
+      · held: {flags.join(", ")}
+    </span>
+  );
+}
 
 /** Editorial list of MDX entries (case studies or articles). */
 export function EntryList({ entries, base }: { entries: Entry[]; base: "/work" | "/writing" }) {
@@ -17,6 +27,7 @@ export function EntryList({ entries, base }: { entries: Entry[]; base: "/work" |
             <div className="label md:col-span-3 md:pt-2">
               <time dateTime={e.date}>{formatDate(e.date)}</time>
               {e.draft && <span className="ml-2 text-accent">· draft</span>}
+              {e.heldBy?.length ? <HeldBy flags={e.heldBy} /> : null}
               {e.kicker && <div className="mt-1 hidden md:block">{e.kicker}</div>}
             </div>
             <div className="md:col-span-8">

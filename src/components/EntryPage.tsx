@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { HeldBy } from "./EntryList";
 import { ArrowLeft, ArrowRight } from "./icons";
 import { formatDate, type EntryMeta } from "@/lib/content";
 
@@ -7,9 +8,11 @@ import { formatDate, type EntryMeta } from "@/lib/content";
 export function EntryPage({
   meta,
   back,
+  heldBy,
   children,
 }: {
   meta: EntryMeta;
+  heldBy?: string[];
   back: { href: string; label: string };
   children: ReactNode;
 }) {
@@ -24,6 +27,7 @@ export function EntryPage({
             <time dateTime={meta.date}>{formatDate(meta.date)}</time>
             {meta.length && <span> · {meta.length}</span>}
             {meta.draft && <span className="text-accent"> · draft</span>}
+            {heldBy?.length ? <HeldBy flags={heldBy} /> : null}
             {meta.kicker && <div className="mt-1">{meta.kicker}</div>}
           </div>
           <div className="md:col-span-9">

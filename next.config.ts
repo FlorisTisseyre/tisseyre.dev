@@ -1,6 +1,6 @@
 import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
-import { unclearedDemos } from "./src/lib/clearance";
+import { unclearedPaths } from "./src/lib/clearance";
 
 const nextConfig: NextConfig = {
   pageExtensions: ["ts", "tsx", "md", "mdx"],
@@ -15,10 +15,10 @@ const nextConfig: NextConfig = {
     ];
   },
   async rewrites() {
-    // An uncleared demo's static files (public/demos/<slug>/…) 404 like its page (src/lib/clearance.ts).
+    // Uncleared demos (page and public/demos/<slug>/ files) and their pages' images 404 (src/lib/clearance.ts).
     return {
-      beforeFiles: unclearedDemos().map((slug) => ({
-        source: `/demos/${slug}/:path*`,
+      beforeFiles: unclearedPaths().map((path) => ({
+        source: `${path}/:file*`,
         destination: "/uncleared",
       })),
       afterFiles: [],

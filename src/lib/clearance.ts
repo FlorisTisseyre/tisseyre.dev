@@ -55,17 +55,97 @@ export const receiptGates = {
   "atelier-build": "user-consent",
   career: null,
   "arcelor-it": null,
+  "jarvis-text-volume": "employer-contract",
+  "jarvis-bottleneck": "employer-contract",
+  "jarvis-gap": "employer-contract",
+  "jarvis-daemon": "employer-contract",
+  "jarvis-brain": "employer-contract",
+  "jarvis-bridge": "employer-contract",
+  "jarvis-board": "employer-contract",
+  "jarvis-state-file": "employer-contract",
+  "jarvis-sdk-plan-b": "employer-contract",
+  "jarvis-demo-data": "employer-contract",
+  "combine-gunpowder": "employer-contract",
+  "combine-corrections": "employer-contract",
+  "combine-pinned": "employer-contract",
+  "combine-docs-vs-code": "employer-contract",
+  "combine-orca-trial": "employer-contract",
+  "combine-multirepo-gap": "employer-contract",
+  "combine-taken": "employer-contract",
+  "combine-fold-measured": "employer-contract",
+  "combine-refused": "employer-contract",
+  "method-crafting": null,
+  "revue-design": "employer-contract",
+  "revue-catalogue": "employer-contract",
+  "revue-loop": "employer-contract",
+  "revue-replay": "employer-contract",
+  "revue-lesson": "employer-contract",
+  "revue-deps": "employer-contract",
+  "revue-push-gate": "employer-contract",
+  "revue-limits": "employer-contract",
+  "revue-orca": "employer-contract",
+  "revue-trust-research": null,
+  "proof-pin-detail": "employer-contract",
+  "proof-one-commit": "employer-contract",
+  "det-formula": "employer-contract",
+  "det-ktlo-cycle": "employer-contract",
+  "det-ktlo-sessions": "employer-contract",
+  "det-adapters-range": "employer-contract",
+  "det-maps": "employer-contract",
+  "det-quota": "employer-contract",
+  "tanpi-problem": "user-consent",
+  "tanpi-research": "user-consent",
+  "tanpi-rules": "user-consent",
+  "tanpi-badge-rule": "user-consent",
+  "tanpi-interests": "user-consent",
+  "tanpi-harness": "user-consent",
+  "tanpi-grader-origin": "user-consent",
+  "tanpi-models": "user-consent",
+  "tanpi-autogen-incident": "user-consent",
+  "tanpi-appreciation": "user-consent",
+  "tanpi-outage": "user-consent",
+  "tanpi-latency": "user-consent",
+  "tanpi-agent-rules": "user-consent",
+  "atelier-brief": "user-consent",
+  "atelier-pivot": "user-consent",
+  "atelier-engine": "user-consent",
+  "atelier-v1-archived": "user-consent",
+  "atelier-peak": "user-consent",
+  "atelier-log": "user-consent",
+  "atelier-pdf": "user-consent",
+  "ti-note": "user-consent",
+  "ti-board": "employer-contract",
+  "tanpi-content-tests": "user-consent",
+  "tanpi-teacher-views": "user-consent",
+  "tanpi-stack": "user-consent",
+  "atelier-mechanics": "user-consent",
+  "turns-volume": "employer-contract",
+  "turns-decisions": "employer-contract",
+  "turns-complaints": "employer-contract",
+  "market-fold": "employer-contract",
+  "cards-catalog": "employer-contract",
+  "anthropic-autonomy": null,
+  "genui-speed": null,
+  "convention-adoption": "employer-contract",
+  "popper-killed": "employer-contract",
+  "prodfix-rollback": "employer-contract",
+  "receipt-format": null,
+  "receipt-build-check": null,
 } satisfies Record<ProofId, Gate>;
 
 /**
- * Case studies and articles, by "cases/<slug>" or "articles/<slug>". An entry is also held back
- * when its demo or any receipt it cites is (see src/lib/published.ts), so list here only what
- * those don't already say.
+ * Case studies and articles, by "cases/<slug>" or "articles/<slug>". An entry is also held back by
+ * the flags in its own `clearance` metadata, its demo, and any receipt it cites (src/lib/published.ts),
+ * so list here only what those don't already say.
  */
-export const entryGates: Record<string, Gate> = {
-  "cases/jarvis": "employer-contract",
-  "cases/tanpi": "user-consent",
-  "cases/atelier": "user-consent",
+export const entryGates: Record<string, Gate> = {};
+
+/** Files under public/ that only uncleared pages use: answer 404 with their pages. */
+export const assetGates: Record<string, Flag> = {
+  "/images/cases/jarvis": "employer-contract",
+  "/images/cases/tanpi": "user-consent",
+  "/images/cases/atelier": "user-consent",
+  "/images/writing/show-dont-write": "employer-contract",
 };
 
 export type DemoSlug = keyof typeof demoGates;
@@ -79,13 +159,19 @@ export function isCleared(gate: Gate | undefined) {
   return !gate || clearance[gate] || showUncleared();
 }
 
+/** Flags among these that are still closed (whatever this build shows): for "not public yet" marks. */
+export const closedFlags = (gates: (Gate | undefined)[]) =>
+  [...new Set(gates.filter((g): g is Flag => !!g && !clearance[g]))];
+
 export const demoCleared = (slug: string) => isCleared(demoGates[slug as DemoSlug]);
 
 /** Ad-hoc receipts (no id) belong to their entry, which is gated as a whole. */
 export const receiptCleared = (id: string | undefined) =>
   !id || isCleared(receiptGates[id as ProofId]);
 
-/** Demo slugs a production build must answer 404 for, files included. */
-export function unclearedDemos() {
-  return (Object.keys(demoGates) as DemoSlug[]).filter((slug) => !demoCleared(slug));
+/** Path prefixes a production build must answer 404 for: uncleared demos (page and files) and assets. */
+export function unclearedPaths() {
+  const demos = (Object.keys(demoGates) as DemoSlug[]).filter((slug) => !demoCleared(slug)).map((slug) => `/demos/${slug}`);
+  const assets = Object.entries(assetGates).filter(([, flag]) => !isCleared(flag)).map(([path]) => path);
+  return [...demos, ...assets];
 }

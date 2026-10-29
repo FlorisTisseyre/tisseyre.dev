@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { EntryPage } from "@/components/EntryPage";
 import { Shell } from "@/components/Shell";
 import { loadCase } from "@/lib/cases";
-import { publishedCases } from "@/lib/published";
+import { heldBy, publishedCases } from "@/lib/published";
 
 export const dynamicParams = false;
 
@@ -27,7 +27,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
   const { default: Content, metadata } = await loadCase(slug);
   return (
     <Shell>
-      <EntryPage meta={metadata} back={{ href: "/work", label: "All work" }}>
+      <EntryPage meta={metadata} heldBy={heldBy("cases", { ...metadata, slug })} back={{ href: "/work", label: "All work" }}>
         <Content />
       </EntryPage>
     </Shell>
