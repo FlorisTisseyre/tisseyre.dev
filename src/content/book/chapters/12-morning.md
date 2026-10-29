@@ -14,6 +14,8 @@ At 05:18 the agent I had given the site to launched eight others. Three read the
 
 Then another agent was given the book. It sent four more readers through my sessions, one per season, with instructions to bring back exact words and exact times, to translate without changing the meaning, and to stop at anything private. It wrote the chapters, the prologue last. It committed each one when it was drafted, and again each time it changed something, with a message saying why. You can read those messages in the history of this studio, and replay, on the right, what it told me about its choices.
 
+There are also things it chose not to write, and they say as much about the method as what it kept. My employer is never named, nor its customers, nor any colleague. No business figure appears. No student is named or quoted on their own; the school isn't either. Nothing of my wife's manuscript is in here, not a title, not a character. A key I once pasted in clear into a prompt is, of course, nowhere. The readers were told to stop at anything private, and the writer checked every chapter against a list of names before each commit.
+
 It got things wrong and corrected them. My question about what a fix cost came twenty-one seconds *before* `/cost`, not after. "Still the same errors" was typed three times, not twice. The delivery PIN was caught on the 26th, not the 27th. Each correction came from going back to the source, not from remembering it better.
 
 * * *
