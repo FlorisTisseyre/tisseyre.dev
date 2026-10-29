@@ -15,13 +15,7 @@ import { Sommaire } from "./Sommaire";
 import { StoreProvider, useAtelier, type Section } from "./store";
 import { Tour, useTour } from "./Tour";
 
-const SECTIONS: { id: Section; label: string }[] = [
-  { id: "book", label: "Book" },
-  { id: "characters", label: "Characters" },
-  { id: "plot", label: "Plot" },
-  { id: "history", label: "History" },
-];
-const ASIDE: Partial<Record<Section, string>> = { book: "Contents", characters: "Characters", history: "Versions" };
+const SECTIONS: Section[] = ["book", "characters", "plot", "history"];
 
 function useStored<T extends string>(key: string, initial: T, valid: (v: string) => v is T): [T, (v: T) => void] {
   const [value, setValue] = useState<T>(initial);
@@ -47,18 +41,19 @@ const isTheme = (v: string): v is "dark" | "light" => v === "dark" || v === "lig
 
 /** The right panel, resizable by its left edge like the real one (width kept in this browser). */
 function Dock({ children, hidden }: { children: React.ReactNode; hidden: boolean }) {
+  const { t } = useAtelier();
   const [width, setWidth] = useState(372);
   const drag = useRef<{ x: number; w: number } | null>(null);
   const clamp = (w: number) => Math.min(Math.max(300, Math.round(w)), Math.max(300, Math.min(620, window.innerWidth * 0.45)));
   return (
-    <aside aria-label="Conversation" data-tour="conversation" className={`relative shrink-0 flex-col border-l border-(--line) ${hidden ? "hidden" : "hidden xl:flex"}`} style={{ width }}>
+    <aside aria-label={t.conversation} data-tour="conversation" className={`relative shrink-0 flex-col border-l border-(--line) ${hidden ? "hidden" : "hidden xl:flex"}`} style={{ width }}>
       <div
         role="separator"
         aria-orientation="vertical"
-        aria-label="Width of the conversation panel"
+        aria-label={t.panelWidth}
         aria-valuenow={width}
         tabIndex={0}
-        title="Drag to resize · double-click: original width"
+        title={t.panelDrag}
         className="absolute inset-y-0 -left-1 z-20 w-2 cursor-col-resize touch-none outline-none hover:bg-(--accent)/30 focus-visible:bg-(--accent)/40"
         onPointerDown={(e) => {
           e.preventDefault();
@@ -79,6 +74,7 @@ function Dock({ children, hidden }: { children: React.ReactNode; hidden: boolean
 }
 
 function Drawer({ side, open, onClose, label, children }: { side: "left" | "right"; open: boolean; onClose: () => void; label: string; children: React.ReactNode }) {
+  const { t } = useAtelier();
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -88,7 +84,7 @@ function Drawer({ side, open, onClose, label, children }: { side: "left" | "righ
   if (!open) return null;
   return (
     <div className="absolute inset-0 z-40" role="dialog" aria-label={label}>
-      <button type="button" aria-label="Close" className="absolute inset-0 bg-black/45" onClick={onClose} />
+      <button type="button" aria-label={t.close} className="absolute inset-0 bg-black/45" onClick={onClose} />
       <div className={`rise absolute inset-y-0 flex flex-col bg-(--bg) shadow-2xl ${side === "left" ? "left-0 w-[min(320px,88vw)] border-r" : "right-0 w-[min(420px,100vw)] border-l"} border-(--line)`}>
         {children}
       </div>
@@ -98,7 +94,8 @@ function Drawer({ side, open, onClose, label, children }: { side: "left" | "righ
 
 function Shell() {
   const s = useAtelier();
-  const { data, section, setSection, bookView, position, texts, pending } = s;
+  const { data, section, setSection, bookView, position, texts, pending, t } = s;
+  const asideName = t.aside[section];
   const [theme, setTheme] = useStored("atl-theme", "dark", isTheme);
   const [query, setQuery] = useState("");
   const [left, setLeft] = useState(false);
@@ -135,10 +132,10 @@ function Shell() {
   const crumb =
     section === "book"
       ? bookView.kind === "review"
-        ? `Review · ${s.num[bookView.chapter]}. ${texts[bookView.chapter].title}`
+        ? `${t.crumbReview} · ${s.num[bookView.chapter]}. ${texts[bookView.chapter].title}`
         : `${s.num[position.chapter] ?? ""}. ${texts[position.chapter]?.title ?? ""}${position.scene ? ` · ${position.scene}` : ""}`
       : section === "history"
-        ? (version?.title ?? "History")
+        ? (version?.title ?? t.sections.history)
         : section === "characters"
           ? (data.characters.find((c) => c.slug === s.character)?.name ?? "")
           : `${s.num[s.plotChapter]}. ${texts[s.plotChapter]?.title ?? ""}`;
@@ -158,17 +155,17 @@ function Shell() {
         <button type="button" onClick={() => s.goToChapter(position.chapter)} className="shrink-0 font-semibold tracking-tight max-sm:hidden" title={data.book.title}>
           Atelier
         </button>
-        <nav className="flex min-w-0 gap-0.5 overflow-x-auto max-md:text-[13px]" aria-label="Sections">
-          {SECTIONS.map((l) => (
+        <nav className="flex min-w-0 gap-0.5 overflow-x-auto max-md:text-[13px]" aria-label={t.sectionsLabel}>
+          {SECTIONS.map((id) => (
             <button
-              key={l.id}
+              key={id}
               type="button"
-              data-tour={l.id === "history" ? "history-tab" : undefined}
-              onClick={() => (l.id === "book" ? s.goToChapter(position.chapter) : setSection(l.id))}
-              aria-current={l.id === section ? "page" : undefined}
-              className={`shrink-0 rounded-md px-2.5 py-1 max-md:px-2 ${l.id === section ? "bg-(--raised) text-(--ink)" : "text-(--muted) hover:text-(--ink)"}`}
+              data-tour={id === "history" ? "history-tab" : undefined}
+              onClick={() => (id === "book" ? s.goToChapter(position.chapter) : setSection(id))}
+              aria-current={id === section ? "page" : undefined}
+              className={`shrink-0 rounded-md px-2.5 py-1 max-md:px-2 ${id === section ? "bg-(--raised) text-(--ink)" : "text-(--muted) hover:text-(--ink)"}`}
             >
-              {l.label}
+              {t.sections[id]}
             </button>
           ))}
         </nav>
@@ -179,17 +176,24 @@ function Shell() {
         <div className="ml-auto flex shrink-0 items-center gap-1">
           {data.book.placeholder ? (
             <span className="max-xl:hidden">
-              <Badge tone="warn" title="The real book is being written: these pages hold its place">
-                Placeholder book
+              <Badge tone="warn" title={t.placeholderTitle}>
+                {t.placeholder}
+              </Badge>
+            </span>
+          ) : null}
+          {data.lang !== s.lang ? (
+            <span className="max-md:hidden">
+              <Badge tone="muted" title={t.fallbackTitle}>
+                {t.fallback}
               </Badge>
             </span>
           ) : null}
           {touched ? (
-            <button type="button" onClick={s.reset} className="flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs text-(--muted) hover:bg-(--surface) hover:text-(--ink)" title="Put the book back as it was published">
-              <Icon name="reset" /> <span className="max-md:hidden">Reset</span>
+            <button type="button" onClick={s.reset} className="flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs text-(--muted) hover:bg-(--surface) hover:text-(--ink)" title={t.resetTitle}>
+              <Icon name="reset" /> <span className="max-md:hidden">{t.reset}</span>
             </button>
           ) : null}
-          <button type="button" onClick={tour.start} className="rounded-md p-1.5 max-sm:hidden text-(--muted) hover:bg-(--surface) hover:text-(--ink)" aria-label="Show the intro again" title="Show the intro again">
+          <button type="button" onClick={tour.start} className="rounded-md p-1.5 max-sm:hidden text-(--muted) hover:bg-(--surface) hover:text-(--ink)" aria-label={t.intro} title={t.intro}>
             <Icon name="help" />
           </button>
           <button
@@ -198,8 +202,8 @@ function Shell() {
             onClick={() => setChat(window.matchMedia("(min-width: 1280px)").matches ? !docked : true)}
             aria-pressed={docked}
             className="flex items-center gap-1.5 rounded-md p-1.5 text-(--muted) hover:bg-(--surface) hover:text-(--ink)"
-            title="Conversation"
-            aria-label="Conversation"
+            title={t.conversation}
+            aria-label={t.conversation}
           >
             <Icon name={"chat"} className="xl:hidden" />
             <Icon name="panel" className="max-xl:hidden" />
@@ -209,7 +213,7 @@ function Shell() {
             type="button"
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
             className="rounded-md p-1.5 text-(--muted) hover:bg-(--surface) hover:text-(--ink)"
-            aria-label={theme === "dark" ? "Switch to light" : "Switch to dark"}
+            aria-label={theme === "dark" ? t.toLight : t.toDark}
           >
             <Icon name={theme === "dark" ? "moon" : "sun"} />
           </button>
@@ -219,7 +223,7 @@ function Shell() {
       {aside ? (
         <div className="flex h-10 shrink-0 items-center gap-2 border-b border-(--line) px-3 text-[13px] lg:hidden">
           <button type="button" onClick={() => setLeft(true)} className="flex items-center gap-1.5 rounded-md px-1.5 py-1 text-(--muted) hover:text-(--ink)" data-tour="contents-button">
-            <Icon name="menu" /> {ASIDE[section]}
+            <Icon name="menu" /> {asideName}
           </button>
           <span className="min-w-0 truncate text-(--faint)">{crumb}</span>
         </div>
@@ -253,17 +257,17 @@ function Shell() {
         <Dock hidden={!docked}>{conversation}</Dock>
       </div>
 
-      <Drawer side="left" open={left} onClose={() => setLeft(false)} label={ASIDE[section] ?? "List"}>
+      <Drawer side="left" open={left} onClose={() => setLeft(false)} label={asideName ?? t.list}>
         <div className="flex h-11 shrink-0 items-center justify-between border-b border-(--line) px-4 text-xs font-medium text-(--faint)">
-          {ASIDE[section]}
-          <button type="button" onClick={() => setLeft(false)} aria-label="Close" className="text-(--muted) hover:text-(--ink)">
+          {asideName}
+          <button type="button" onClick={() => setLeft(false)} aria-label={t.close} className="text-(--muted) hover:text-(--ink)">
             <Icon name="close" />
           </button>
         </div>
         <div className="scroll min-h-0 flex-1 overflow-y-auto p-4">{aside}</div>
       </Drawer>
       <div className="xl:hidden">
-        <Drawer side="right" open={chat === true} onClose={() => setChat(null)} label="Conversation">
+        <Drawer side="right" open={chat === true} onClose={() => setChat(null)} label={t.conversation}>
           <Conversation onClose={() => setChat(null)} />
         </Drawer>
       </div>
@@ -283,10 +287,10 @@ function Shell() {
   );
 }
 
-/** `lang`: the page's language, for the studio's own UI and book when they exist in French (English for now). */
-export function Atelier({ data }: { data: BookData; lang?: Lang }) {
+/** `lang`: the page's language, for the studio's own words; the book is in `data.lang` (the same once translated). */
+export function Atelier({ data, lang }: { data: BookData; lang: Lang }) {
   return (
-    <StoreProvider data={data}>
+    <StoreProvider data={data} lang={lang}>
       <Shell />
     </StoreProvider>
   );

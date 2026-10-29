@@ -10,7 +10,7 @@ tisseyre.dev is written in French; English is derived. You translate every unit 
 
 ## Rules
 
-- **Never edit a French file** (`src/i18n/fr.ts`, `src/content/**/fr.mdx`, `src/content/receipts/*/fr.ts`), even to fix a typo. Something wrong in the French: say it in your last line.
+- **Never edit a French file** (`src/i18n/fr.ts`, `src/content/**/fr.mdx`, `src/content/receipts/*/fr.ts`, `src/content/book/fr/**`), even to fix a typo. Something wrong in the French: say it in your last line.
 - **Translate the French as committed at REV**, never the working tree: Floris may be writing French right now. REV is the commit your prompt gives; by hand, `REV=$(git rev-parse HEAD)` once at the start. Use `--rev $REV` for every status and lock; never `--rev HEAD` again later (HEAD can move while you work, and its new French is the next round's).
 - **Stay on the branch.** No push, checkout, switch, reset, rebase, stash, merge, pull. `echo $TISSEYRE_TRANSLATE_BRANCH` (when set) is where you commit.
 - **One run translates everything behind.** No partial commit, no question: nobody will answer.
@@ -52,6 +52,11 @@ States you act on (the others, `ok` and `source-missing`, are not yours):
 **`ui:<key.path>`**: one string of `src/i18n/fr.ts` → the same key path in `src/i18n/en.ts` (array items by index: `cv.jobs.0.bullets.2`). Missing key: add it at the same place as in `fr.ts`. Keep the markup: `*emphasis*`, `[label](href)` (translate the label only), `{slot}` names untouched. Orphan: remove the key from `en.ts` (if `yarn typecheck` then fails, code still uses it: keep the key, say it in your last line).
 
 **`receipt:<id>`**: the block `<id>` of `src/content/receipts/<topic>/fr.ts` → the same block in that topic's `en.ts`, same fields (`claim`, `chip`, `source`, `method`, `ref`, `access`). In `ref`, translate only the words; commit hashes, paths, file names, tool names stay. Facts (`facts.ts`: dates, strength, links) are not yours.
+
+**`book/chapters/<id>`, `book/<name>`**: the book of the atelier demo, `src/content/book/fr/<file>` → `src/content/book/en/<file>` (contract: `src/content/book/README.md`). Same rules as an entry (whole file, `git show $REV:<fr path>`, stale: `git diff <at> $REV -- <fr path>` and edit only the matching passages).
+- A chapter (`chapters/NN-slug.md`) is a literary text: translate it as one, paragraph for paragraph (same paragraphs, scene markers `<!-- scene: title | date | place -->`, `* * *`, quotes, in the same order). Front matter: translate `title`, `period`, `summary`; keys and quoting stay. Floris's quoted prompts are French originals: translate them, nothing says "translated" on the page. Commit messages, code and log lines quoted in English stay as they are. English dates and times as the existing English chapters: `29 October 2026`, `02:47`.
+- JSON (`book`, `characters`, `plot`, `proposals`, `dialogue`): translate the human text (`title`, `subtitle`, `epigraph`, `name`, `role`, `summary`, `evolution`, `traits`, `text`, `rationale`, `before`, `after`…), never a key, `id`, `slug`, `chapter`, `date`, `turn`, `intensity`, `portrait`. `historyFrom` belongs to each language's own history: leave the English one as it is. `aliases` are the words the English text really uses for the character (presence is counted from them). A proposal's `before` must stay an exact substring of the English chapter, and `after` its English counterpart.
+- After `yarn i18n:commit`, when a chapter was translated: `node src/content/book/build-history.mjs && yarn i18n:commit "book history"` (it commits both histories as `chore(book): history`, so the History view shows the new versions).
 
 Never translate code: inline `code`, commands, paths, ids, component and prop names, product and tool names (Claude Code, Jarvis, tanpi, Atelier, Next.js).
 

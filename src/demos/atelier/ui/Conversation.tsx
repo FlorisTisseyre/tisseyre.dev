@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { formatDate, formatDuration, plural } from "../lib/format";
+import { formatDate, formatDuration } from "../lib/format";
 import type { Turn, Version } from "../lib/types";
 import { button, Icon } from "./common";
 import { Inline } from "./Sheet";
@@ -23,31 +23,32 @@ function Paragraphs({ text, words }: { text: string; words?: number }) {
 /** « Undo this change », compact, under the message that made it. */
 function UndoInline({ v }: { v: Version }) {
   const s = useAtelier();
+  const { t } = s;
   const [preview, setPreview] = useState<RevertPreview | null>(null);
   if (!preview)
     return (
       <button className="text-xs text-(--muted) underline-offset-2 hover:text-(--ink) hover:underline" onClick={() => setPreview(s.previewRevert(v.id))}>
-        Undo this change
+        {t.undoThis}
       </button>
     );
   if (!preview.ok)
     return (
       <p className="mt-1 rounded-md bg-(--warn-soft) px-2.5 py-2 text-xs text-(--warn)">
-        {preview.reason === "added" ? "This change created the chapters: the showroom keeps them." : "A more recent change touched the same passages: undo it first, from the History."}{" "}
+        {preview.reason === "added" ? t.undoAdded : t.undoConflict}{" "}
         <button className="underline" onClick={() => setPreview(null)}>
-          Close
+          {t.close}
         </button>
       </p>
     );
   return (
     <div className="rise mt-1.5 rounded-md border border-(--line) bg-(--bg) p-2.5 text-xs">
-      <p className="text-(--muted)">Undo this change? Later changes are kept.</p>
+      <p className="text-(--muted)">{t.undoQuestion}</p>
       <div className="mt-2 flex gap-2">
         <button className="rounded px-2 py-1 text-(--muted) hover:text-(--ink)" onClick={() => setPreview(null)}>
-          Keep
+          {t.keep}
         </button>
         <button className="rounded bg-(--accent) px-2 py-1 font-medium text-(--accent-ink)" onClick={() => s.revert(v.id) && setPreview(null)}>
-          Undo the change
+          {t.undoConfirm}
         </button>
       </div>
     </div>
@@ -56,7 +57,7 @@ function UndoInline({ v }: { v: Version }) {
 
 function AgentTurn({ t, words, flash }: { t: Turn; words?: number; flash: boolean }) {
   const s = useAtelier();
-  const { data, decisions, versions, counts, revertedBy } = s;
+  const { data, decisions, versions, counts, revertedBy, t: tr } = s;
   const made = versions.filter((v) => v.dialogue.includes(t.id));
   const mine = (t.proposals ?? []).map((id) => data.proposals.find((p) => p.id === id)!).filter(Boolean);
   const pendingN = mine.filter((p) => (decisions[p.id] ?? "pending") === "pending").length;
@@ -73,7 +74,7 @@ function AgentTurn({ t, words, flash }: { t: Turn; words?: number; flash: boolea
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-(--accent) opacity-60" />
               <span className="relative inline-flex size-1.5 rounded-full bg-(--accent)" />
             </span>
-            <span>answering</span>
+            <span>{tr.answering}</span>
           </>
         ) : t.durationMs ? (
           <span>· {formatDuration(t.durationMs)}</span>
@@ -84,12 +85,12 @@ function AgentTurn({ t, words, flash }: { t: Turn; words?: number; flash: boolea
         <div className="mt-2.5 rounded-lg border border-(--line) px-3 py-2" data-tour="proposals">
           {pendingN ? (
             <button type="button" onClick={() => s.openReview(undefined, mine.find((p) => (decisions[p.id] ?? "pending") === "pending")?.id)} className="text-[13px] font-medium text-(--accent) hover:underline">
-              {plural(pendingN, "change")} to review
+              {tr.toReview(pendingN)}
             </button>
           ) : (
-            <span className="text-[13px] text-(--muted)">Changes sorted</span>
+            <span className="text-[13px] text-(--muted)">{tr.sorted}</span>
           )}
-          {accepted || refused ? <span className="text-xs text-(--faint)"> · {[accepted ? `${accepted} accepted` : "", refused ? `${refused} rejected` : ""].filter(Boolean).join(", ")}</span> : null}
+          {accepted || refused ? <span className="text-xs text-(--faint)"> · {[accepted ? tr.acceptedN(accepted) : "", refused ? tr.rejectedN(refused) : ""].filter(Boolean).join(", ")}</span> : null}
         </div>
       ) : null}
       {!typing
@@ -101,11 +102,11 @@ function AgentTurn({ t, words, flash }: { t: Turn; words?: number; flash: boolea
             return (
               <div key={v.id} className={`mt-2.5 rounded-lg border border-(--line) px-3 py-2 ${undone ? "opacity-60" : ""}`}>
                 <button type="button" onClick={() => s.openVersion(v.id)} className="text-[13px] font-medium text-(--accent) hover:underline">
-                  {added ? plural(v.files.length, "chapter written", "chapters written") : plural(v.files.length, "chapter changed", "chapters changed")}
-                  {added ? null : <span className="font-normal text-(--faint)"> · {plural(n, "change")}</span>}
+                  {added ? tr.chaptersWritten(v.files.length) : tr.chaptersChanged(v.files.length)}
+                  {added ? null : <span className="font-normal text-(--faint)"> · {tr.changes(n)}</span>}
                 </button>
-                {v.local ? <span className="text-xs text-(--faint)"> · accepted by you</span> : null}
-                <div className="mt-1">{undone ? <p className="text-xs text-(--warn)">Change undone</p> : <UndoInline v={v} />}</div>
+                {v.local ? <span className="text-xs text-(--faint)"> · {tr.acceptedByYou}</span> : null}
+                <div className="mt-1">{undone ? <p className="text-xs text-(--warn)">{tr.undone}</p> : <UndoInline v={v} />}</div>
               </div>
             );
           })
@@ -117,7 +118,7 @@ function AgentTurn({ t, words, flash }: { t: Turn; words?: number; flash: boolea
 /** The replay of the dialogue that wrote the book: requests, answers, and what each answer changed. */
 export function Conversation({ onClose }: { onClose?: () => void }) {
   const s = useAtelier();
-  const { data, extraTurns, setExtraTurns, focusTurn, position, section, bookView, texts, pending } = s;
+  const { data, extraTurns, setExtraTurns, focusTurn, position, section, bookView, texts, pending, t: words } = s;
   const turns = useMemo(() => [...data.dialogue, ...extraTurns], [data.dialogue, extraTurns]);
   const [tab, setTab] = useState<"conversation" | "review">("conversation");
   const [replay, setReplay] = useState<{ shown: number; words?: number } | null>(null);
@@ -170,13 +171,13 @@ export function Conversation({ onClose }: { onClose?: () => void }) {
   const context =
     section === "book"
       ? bookView.kind === "review"
-        ? `the changes to “${texts[bookView.chapter].title}”`
-        : `“${texts[position.chapter]?.title ?? ""}”${position.scene ? `, scene “${position.scene}”` : ""}`
+        ? words.ctxReview(texts[bookView.chapter].title)
+        : `${words.quoted(texts[position.chapter]?.title ?? "")}${position.scene ? words.ctxScene(position.scene) : ""}`
       : section === "characters"
-        ? `the sheet of ${data.characters.find((c) => c.slug === s.character)?.name ?? ""}`
+        ? words.ctxSheet(data.characters.find((c) => c.slug === s.character)?.name ?? "")
         : section === "plot"
-          ? `the plot of “${texts[s.plotChapter]?.title ?? ""}”`
-          : `the version “${s.versions.find((v) => v.id === s.version?.id)?.title ?? s.versions[0]?.title ?? ""}”`;
+          ? words.ctxPlot(texts[s.plotChapter]?.title ?? "")
+          : words.ctxVersion(s.versions.find((v) => v.id === s.version?.id)?.title ?? s.versions[0]?.title ?? "");
 
   const send = () => {
     const text = draft.trim();
@@ -189,14 +190,14 @@ export function Conversation({ onClose }: { onClose?: () => void }) {
         id: `echo-${x.length}`,
         who: "agent",
         date: now,
-        text: `This is a replay: in the showroom, the agent isn’t connected. In the real atelier, ${data.book.voices.agent} would ${deep ? "take longer to think, then " : ""}answer here, knowing you are looking at ${context}, and any change to the book would appear in the pages for you to accept or reject.`,
+        text: words.echo(data.book.voices.agent, deep, context),
       },
     ]);
     setDraft("");
     setDeep(false);
   };
 
-  const label = (t: Turn) => (t.context ? (texts[t.context] ? `“${texts[t.context].title}”` : t.context) : null);
+  const label = (t: Turn) => (t.context ? (texts[t.context] ? words.quoted(texts[t.context].title) : t.context) : null);
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex h-11 shrink-0 items-center gap-4 border-b border-(--line) px-4">
@@ -208,7 +209,7 @@ export function Conversation({ onClose }: { onClose?: () => void }) {
             aria-pressed={tab === id}
             className={`-mb-px flex h-11 items-center gap-1.5 border-b-2 text-xs font-medium ${tab === id ? "border-(--accent) text-(--ink)" : "border-transparent text-(--faint) hover:text-(--ink)"}`}
           >
-            {id === "conversation" ? "Conversation" : "To review"}
+            {id === "conversation" ? words.conversation : words.tabReview}
             {id === "review" && pending.length ? <span className="rounded-full bg-(--accent-soft) px-1.5 text-[11px] tabular-nums text-(--accent)">{pending.length}</span> : null}
           </button>
         ))}
@@ -216,16 +217,16 @@ export function Conversation({ onClose }: { onClose?: () => void }) {
           {tab === "conversation" ? (
             replay ? (
               <button className="text-xs text-(--muted) hover:text-(--ink)" onClick={() => setReplay(null)}>
-                Show all
+                {words.showAll}
               </button>
             ) : (
-              <button className="flex items-center gap-1 text-xs text-(--faint) hover:text-(--ink)" onClick={() => setReplay({ shown: 1, words: 0 })} title="Replay the conversation from the start">
-                <Icon name="play" className="size-3" /> Replay
+              <button className="flex items-center gap-1 text-xs text-(--faint) hover:text-(--ink)" onClick={() => setReplay({ shown: 1, words: 0 })} title={words.replayTitle}>
+                <Icon name="play" className="size-3" /> {words.replay}
               </button>
             )
           ) : null}
           {onClose ? (
-            <button type="button" onClick={onClose} aria-label="Close the conversation" className="ml-2 rounded p-1 text-(--muted) hover:text-(--ink)">
+            <button type="button" onClick={onClose} aria-label={words.closeConversation} className="ml-2 rounded p-1 text-(--muted) hover:text-(--ink)">
               <Icon name="close" />
             </button>
           ) : null}
@@ -235,17 +236,17 @@ export function Conversation({ onClose }: { onClose?: () => void }) {
       {tab === "conversation" ? (
         <div ref={list} className="scroll min-h-0 flex-1 overflow-y-auto px-4 py-4">
           <p className="mb-5 rounded-lg border border-dashed border-(--line) px-3 py-2 text-xs leading-relaxed text-(--faint)">
-            The dialogue that wrote this book, replayed. Each answer that changed the book links to its version.
+            {words.replayIntro}
           </p>
           <ol className="space-y-5">
             {visible.map((t, i) =>
               t.who === "author" ? (
                 <li key={t.id} className={`ml-8 ${replay && i === visible.length - 1 ? "rise" : ""}`} data-turn={t.id}>
                   <p className="mb-1 text-right text-[11px] text-(--faint)">
-                    {data.book.voices.author} · {t.id.startsWith("you-") ? "now" : formatDate(t.date)}
+                    {data.book.voices.author} · {t.id.startsWith("you-") ? words.now : formatDate(t.date, words.locale)}
                   </p>
                   <div className="whitespace-pre-wrap rounded-2xl rounded-br-md bg-(--raised) px-3.5 py-2.5 leading-relaxed">{t.text}</div>
-                  {label(t) ? <p className="mt-1 text-right text-[11px] text-(--faint)">while looking at {label(t)}</p> : null}
+                  {label(t) ? <p className="mt-1 text-right text-[11px] text-(--faint)">{words.lookingAt(label(t) ?? "")}</p> : null}
                 </li>
               ) : (
                 <AgentTurn key={t.id} t={t} words={replay && i === visible.length - 1 ? replay.words : undefined} flash={flash === t.id} />
@@ -258,17 +259,17 @@ export function Conversation({ onClose }: { onClose?: () => void }) {
       )}
 
       <div className="shrink-0 border-t border-(--line) p-3">
-        <p className="mb-1.5 truncate text-[11px] text-(--faint)" title="The agent knows what you are looking at">
-          Under your eyes: <span className="text-(--muted)">{context}</span>
+        <p className="mb-1.5 truncate text-[11px] text-(--faint)" title={words.knowsTitle}>
+          {words.underEyes} <span className="text-(--muted)">{context}</span>
         </p>
         <label htmlFor="atl-message" className="sr-only">
-          Your message
+          {words.yourMessage}
         </label>
         <textarea
           id="atl-message"
           rows={2}
           value={draft}
-          placeholder="Write to the agent (replay: it won’t answer here)"
+          placeholder={words.writePlaceholder}
           onChange={(e) => setDraft(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
@@ -279,19 +280,19 @@ export function Conversation({ onClose }: { onClose?: () => void }) {
           className="block w-full resize-none rounded-lg border border-(--line) bg-(--surface) px-3 py-2.5 leading-relaxed outline-none placeholder:text-(--faint) focus:border-(--accent)"
         />
         <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-          <span className="min-w-0 text-xs text-(--faint) max-sm:hidden">Enter to send · Shift+Enter for a new line</span>
+          <span className="min-w-0 text-xs text-(--faint) max-sm:hidden">{words.sendHint}</span>
           <span className="ml-auto flex items-center gap-2">
             <button
               type="button"
               aria-pressed={deep}
               onClick={() => setDeep(!deep)}
-              title="The agent takes more time to think about this message"
+              title={words.thinkTitle}
               className={`shrink-0 rounded-md border px-2 py-1 text-xs ${deep ? "border-(--accent) text-(--accent)" : "border-(--line) text-(--muted) hover:text-(--ink)"}`}
             >
-              Think harder
+              {words.think}
             </button>
             <button className={button.primary} disabled={!draft.trim()} onClick={send}>
-              Send
+              {words.send}
             </button>
           </span>
         </div>
@@ -303,11 +304,11 @@ export function Conversation({ onClose }: { onClose?: () => void }) {
 /** One queue of what waits for the author: every proposal, its chapter, its reason, its state. */
 function ReviewQueue() {
   const s = useAtelier();
-  const { data, decisions, texts } = s;
-  const state = { pending: "to review", accepted: "accepted", refused: "rejected" } as const;
+  const { data, decisions, texts, t } = s;
+  const state = t.queueState;
   return (
     <div className="scroll min-h-0 flex-1 overflow-y-auto px-4 py-4">
-      <p className="mb-3 text-xs leading-relaxed text-(--faint)">Nothing enters the book without the author. Each change the agent proposes waits here, and in the page.</p>
+      <p className="mb-3 text-xs leading-relaxed text-(--faint)">{t.queueIntro}</p>
       <ol className="space-y-2">
         {data.proposals.map((p) => {
           const d = decisions[p.id] ?? "pending";

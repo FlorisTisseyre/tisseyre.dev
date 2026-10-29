@@ -16,11 +16,11 @@ export function Badge({ children, tone = "accent", title }: { children: React.Re
   );
 }
 
-export function Portrait({ name, src, size }: { name: string; src?: string; size: "sm" | "lg" }) {
+export function Portrait({ name, src, size, label = "Portrait" }: { name: string; src?: string; size: "sm" | "lg"; label?: string }) {
   const box = size === "sm" ? "size-8 rounded-full text-[11px]" : "h-60 w-48 rounded-lg text-5xl max-sm:h-40 max-sm:w-32 max-sm:text-4xl";
   if (src)
     // eslint-disable-next-line @next/next/no-img-element -- portrait from /public, shown as is
-    return <img src={src} alt={size === "lg" ? `Portrait: ${name}` : ""} className={`${box} shrink-0 object-cover`} />;
+    return <img src={src} alt={size === "lg" ? `${label}: ${name}` : ""} className={`${box} shrink-0 object-cover`} />;
   return (
     <span aria-hidden className={`${box} font-book flex shrink-0 items-center justify-center bg-(--raised) text-(--muted)`}>
       {initials(name)}

@@ -2,8 +2,10 @@ import type React from "react";
 import type { Piece } from "../lib/diff";
 import { imageOf, inline, sceneOf, splitParas, type Fragment } from "../lib/markdown";
 import type { BookMeta } from "../lib/types";
+import { useAtelier } from "./store";
 
 function Fragments({ fragments }: { fragments: Fragment[] }) {
+  const { t } = useAtelier();
   return (
     <>
       {fragments.map((f, i) => {
@@ -13,7 +15,7 @@ function Fragments({ fragments }: { fragments: Fragment[] }) {
         if (f.strong) node = <strong>{node}</strong>;
         if (f.kind === "del")
           return (
-            <del key={i} data-change={f.change} aria-label={`before: ${f.text}`}>
+            <del key={i} data-change={f.change} aria-label={`${t.before} ${f.text}`}>
               {node}
             </del>
           );
@@ -134,9 +136,9 @@ export function ChapterSheet({
   );
 }
 
-export function FrontPage({ book }: { book: BookMeta }) {
+export function FrontPage({ book, label }: { book: BookMeta; label: string }) {
   return (
-    <section className="sheet book front" aria-label="Title page" id="front">
+    <section className="sheet book front" aria-label={label} id="front">
       <h1>{book.title}</h1>
       {book.subtitle ? <p className="sub">{book.subtitle}</p> : null}
       <p className="by">{book.author}</p>

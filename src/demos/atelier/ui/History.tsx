@@ -2,13 +2,13 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { diffLine, diffText, type Piece } from "../lib/diff";
-import { formatDate, plural } from "../lib/format";
+import { formatDate, withoutYear } from "../lib/format";
 import type { Version } from "../lib/types";
 import { Badge, button } from "./common";
 import { ChapterSheet } from "./Sheet";
+import type { Strings } from "./strings";
 import { useAtelier, type RevertPreview } from "./store";
 
-const KIND: Record<Version["kind"], string> = { conversation: "Conversation", writing: "Writing", revert: "Revert" };
 const total = (c: Record<string, number> | undefined) => Object.values(c ?? {}).reduce((a, b) => a + b, 0);
 
 /** The selected version: the one asked for, or the most recent. */
@@ -17,22 +17,22 @@ export function useCurrentVersion(): Version | null {
   return versions.find((v) => v.id === version?.id) ?? versions[0] ?? null;
 }
 
-function summary(v: Version, counts: Record<string, number> | undefined) {
+function summary(t: Strings, v: Version, counts: Record<string, number> | undefined) {
   const added = v.files.filter((f) => !f.before).length;
-  if (added === v.files.length) return plural(added, "new chapter");
-  return `${plural(v.files.length, "chapter")} · ${plural(total(counts), "change")}`;
+  if (added === v.files.length) return t.newChapters(added);
+  return t.chaptersChanges(v.files.length, total(counts));
 }
 
 /** Every version of the book, most recent first (left column), as in the real atelier. */
 export function VersionList({ onPick }: { onPick?: () => void }) {
-  const { versions, counts, revertedBy, historyLoaded, historyError, setVersion } = useAtelier();
+  const { versions, counts, revertedBy, historyLoaded, historyError, setVersion, t } = useAtelier();
   const current = useCurrentVersion();
-  if (!historyLoaded && !versions.length) return <p className="px-2 py-4 text-xs text-(--faint)">{historyError ? "The history could not be loaded." : "Reading the history…"}</p>;
+  if (!historyLoaded && !versions.length) return <p className="px-2 py-4 text-xs text-(--faint)">{historyError ? t.historyError : t.historyLoading}</p>;
   return (
-    <nav aria-label="Versions" data-tour="history-list">
+    <nav aria-label={t.versions} data-tour="history-list">
       <p className="mb-2 flex items-baseline justify-between px-1 text-xs font-medium text-(--faint)">
-        <span>{plural(versions.length, "version")}</span>
-        <span className="font-normal">from git</span>
+        <span>{t.versionCount(versions.length)}</span>
+        <span className="font-normal">{t.fromGit}</span>
       </p>
       <ol className="space-y-0.5">
         {versions.map((v) => {
@@ -50,14 +50,14 @@ export function VersionList({ onPick }: { onPick?: () => void }) {
                 className={`block w-full rounded-md px-2.5 py-2 text-left ${on ? "bg-(--surface) text-(--ink) shadow-sm" : "text-(--muted) hover:text-(--ink)"}`}
               >
                 <span className="flex items-center gap-2 text-xs text-(--faint)">
-                  <span>{KIND[v.kind]}</span>
+                  <span>{t.kind[v.kind]}</span>
                   <span>·</span>
-                  <span className="truncate">{v.local ? "just now" : formatDate(v.date).replace(/, \d{4}/, "")}</span>
-                  {undone ? <span className="ml-auto text-(--warn)">reverted</span> : v.local ? <span className="ml-auto size-1.5 shrink-0 rounded-full bg-(--accent)" /> : null}
+                  <span className="truncate">{v.local ? t.justNow : withoutYear(formatDate(v.date, t.locale))}</span>
+                  {undone ? <span className="ml-auto text-(--warn)">{t.reverted}</span> : v.local ? <span className="ml-auto size-1.5 shrink-0 rounded-full bg-(--accent)" /> : null}
                 </span>
                 <span className={`mt-0.5 line-clamp-2 leading-snug ${undone ? "line-through decoration-(--faint)" : ""}`}>{v.title}</span>
                 <span className="mt-0.5 block text-xs text-(--faint)">
-                  {summary(v, counts.get(v.id))}
+                  {summary(t, v, counts.get(v.id))}
                   {v.local ? "" : ` · ${v.id.slice(0, 7)}`}
                 </span>
               </button>
@@ -72,29 +72,30 @@ export function VersionList({ onPick }: { onPick?: () => void }) {
 /** « Go back before »: first what would change (or the conflict that prevents it), then the confirmation. */
 function RevertPanel({ v }: { v: Version }) {
   const s = useAtelier();
+  const { t } = s;
   const [preview, setPreview] = useState<RevertPreview | null>(null);
   const name = (chapter: string) => `${s.num[chapter]}. ${s.titles[chapter] ?? chapter}`;
   if (!preview)
     return (
       <button className={button.secondary} onClick={() => setPreview(s.previewRevert(v.id))} data-testid="revert">
-        Go back before
+        {t.goBackBefore}
       </button>
     );
   if (!preview.ok && preview.reason === "added")
     return (
       <section className="rounded-lg border border-(--line) bg-(--surface) p-4 text-[13px]">
-        <p className="font-medium">This version created {preview.chapters.length > 1 ? "these chapters" : "this chapter"}.</p>
-        <p className="mt-1 text-(--muted)">Going back before it would remove {preview.chapters.map(name).join(", ")} from the book; the showroom keeps it.</p>
+        <p className="font-medium">{t.createdThese(preview.chapters.length)}</p>
+        <p className="mt-1 text-(--muted)">{t.wouldRemove(preview.chapters.map(name).join(", "))}</p>
         <button className="mt-2 text-xs underline" onClick={() => setPreview(null)}>
-          Close
+          {t.close}
         </button>
       </section>
     );
   if (!preview.ok && preview.reason === "conflict")
     return (
       <section role="alert" className="rounded-lg border border-(--warn)/40 bg-(--warn-soft) p-4 text-[13px] text-(--warn)">
-        <p className="font-medium">This change can’t be undone without your call.</p>
-        <p className="mt-1">A more recent change touched the same passages. Nothing was modified.</p>
+        <p className="font-medium">{t.cantUndo}</p>
+        <p className="mt-1">{t.touchedSame}</p>
         <ul className="mt-2 space-y-1">
           {preview.conflicts.map((c) => (
             <li key={c.chapter}>
@@ -102,7 +103,7 @@ function RevertPanel({ v }: { v: Version }) {
               {c.later.length ? (
                 <>
                   {" "}
-                  — touched since by{" "}
+                  — {t.touchedSince}{" "}
                   {c.later.map((l, i) => (
                     <span key={l.id}>
                       {i ? ", " : ""}« {l.title} »
@@ -113,9 +114,9 @@ function RevertPanel({ v }: { v: Version }) {
             </li>
           ))}
         </ul>
-        <p className="mt-2">Undo the most recent one first, or ask the agent to undo what’s needed.</p>
+        <p className="mt-2">{t.undoRecentFirst}</p>
         <button className="mt-2 text-xs underline" onClick={() => setPreview(null)}>
-          Close
+          {t.close}
         </button>
       </section>
     );
@@ -123,13 +124,11 @@ function RevertPanel({ v }: { v: Version }) {
   const n = preview.chapters.reduce((a, c) => a + c.changes, 0);
   return (
     <section className="rise rounded-lg border border-(--line) bg-(--surface) p-4 text-[13px]">
-      <p className="font-medium">Go back before this change?</p>
-      <p className="mt-1 text-(--muted)">
-        {preview.chapters.length > 1 ? `${preview.chapters.length} chapters return` : "1 chapter returns"} to its earlier text ({plural(n, "change")}). More recent changes are kept. It happens here, in your browser.
-      </p>
+      <p className="font-medium">{t.goBackQuestion}</p>
+      <p className="mt-1 text-(--muted)">{t.goBackEffect(preview.chapters.length, n)}</p>
       <div className="mt-3 flex gap-2">
         <button className={button.ghost} onClick={() => setPreview(null)}>
-          Keep
+          {t.keep}
         </button>
         <button
           className={button.primary}
@@ -138,7 +137,7 @@ function RevertPanel({ v }: { v: Version }) {
             else setPreview(s.previewRevert(v.id));
           }}
         >
-          Go back before
+          {t.goBackBefore}
         </button>
       </div>
     </section>
@@ -148,6 +147,7 @@ function RevertPanel({ v }: { v: Version }) {
 /** A version: its message, the chapters it touched, the diff in the page (J / K from one change to the next). */
 export function VersionDetail() {
   const s = useAtelier();
+  const { t } = s;
   const v = useCurrentVersion();
   const sheet = useRef<HTMLDivElement>(null);
   const [at, setAt] = useState(0);
@@ -200,7 +200,7 @@ export function VersionDetail() {
     return () => window.removeEventListener("keydown", onKey);
   }, [move]);
 
-  if (!v) return <p className="px-8 py-24 text-center text-(--muted)">{s.historyError ? "The history could not be loaded." : "Reading the history…"}</p>;
+  if (!v) return <p className="px-8 py-24 text-center text-(--muted)">{s.historyError ? t.historyError : t.historyLoading}</p>;
   const counts = s.counts.get(v.id);
   const undone = s.revertedBy[v.id];
   const undoneBy = undone ? s.versions.find((x) => x.id === undone) : null;
@@ -210,9 +210,9 @@ export function VersionDetail() {
     <div>
       <header className="mx-auto max-w-[640px] px-6 pt-10 max-sm:px-4 max-sm:pt-6">
         <p className="flex flex-wrap items-center gap-2 text-xs text-(--faint)">
-          <span>{KIND[v.kind]}</span>
+          <span>{t.kind[v.kind]}</span>
           <span>·</span>
-          <span>{v.local ? "just now, in your browser" : formatDate(v.date)}</span>
+          <span>{v.local ? t.justNowHere : formatDate(v.date, t.locale)}</span>
           {v.local ? null : (
             <>
               <span>·</span>
@@ -221,16 +221,16 @@ export function VersionDetail() {
               </span>
             </>
           )}
-          {undoneBy ? <Badge tone="warn">Reverted</Badge> : null}
+          {undoneBy ? <Badge tone="warn">{t.revertedBadge}</Badge> : null}
         </p>
         <h1 className="mt-2 text-xl font-semibold leading-snug tracking-tight">{v.title}</h1>
-        {reverts ? <p className="mt-1 text-(--muted)">Goes back on « {reverts.title.replace(/\.$/, "")} ».</p> : null}
+        {reverts ? <p className="mt-1 text-(--muted)">{t.goesBackOn(reverts.title.replace(/\.$/, ""))}</p> : null}
         {v.body ? <p className="mt-3 whitespace-pre-line leading-relaxed text-(--muted)">{v.body}</p> : null}
         {request ? (
           <p className="mt-3 text-xs text-(--faint)">
-            Made in the conversation ·{" "}
+            {t.madeInConversation} ·{" "}
             <button className="text-(--accent) hover:underline" onClick={() => s.showTurn(request.id)}>
-              see the exchange
+              {t.seeExchange}
             </button>
           </p>
         ) : null}
@@ -239,7 +239,7 @@ export function VersionDetail() {
             <RevertPanel key={v.id} v={v} />
           </div>
         ) : null}
-        <ul className="mt-6 flex flex-wrap gap-1.5" aria-label="Chapters touched">
+        <ul className="mt-6 flex flex-wrap gap-1.5" aria-label={t.chaptersTouched}>
           {v.files.map((f) => (
             <li key={f.chapter}>
               <button
@@ -249,7 +249,7 @@ export function VersionDetail() {
                 className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs ${f.chapter === file?.chapter ? "border-(--accent) bg-(--accent-soft) text-(--accent)" : "border-(--line) text-(--muted) hover:text-(--ink)"}`}
               >
                 <span>{(f.after ?? f.before)?.title ?? f.chapter}</span>
-                <span className="tabular-nums text-(--faint)">{f.before ? (counts?.[f.chapter] ?? 0) : "new"}</span>
+                <span className="tabular-nums text-(--faint)">{f.before ? (counts?.[f.chapter] ?? 0) : t.newMark}</span>
               </button>
             </li>
           ))}
@@ -260,18 +260,16 @@ export function VersionDetail() {
           <div className="sticky top-0 z-10 mt-4 flex h-11 items-center justify-end gap-3 border-b border-(--line) bg-(--bg)/90 px-5 text-xs tabular-nums text-(--muted) backdrop-blur">
             {changes ? (
               <>
-                <span data-testid="position">
-                  Change {current + 1} of {changes}
-                </span>
-                <button aria-label="Previous change" className="rounded px-1 hover:text-(--ink)" onClick={() => move(-1)}>
+                <span data-testid="position">{t.changeOf(current + 1, changes)}</span>
+                <button aria-label={t.previousChange} className="rounded px-1 hover:text-(--ink)" onClick={() => move(-1)}>
                   <kbd>K</kbd>
                 </button>
-                <button aria-label="Next change" className="rounded px-1 hover:text-(--ink)" onClick={() => move(1)}>
+                <button aria-label={t.nextChange} className="rounded px-1 hover:text-(--ink)" onClick={() => move(1)}>
                   <kbd>J</kbd>
                 </button>
               </>
             ) : (
-              <span>{file?.before ? "No visible change in this chapter" : "The chapter as it was first written"}</span>
+              <span>{file?.before ? t.noVisibleChange : t.firstWritten}</span>
             )}
           </div>
           <div ref={sheet} className="book-col px-6 pb-24 pt-8 max-[620px]:px-0 max-[620px]:pt-0">
@@ -279,7 +277,7 @@ export function VersionDetail() {
           </div>
         </>
       ) : (
-        <p className="px-8 py-16 text-center text-(--muted)">This version removed the chapter.</p>
+        <p className="px-8 py-16 text-center text-(--muted)">{t.removedChapter}</p>
       )}
     </div>
   );

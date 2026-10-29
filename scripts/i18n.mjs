@@ -10,6 +10,7 @@
 //   cases/<slug>, articles/<slug>   src/content/<kind>/<slug>/fr.mdx → en.mdx (whole file)
 //   ui:<key.path>                   src/i18n/fr.ts → src/i18n/en.ts (one string)
 //   receipt:<id>                    src/content/receipts/<topic>/fr.ts → en.ts (one receipt's texts)
+//   book/<name>, book/chapters/<id> src/content/book/fr/<file> → en/<file> (whole file; listed by src/content/book/i18n.mjs)
 // States: ok · stale (French changed since the lock) · missing (no English) · adopt (both written, never locked:
 // recorded as in sync, nothing to translate) · orphan (French gone: delete the English) · source-missing (English
 // only: the French is still to write; not the translator's job).
@@ -22,6 +23,7 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, 
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { bookEnglish, bookHistory, bookUnits } from "../src/content/book/i18n.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 // One JSON object per line, sorted, merged by git as a union (.gitattributes): branches that lock different units
@@ -62,6 +64,7 @@ const frenchPaths = () => [
   "src/i18n/fr.ts",
   ...receiptTopics().map((t) => `src/content/receipts/${t}/fr.ts`),
   ...entryFolders().map(({ kind, slug }) => `src/content/${kind}/${slug}/fr.mdx`),
+  ...bookUnits(ROOT).map((u) => u.frPath),
 ];
 
 class Tree {
@@ -135,6 +138,8 @@ async function units(fr) {
     const enPath = `src/content/${kind}/${slug}/en.mdx`;
     out.push({ id: `${kind}/${slug}`, type: "entry", frPath, enPath, fr: fr.read(frPath), en: work.read(enPath) });
   }
+  // The book: whole files too (src/content/book/i18n.mjs says which).
+  for (const { id, frPath, enPath } of bookUnits(ROOT)) out.push({ id, type: "entry", frPath, enPath, fr: fr.read(frPath), en: work.read(enPath) });
   const frUi = leaves(await fr.module("src/i18n/fr.ts", "fr"));
   const enUi = leaves(await work.module("src/i18n/en.ts", "en"));
   for (const key of new Set([...frUi.keys(), ...enUi.keys()])) {
@@ -314,14 +319,16 @@ function commit(opts) {
     .split("\0")
     .filter(Boolean)
     .map((l) => l.slice(3))
-    .filter((p) => ENGLISH.test(p));
+    .filter((p) => ENGLISH.test(p) || bookEnglish.test(p));
   if (!changed.length) {
     console.log("i18n commit: no English change to commit");
     return;
   }
   git(["add", "--all", "--", ...changed]);
   // --only: whatever else is staged (French being written, say) stays out of this commit.
-  git(["commit", "--only", "-q", "-m", `i18n: translate ${what}`, "--", ...changed]);
+  // The book's histories alone (regenerated after its translation) are not a translation.
+  const message = changed.every((p) => bookHistory.test(p)) ? "chore(book): history" : `i18n: translate ${what}`;
+  git(["commit", "--only", "-q", "-m", message, "--", ...changed]);
   console.log(`i18n commit: ${git(["rev-parse", "--short", "HEAD"]).toString().trim()} on ${branch}, ${changed.length} file${changed.length === 1 ? "" : "s"}`);
 }
 

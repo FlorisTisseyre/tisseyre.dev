@@ -1,4 +1,5 @@
 /** The book's data contract (src/content/book/README.md), as the interface reads it. */
+import type { Lang } from "@/i18n/config";
 
 export type BookMeta = {
   title: string;
@@ -62,6 +63,8 @@ export type HistoryVersion = {
 export type HistoryData = { versions: HistoryVersion[]; blobs: Record<string, string> };
 
 export type BookData = {
+  /** Language of the text read (the page's, or the other one while it is not translated yet). */
+  lang: Lang;
   book: BookMeta;
   chapters: Chapter[];
   characters: Character[];

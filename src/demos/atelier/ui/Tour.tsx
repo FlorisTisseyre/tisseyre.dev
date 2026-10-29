@@ -5,35 +5,15 @@ import { button } from "./common";
 import { useAtelier } from "./store";
 
 /**
- * The intro. Wording about the real atelier lives here, in one place.
- * REAL_USE quotes the novelist's own usage: it needs her consent before publication (see the report).
+ * The intro. Its words (ui/strings.ts `steps`, `realUse`) are the only place that speaks of the real atelier.
+ * `realUse` quotes the novelist's own usage: it needs her consent before publication (see the report).
  */
-export const REAL_USE = "In her hands, 191 of her messages became 1,250 versions of the manuscript, in 11 days.";
-
-type Step = { target?: string[]; title: string; body: string; place?: "left" | "right" | "below" | "above" };
+type Step = { target?: string[]; place?: "left" | "right" | "below" | "above" };
 const STEPS: Step[] = [
-  {
-    title: "A writing studio built for one novelist",
-    body: `Floris built this interface for a novelist who writes her book by talking to an agent: every change the agent makes is visible, reviewable, and can be undone. ${REAL_USE} Here, the same studio holds a different book — his own story of learning to work with AI, from 2023 to now.`,
-  },
-  {
-    target: ["conversation", "chat-button"],
-    title: "The book, and the dialogue that wrote it",
-    body: "Read in the middle; the chapters are on the left. On the right, the conversation with the agent is replayed: each request, each answer, and what it changed in the book.",
-    place: "left",
-  },
-  {
-    target: ["history-tab"],
-    title: "Every change is a version",
-    body: "History lists them all, with the diff right in the page, and lets you go back before any of them. These versions come from the real git log of this book.",
-    place: "below",
-  },
-  {
-    target: ["proposals", "proposals-badge", "chat-button"],
-    title: "Nothing enters the book without the author",
-    body: "The agent has proposed changes. Accept, reject or rewrite each one — here, safely, in your browser — and watch it become a version.",
-    place: "left",
-  },
+  {},
+  { target: ["conversation", "chat-button"], place: "left" },
+  { target: ["history-tab"], place: "below" },
+  { target: ["proposals", "proposals-badge", "chat-button"], place: "left" },
 ];
 const KEY = "atl-tour-seen";
 
@@ -74,7 +54,9 @@ export function useTour() {
 
 export function Tour({ step, setStep, close, onReview }: { step: number; setStep: (n: number) => void; close: () => void; onReview: () => void }) {
   const s = useAtelier();
+  const { t } = s;
   const def = STEPS[step];
+  const words = t.steps[step];
   const [rect, setRect] = useState<DOMRect | null>(null);
   const [size, setSize] = useState({ w: 1200, h: 800 });
 
@@ -137,29 +119,29 @@ export function Tour({ step, setStep, close, onReview }: { step: number; setStep
       )}
       <section role="dialog" aria-modal="true" aria-labelledby="atl-tour-title" className="tour-card rise rounded-xl border border-(--line) bg-(--surface) p-5 shadow-2xl" style={{ top: pos.top, left: pos.left }} key={step}>
         <p className="mb-2 flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.12em] text-(--accent)">
-          <span>{step === 0 ? "The atelier" : `${step} of ${STEPS.length - 1}`}</span>
+          <span>{step === 0 ? t.tourName : t.tourStep(step, STEPS.length - 1)}</span>
           <button type="button" onClick={close} className="normal-case tracking-normal text-(--faint) hover:text-(--ink)">
-            Skip
+            {t.skip}
           </button>
         </p>
         <h2 id="atl-tour-title" className="font-book text-[21px] leading-snug">
-          {def.title}
+          {words.title}
         </h2>
-        <p className="mt-2 text-[13.5px] leading-relaxed text-(--muted)">{def.body}</p>
+        <p className="mt-2 text-[13.5px] leading-relaxed text-(--muted)">{words.body(t.realUse)}</p>
         <div className="mt-4 flex items-center gap-2">
           {step === 0 ? (
             <>
               <button className={button.primary} onClick={() => setStep(1)} autoFocus>
-                Show me around
+                {t.showAround}
               </button>
               <button className={button.ghost} onClick={close}>
-                Just read
+                {t.justRead}
               </button>
             </>
           ) : (
             <>
               <button className={button.ghost} onClick={() => setStep(step - 1)}>
-                Back
+                {t.back}
               </button>
               {last ? (
                 <>
@@ -172,15 +154,15 @@ export function Tour({ step, setStep, close, onReview }: { step: number; setStep
                     autoFocus
                     disabled={!s.pending.length}
                   >
-                    Review the changes
+                    {t.reviewChanges}
                   </button>
                   <button className={button.ghost} onClick={close}>
-                    Done
+                    {t.done}
                   </button>
                 </>
               ) : (
                 <button className={button.primary} onClick={() => setStep(step + 1)} autoFocus>
-                  Next
+                  {t.next}
                 </button>
               )}
             </>

@@ -5,7 +5,7 @@
 #   translate run <repo> <branch>      one translator at a time; launches it while English is behind, at most 3 rounds
 #
 # Chain: a commit (or merge) touches a French source (src/i18n/fr.ts, src/content/**/fr.mdx,
-# src/content/receipts/*/fr.ts) → `run` takes the lock → `yarn i18n:status --rev HEAD` says something is behind →
+# src/content/receipts/*/fr.ts, the book's src/content/book/fr/**) → `run` takes the lock → `yarn i18n:status --rev HEAD` says something is behind →
 # one Claude Code session, named "translate", in the halo subject (so Jarvis lists it like any agent), through the
 # `claude` wrapper (account from halo's .jarvis) → it follows .claude/skills/translate/SKILL.md and commits the
 # English on that same branch (`yarn i18n:commit`, message "i18n: translate …", English files and the lock only, so
@@ -128,7 +128,10 @@ trigger() {
   fi
   hit=""
   for f in $files; do
-    case $f in src/i18n/fr.ts | src/content/*/fr.mdx | src/content/receipts/*/fr.ts) hit=1 && break ;; esac
+    case $f in
+      src/content/book/fr/history.json) ;; # generated from git, not written
+      src/i18n/fr.ts | src/content/*/fr.mdx | src/content/receipts/*/fr.ts | src/content/book/fr/*) hit=1 && break ;;
+    esac
   done
   [ -n "$hit" ] || exit 0
   top=$(git rev-parse --show-toplevel)

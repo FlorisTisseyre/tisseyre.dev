@@ -9,12 +9,12 @@ import "./atelier.css";
 const book = Literata({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], variable: "--font-book", display: "swap" });
 
 /**
- * The atelier, static: the book is read at build time from src/content/book (see its README).
- * `lang` is the page's language, passed down; the studio's own UI and the book are in English for now.
+ * The atelier, static: the book is read at build time from src/content/book/<lang> (see its README).
+ * `lang` is the page's language: the studio's own words (ui/strings.ts) and the book are in it.
  */
 export function AtelierDemoPage({ lang }: { lang: Lang }) {
   if (!demoCleared("atelier")) notFound();
-  const data = readBook();
+  const data = readBook(lang);
   return (
     <div className={book.variable}>
       <Atelier data={data} lang={lang} />

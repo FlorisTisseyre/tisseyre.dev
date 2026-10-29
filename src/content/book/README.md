@@ -2,7 +2,17 @@
 
 Everything the atelier shows comes from this folder, read at build time. Write here, never in `src/demos/atelier/`. A broken reference fails `yarn build` with a message naming the file and the fix.
 
+## Two languages, French first
+
+The book exists twice, as a whole: `fr/` is the source, `en/` its translation. `/fr/demos/atelier` reads `fr/`, `/demos/atelier` reads `en/`; a language without its `book.json` shows the other one, with a badge. Both folders hold the same files under the same names, so a chapter keeps its id in both languages (ids stay the English slugs the book was born with).
+
+Write in `fr/`. A commit touching `fr/` (except `history.json`) runs the translator like any French text of the site (`.githooks/translate`, `.claude/skills/translate`): `src/content/book/i18n.mjs` declares the book's units to `scripts/i18n.mjs`, one whole file each, `book/chapters/<id>` and `book/<name>` (`yarn i18n:status` lists them). Writing the French of a text whose English already exists: `yarn i18n:lock --adopt` in the same commit, as for the rest of the site.
+
+The French was translated from the English on 29 October 2026 and became the source the same day; the English written on the night of 29 October was moved from `chapters/` to `en/chapters/` with `git mv`, and its history follows the move (see below).
+
 ## Files
+
+In each language folder:
 
 | File | What it holds |
 |---|---|
@@ -12,7 +22,7 @@ Everything the atelier shows comes from this folder, read at build time. Write h
 | `plot.json` | Plot summary and dated key moments |
 | `proposals.json` | Changes the agent proposes, waiting for the reader to accept or reject |
 | `dialogue.json` | The conversation that wrote the book, replayed in the right panel |
-| `history.json` | Generated from git by `build-history.mjs`, never edited by hand |
+| `history.json` | Generated from git by `build-history.mjs`, never edited by hand, never translated |
 
 A chapter id is its file name without `.md` (`01-first-contact`). Every `chapter` field below is such an id.
 
@@ -30,7 +40,7 @@ A chapter id is its file name without `.md` (`01-first-contact`). Every `chapter
 }
 ```
 
-`epigraph` is optional. `voices` names the two sides of the dialogue. `placeholder: true` shows a "Placeholder book" badge: remove it when the real text is in. `historyFrom` (optional ISO date) leaves older commits out of the history, e.g. the placeholder versions; a chapter created before that date and deleted after it is left out too.
+`epigraph` is optional. `voices` names the two sides of the dialogue. `placeholder: true` shows a "Placeholder book" badge: remove it when the real text is in. `historyFrom` (optional ISO date) leaves older commits out of that language's history, e.g. the placeholder versions; a chapter created before that date and deleted after it is left out too.
 
 ## chapters/NN-slug.md
 
@@ -127,17 +137,17 @@ Required: `slug`, `name`, `role`. Presence per chapter is counted from the text 
 
 ## history.json: the real history
 
-The History view is the git log of `chapters/`: one commit touching a chapter = one version, with its date, message and the text before and after (each text stored once, by git blob). To make it true and readable:
+The History view is the git log of the language's `chapters/`: one commit touching a chapter = one version, with its date, message and the text before and after (each text stored once, by git blob). `fr/history.json` holds the French versions (the translation of 29 October, then every French edit), `en/history.json` the English ones (the night's writing, then each translation). `build-history.mjs` follows the English back to its first folder (`LEGACY`: `chapters/`) and leaves the move itself out: the same text in another folder is not a version. To make it true and readable:
 
 1. Commit chapter changes on their own, one intent per commit. The subject is the version's title (a conventional prefix like `docs(book):` is dropped): write it as the request, e.g. `docs(book): cut the opening paragraph in two`.
 2. Link a version to the agent turn that made it with a trailer line in the message body: `Dialogue: t4`.
 3. Regenerate, then commit the result separately:
 
 ```sh
-node src/content/book/build-history.mjs
-git add src/content/book/history.json && git commit -m "chore(book): history"
+node src/content/book/build-history.mjs     # both languages
+git add src/content/book/*/history.json && git commit -m "chore(book): history"
 ```
 
-The script needs the full git history: it does nothing in a shallow clone (CI, Vercel), so `history.json` must be committed. Merge the branch without squashing, or the versions are lost. The script is not run by `yarn build`; adding `"prebuild": "node src/content/book/build-history.mjs"` to `package.json` is safe (no-op when shallow).
+The translator does it after translating a chapter (`yarn i18n:commit "book history"` commits the two files as `chore(book): history`). The script needs the full git history: it does nothing in a shallow clone (CI, Vercel), so `history.json` must be committed. Merge the branch without squashing, or the versions are lost. The script is not run by `yarn build`; adding `"prebuild": "node src/content/book/build-history.mjs"` to `package.json` is safe (no-op when shallow).
 
 Reverting, accepting and rejecting in the page happen in the visitor's browser only; nothing is written back.

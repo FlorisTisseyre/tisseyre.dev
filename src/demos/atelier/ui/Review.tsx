@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { proposalPieces } from "../lib/diff";
-import { plural } from "../lib/format";
 import { button } from "./common";
 import { ChapterSheet, Inline } from "./Sheet";
 import { useAtelier } from "./store";
@@ -14,7 +13,7 @@ import { useAtelier } from "./store";
  */
 export function Review({ chapter, at }: { chapter: string; at: number }) {
   const s = useAtelier();
-  const { data, texts, pending, setBookView } = s;
+  const { data, texts, pending, setBookView, t } = s;
   const sheet = useRef<HTMLDivElement>(null);
   const [draft, setDraft] = useState<string | null>(null);
   const [notice, setNotice] = useState<{ text: string; version?: boolean } | null>(null);
@@ -66,16 +65,16 @@ export function Review({ chapter, at }: { chapter: string; at: number }) {
     (ids: string[], edited?: string) => {
       s.decide(ids, "accept", edited);
       setDraft(null);
-      setNotice({ text: ids.length > 1 ? `${plural(ids.length, "change")} accepted.` : "Accepted.", version: true });
+      setNotice({ text: t.accepted(ids.length), version: true });
     },
-    [s],
+    [s, t],
   );
   const refuse = useCallback(
     (ids: string[]) => {
       s.decide(ids, "refuse");
-      setNotice({ text: ids.length > 1 ? `${plural(ids.length, "change")} rejected. The book doesn't change.` : "Rejected. The book doesn't change." });
+      setNotice({ text: t.rejected(ids.length) });
     },
-    [s],
+    [s, t],
   );
 
   useEffect(() => {
@@ -109,20 +108,18 @@ export function Review({ chapter, at }: { chapter: string; at: number }) {
         </span>
         <span className="ml-auto flex shrink-0 items-center gap-2 tabular-nums text-(--muted)">
           {current ? (
-            <span data-testid="position">
-              Change {before + index + 1} of {total}
-            </span>
+            <span data-testid="position">{t.changeOf(before + index + 1, total)}</span>
           ) : (
-            <span>Nothing to review here</span>
+            <span>{t.nothingHere}</span>
           )}
-          <button aria-label="Previous change" className="rounded px-1 hover:text-(--ink)" onClick={() => move(-1)}>
+          <button aria-label={t.previousChange} className="rounded px-1 hover:text-(--ink)" onClick={() => move(-1)}>
             <kbd>K</kbd>
           </button>
-          <button aria-label="Next change" className="rounded px-1 hover:text-(--ink)" onClick={() => move(1)}>
+          <button aria-label={t.nextChange} className="rounded px-1 hover:text-(--ink)" onClick={() => move(1)}>
             <kbd>J</kbd>
           </button>
           <button className="ml-2 rounded-md border border-(--line) px-2 py-1 text-(--muted) hover:text-(--ink)" onClick={back}>
-            Back to the book
+            {t.backToBook}
           </button>
         </span>
       </div>
@@ -130,36 +127,36 @@ export function Review({ chapter, at }: { chapter: string; at: number }) {
         {current && draft === null ? (
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-(--muted)">This change:</span>
+              <span className="text-(--muted)">{t.thisChange}</span>
               <button className={button.primary} onClick={() => accept([current.id])}>
-                Accept <kbd className="ml-1 border-0 text-(--accent-ink) opacity-70">A</kbd>
+                {t.accept} <kbd className="ml-1 border-0 text-(--accent-ink) opacity-70">A</kbd>
               </button>
               <button className={button.ghost} onClick={() => refuse([current.id])}>
-                Reject <kbd className="ml-1 border-0 opacity-70">R</kbd>
+                {t.reject} <kbd className="ml-1 border-0 opacity-70">R</kbd>
               </button>
               <button className={button.ghost} onClick={() => setDraft(current.after)}>
-                Edit <kbd className="ml-1 border-0 opacity-70">E</kbd>
+                {t.edit} <kbd className="ml-1 border-0 opacity-70">E</kbd>
               </button>
               {all.length > 1 ? (
                 <span className="ml-auto flex items-center gap-1 max-md:ml-0">
-                  <span className="text-(--faint)">{plural(all.length, "change")} waiting:</span>
+                  <span className="text-(--faint)">{t.waiting(all.length)}</span>
                   <button className={button.ghost} onClick={() => accept(all)}>
-                    Accept all
+                    {t.acceptAll}
                   </button>
                   <button className={button.ghost} onClick={() => refuse(all)}>
-                    Reject all
+                    {t.rejectAll}
                   </button>
                 </span>
               ) : null}
             </div>
             <p className="text-[12.5px] leading-snug text-(--muted)">
-              <span className="text-(--faint)">{data.book.voices.agent}’s reason · </span>
+              <span className="text-(--faint)">{t.reasonOf(data.book.voices.agent)}</span>
               <Inline text={current.rationale} />
             </p>
           </div>
         ) : current && draft !== null ? (
           <div className="space-y-2">
-            <p className="text-(--muted)">Your version of this passage:</p>
+            <p className="text-(--muted)">{t.yourVersionOf}</p>
             <textarea
               autoFocus
               value={draft}
@@ -170,27 +167,27 @@ export function Review({ chapter, at }: { chapter: string; at: number }) {
               }}
               rows={Math.min(10, Math.max(3, Math.ceil(draft.length / 90) + 1))}
               className="font-book w-full rounded-md border border-(--line) bg-(--bg) p-3 text-[15px] leading-relaxed text-(--ink) outline-none focus:border-(--accent)"
-              aria-label="Your version"
+              aria-label={t.yourVersion}
             />
             <div className="flex items-center gap-2">
               <button className={button.primary} onClick={() => accept([current.id], draft)} disabled={!draft.trim()}>
-                Accept my version <kbd className="ml-1 border-0 text-(--accent-ink) opacity-70">⌘↵</kbd>
+                {t.acceptMine} <kbd className="ml-1 border-0 text-(--accent-ink) opacity-70">⌘↵</kbd>
               </button>
               <button className={button.ghost} onClick={() => setDraft(null)}>
-                Cancel
+                {t.cancel}
               </button>
             </div>
           </div>
         ) : stale.length ? null : (
           <div className="flex flex-wrap items-center gap-2 text-(--muted)">
-            <span>{pending.length ? "Nothing left to review in this chapter." : "Everything is sorted."}</span>
+            <span>{pending.length ? t.nothingLeft : t.allSorted}</span>
             {chaptersWith[0] ? (
               <button className={button.ghost} onClick={() => s.openReview(chaptersWith[0].id)}>
-                Next chapter with changes →
+                {t.nextWithChanges}
               </button>
             ) : (
               <button className={button.ghost} onClick={() => s.setSection("history")}>
-                See it in the History →
+                {t.seeInHistory}
               </button>
             )}
           </div>
@@ -199,16 +196,16 @@ export function Review({ chapter, at }: { chapter: string; at: number }) {
           const p = data.proposals.find((x) => x.id === id)!;
           return (
             <div key={id} className="mt-2 space-y-2" data-testid="stale">
-              <p className="text-(--warn)">{data.book.voices.agent} proposes this passage, but the atelier can’t find where it goes in the chapter any more:</p>
+              <p className="text-(--warn)">{t.staleLead(data.book.voices.agent)}</p>
               <blockquote className="font-book max-h-40 overflow-y-auto border-l-2 border-(--warn) pl-3 text-[14px] leading-relaxed text-(--ink)">{p.after}</blockquote>
               <div className="flex flex-wrap items-center gap-2">
                 <button className={button.primary} onClick={() => refuse([id])}>
-                  Set aside
+                  {t.setAside}
                 </button>
                 <button className={button.ghost} onClick={() => void navigator.clipboard?.writeText(p.after).catch(() => undefined)}>
-                  Copy the text
+                  {t.copyText}
                 </button>
-                <span className="text-(--faint)">The book doesn’t change.</span>
+                <span className="text-(--faint)">{t.bookUnchanged}</span>
               </div>
             </div>
           );
@@ -218,7 +215,7 @@ export function Review({ chapter, at }: { chapter: string; at: number }) {
             {notice.text}{" "}
             {notice.version ? (
               <button className="underline underline-offset-2 hover:text-(--ink)" onClick={() => s.openVersion(s.versions[0]?.id ?? "")}>
-                It’s now a version in the History →
+                {t.nowAVersion}
               </button>
             ) : null}
           </p>
