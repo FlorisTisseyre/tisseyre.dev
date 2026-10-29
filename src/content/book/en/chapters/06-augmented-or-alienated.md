@@ -48,13 +48,13 @@ At 07:31 I asked for a schedule built backwards from 10:30 to 12:15. At 07:36 I 
 
 > In the second scenario we come back to our job as engineers, which is to understand problems and find innovative solutions to them. We go into a meta position very often… and if we take the opportunity to learn along the way, we become superpowered ourselves (augmented).
 
-Just before, I had written: "I'm not satisfied, and this point matters to me."
+The message had opened with: "I'm not satisfied, and this point matters to me."
 
 At 07:57 I refused a pair of names the agent had offered:
 
 > In both cases we delegate. We're missing the essential here, because it's a question of posture.
 
-At 08:02 it found *offloading* and *engagement*, and I liked them, but kept *offloading* for the facilitator's notes only, because it gave too much away. At 08:05:
+By 08:02 it had found *offloading* and *engagement*; I liked them, but kept *offloading* for the facilitator's notes only, because it gave too much away. At 08:05:
 
 > Let's be even crazier: put "meta-cognition" as the second term, because I think it's the key idea for tomorrow's society.
 
@@ -74,11 +74,11 @@ Between the two phases there was a quiz, and at 09:35 I realised it was broken:
 
 > The questions of parts 3 and 4 seem simple enough to be answered without even knowing the codebase. If I'm right, it will produce the opposite of the intended effect.
 
-At 09:44: "Parts 3 and 4 were supposed to make them realise they had understood neither the product nor the code produced on top of it." At 09:51 I added three questions. One was the tag trap from the night before. One asked how many bugs they had spotted. And one asked whether, for the drafts feature, they had updated the GraphQL API, because the back end exposed GraphQL as well as REST, and I wanted one of the possible answers to be:
+At 09:44: "Parts 3 and 4 were supposed to make them realise they had understood neither the product nor the code produced on top of it." At 09:51 I kept the tag trap from the night before, which the agent hadn't seen, and asked for three more questions: how many bugs they had spotted, how many defects they had found in the codebase, and whether, for the drafts feature, they had updated the GraphQL API, because the back end exposed GraphQL as well as REST, and I wanted one of the possible answers to be:
 
 > There's GraphQL?!
 
-The facilitator's reading of the results was written down in advance. A participant who answers that they are *certain* their code is right, and also that there is GraphQL?!, is certain about code whose surfaces they don't know. That pair of answers was the whole workshop in two clicks.
+The facilitator's reading of the results was written down in advance. A participant who answers that they are *sure* nobody else can see their drafts, and also that there is GraphQL?!, is sure about code whose surfaces they don't know. That pair of answers was the whole workshop in two clicks.
 
 At 10:10 I set the closing question: *Does delivery mode lead us to a desirable future?* At 10:18: "Wow, Kahoot costs 69 euros a month." At 10:28:05 the quiz file was saved for the last time. The workshop began two minutes later.
 

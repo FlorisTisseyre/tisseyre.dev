@@ -28,7 +28,7 @@ The note also says, in a sentence worth keeping, what must not be claimed: the f
 
 <!-- scene: An interactive markdown file | 18 October 2026, 12:45–15:18 | Home -->
 
-The first version had been built over the previous days, and on 18 October, at 12:45, I reviewed it the way I would review a colleague's work, in nine remarks. The first one:
+The first version had been built over the previous days, and on 18 October, at 12:45, I reviewed it the way I would review a colleague's work, in ten remarks. The last one:
 
 > Overall it doesn't look like a workspace. For now it's more of an interactive markdown file. I don't feel any expertise of the author's or the editor's craft in this interface.
 
@@ -36,7 +36,7 @@ And the one that mattered most:
 
 > I'm afraid of altering her work without noticing. How can I test without damaging the real book, and show it to her before she takes it over?
 
-The agent's diagnosis came thirty-seven seconds later and didn't spare itself. A feature existed in the code whose button only appeared once its data existed, which it never did. Several things the specification promised had never been built. "No real workspace… a reader that can annotate, not a writing studio." By one o'clock there was a test copy of the book, with a permanent orange banner across it: *Test copy, nothing reaches the book.*
+The agent's diagnosis came forty-two seconds later and didn't spare itself. A feature existed in the code whose button only appeared once its data existed, which it never did. Several things the specification promised had never been built. "No real workspace… a reader that can annotate, not a writing studio." By one o'clock there was a test copy of the book, with a permanent orange banner across it: *Test copy, nothing reaches the book.*
 
 At 13:04 I noticed the agent placing the scenes of the book by spending my wife's ChatGPT quota, and stopped it. Four sub-agents of another model placed two hundred and six scenes instead. The afternoon went on like that, fixing things. At 15:18 the agent delivered a feature I had asked for: a request applied to the whole book at once. The test was renaming a character. It produced eighty-seven proposed changes across twenty-four chapters, to be reviewed one by one, and took four minutes and forty seconds.
 
@@ -62,7 +62,7 @@ At 15:27 I added:
 
 And then the decision, which I gave away rather than took: "If it's better for you to write a prompt and start a v2, go ahead. I'd rather that than struggle with a product that's completely botched and unstable."
 
-At 15:28 a new repository was created. By 15:42 the same rename had been done the new way, by an agent working directly in the files of the book: forty-nine seconds instead of four minutes forty, exactly eighty-seven replacements, nothing else moved. A few minutes later I relayed her verdict on the design of the first version, which was that it looked dated, and three new directions were drawn before the hour was out.
+At 15:28 a new repository was created. By 15:42 the same rename had been done the new way, by an agent working directly in the files of the book: forty-nine seconds instead of four minutes forty, exactly eighty-seven replacements, nothing else moved. Meanwhile, I had relayed her verdict on the design of the first version, which was that it looked dated, and three new directions were drawn before the hour was out.
 
 The whole of the first version had been aimed at the wrong person. What corrected it was not a better model or a cleverer prompt. It was a sentence about how one woman works, which I knew and had not said.
 

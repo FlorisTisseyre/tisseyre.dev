@@ -1,7 +1,7 @@
 ---
 title: The bot that learned to use tools
 period: "2024 – February 2025"
-summary: Leading an internal tooling team, I wrote a bot that answered restaurants in the support chat. In fourteen months it went from one call to a model to a loop with tools, a memory, and a new name in the code.
+summary: Leading an internal tooling team, I wrote a bot that answered restaurants in the support chat. In less than three months it went from one call to a model to a loop with tools, a memory, and a new name in the code.
 ---
 
 <!-- scene: Internal tools | January–May 2024 | The Alps -->
@@ -84,7 +84,7 @@ On 30 January, at 16:14:
 
 At 17:27 the vendor moved behind an interface of its own, into a corner of the code meant for things we plug in rather than things we are. The model became replaceable. Nothing says I had another one to plug in. The commit says why it was done anyway: to decouple. The bot's rules, its tools and its memory would no longer know whose model they were talking to.
 
-Twenty months later, rebuilding the tools around my own work, I typed nearly the same thought, in French, at 19:23 one weekend evening:
+Twenty months later, rebuilding the tools around my own work, I typed nearly the same thought, in French, at 19:41 one weekend evening:
 
 > We're moving from instrumentation hidden inside each Claude Code to a system above all of that, not tied to Claude Code or opencode or Anthropic.
 
