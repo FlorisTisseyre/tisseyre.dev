@@ -18,7 +18,7 @@ export function DemoBar({ caseSlugs }: { caseSlugs: string[] }) {
       <span className="min-w-0 truncate font-semibold tracking-[0.02em]">{demo?.name ?? "Demo"}</span>
       <span className="hidden shrink-0 items-center gap-2 rounded-full border border-white/15 px-2.5 py-1 text-[10.5px] tracking-[0.1em] uppercase opacity-80 sm:inline-flex">
         <span className="size-1.5 rounded-full bg-[#f0693f]" aria-hidden="true" />
-        Live extract · sample data
+        {demo?.bar.long ?? "Live extract"}
       </span>
       <span className="flex-1" />
       {demo && hasCase && (
@@ -30,8 +30,8 @@ export function DemoBar({ caseSlugs }: { caseSlugs: string[] }) {
           <span className="sm:hidden">Case study</span> →
         </Link>
       )}
-      {!hasCase && (
-        <span className="shrink-0 text-[10.5px] tracking-[0.1em] uppercase opacity-60 sm:hidden">Sample data</span>
+      {!hasCase && demo && (
+        <span className="shrink-0 text-[10.5px] tracking-[0.1em] uppercase opacity-60 sm:hidden">{demo.bar.short}</span>
       )}
     </div>
   );

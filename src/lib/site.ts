@@ -21,6 +21,8 @@ export type Demo = {
   title: string;
   pitch: string;
   facts: { figure: string; text: string; proof: string }[];
+  /** What the demo bar says the visitor is looking at, long and short (phone). */
+  bar: { long: string; short: string };
   /** A short film of the demo, loaded only when the visitor asks for it. */
   film?: { src: string; poster: string; length: string };
 };
@@ -32,6 +34,7 @@ export const demos: Demo[] = [
     name: "Jarvis",
     href: "/demos/jarvis",
     poster: "/demos/jarvis/media/poster.png",
+    bar: { long: "Live extract · fictional data", short: "Fictional data" },
     film: { src: "/demos/jarvis/media/jarvis-demo.mp4", poster: "/demos/jarvis/media/jarvis-demo-poster.jpg", length: "50 s" },
     kicker: "An IDE above agents",
     title: "The cockpit I built to run a fleet of Claude Code agents.",
@@ -48,6 +51,7 @@ export const demos: Demo[] = [
     name: "tanpi",
     href: "/demos/tanpi",
     poster: "/demos/tanpi/media/poster.png",
+    bar: { long: "Live extract · fictional class", short: "Fictional class" },
     kicker: "An AI maths tutor, in a real classroom",
     title: "Built for one teacher and her middle-school class.",
     pitch:
@@ -63,6 +67,7 @@ export const demos: Demo[] = [
     name: "Atelier",
     href: "/demos/atelier",
     poster: "/demos/atelier/media/poster.png",
+    bar: { long: "Live extract · the real book", short: "Real book" },
     kicker: "A writing studio for one novelist",
     title: "An interface made for a single person and a single book.",
     pitch:
