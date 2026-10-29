@@ -217,6 +217,34 @@
       "text": "A rigorous reviewer deleted 24 hours and 40 minutes after it was built.",
       "chapter": "09-the-bottleneck-is-me",
       "intensity": 2
+    },
+    {
+      "date": "2026-10-16",
+      "title": "Gunpowder",
+      "text": "A panorama of the state of the art, read on waking.",
+      "chapter": "10-she-steers",
+      "intensity": 1
+    },
+    {
+      "date": "2026-10-18",
+      "title": "She steers, the AI writes",
+      "text": "The first studio was built for a writer who types; she directs.",
+      "chapter": "10-she-steers",
+      "intensity": 3
+    },
+    {
+      "date": "2026-10-22",
+      "title": "The first version archived",
+      "text": "It lived four days.",
+      "chapter": "10-she-steers",
+      "intensity": 1
+    },
+    {
+      "date": "2026-10-24",
+      "title": "Volume one finished",
+      "text": "199 messages, 1,250 accepted versions, every one undoable.",
+      "chapter": "10-she-steers",
+      "intensity": 2
     }
   ]
 }
