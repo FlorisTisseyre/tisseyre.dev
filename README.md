@@ -11,7 +11,7 @@ yarn lint && yarn typecheck && yarn build  # before every commit
 
 - Case study: `src/content/cases/<slug>.mdx` with `export const metadata` (`title`, `summary`, `date`, optional `kicker`, `length`, `demo`, `draft`), plus its slug in `src/lib/cases.ts`. Served at `/work/<slug>`; a demo case uses the demo's slug (`jarvis`, `tanpi`, `atelier`) so the demo bar links to it.
 - Article: same shape in `src/content/articles/<slug>.mdx` + `src/lib/articles.ts`, served at `/writing/<slug>`.
-- `draft: true` shows in dev only. GitHub-flavoured Markdown (tables) is on.
+- `draft: true` (unfinished writing) shows in dev and review builds only; `clearance: ["employer-contract" | "user-consent"]` holds an entry back until those flags are true. GitHub-flavoured Markdown (tables) is on.
 - In MDX, without import: `<Receipt>`, `<Figure src alt caption video?>`, `<Lead>`.
 
 ## Receipts
