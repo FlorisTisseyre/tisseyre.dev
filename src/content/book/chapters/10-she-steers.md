@@ -10,7 +10,7 @@ Just after midnight on 16 October I had spent the evening teaching the maths sit
 
 > I feel we've made something nice with handwritten equations, and at the same time I'm going to bed telling myself we've just reinvented gunpowder… Can you do a full panorama of what exists, so that when I wake up you can present it to me in the best possible way?
 
-The French say you reinvent the wheel. I say gunpowder. The agent launched three searches in parallel. Six minutes later, at 00:07, its page was ready, and its first sentence was the one I had hoped for and not quite believed: "No, we haven't reinvented gunpowder." Reading a formula written by hand was a solved problem; reading a student's working, line by line, was not, and the real question was correcting it, not reading it. Before judging anything, it said, build a bench of one or two hundred real lines.
+The French say you reinvent the wheel. I say gunpowder. The agent launched three searches in parallel. Six minutes later, at 00:07, its page was ready, and its first sentence answered me directly: "No, we haven't reinvented gunpowder." Reading a formula written by hand was a solved problem; reading a student's working, line by line, was not, and the real question was correcting it, not reading it. Before judging anything, it said, build a bench of one or two hundred real lines.
 
 I tell this small scene first because it is the reflex the rest of the chapter depends on. Before I build, I want to know what already exists. And when what exists is a product used by millions, I want to know whether the person I'm building for needs it at all.
 
@@ -22,7 +22,7 @@ On 17 October an agent and I wrote down an idea I had been circling for weeks. M
 
 The note says it better than I can now. I imagined making dozens of interfaces like this one every week, if making and changing them became easy enough. Each would be built around one person's real work and could live a short time; the documents it produced had to stay recoverable and durable. And the flow we wanted to aim for was not the one software teams use, with a branch, a preview, a review and a release. It was four verbs: *ask, the agent adapts, try, keep or undo.*
 
-The note also says, in a sentence I'm glad we wrote, what must not be claimed: the flow was a direction, not a feature that existed.
+The note also says, in a sentence worth keeping, what must not be claimed: the flow was a direction, not a feature that existed.
 
 * * *
 
