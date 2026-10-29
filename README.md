@@ -28,6 +28,10 @@ Every claim carries a receipt. Receipts live in `src/lib/proofs.ts` (claim, chip
 
 Each demo lives in `src/app/demos/<name>/` and its media in `public/demos/<name>/`. `src/app/demos/layout.tsx` adds a 44px bar; the demo fills `calc(100dvh - 44px)` (`.demo-stage`). Home posters are read from `public/demos/<name>/media/poster.png` (1600×1000).
 
+## Safe to merge
+
+`src/lib/clearance.ts` holds two flags and maps every demo, receipt and entry to one of them. A production build leaves out whatever is not cleared (no link, 404 on the route and its files, sections rebuilt without it); `next dev` shows everything, and so does `SHOW_UNCLEARED=1 yarn build && yarn start`.
+
 ## Design
 
 Paper and ink, one stamp-vermilion accent for receipts. Newsreader (text, display) and IBM Plex Mono (labels, receipts). Tokens in `src/app/globals.css`, light and dark (system or the header toggle).
