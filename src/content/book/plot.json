@@ -98,6 +98,27 @@
       "text": "A and B of equal difficulty; the answer key computed from the same variables.",
       "chapter": "05-the-counter",
       "intensity": 2
+    },
+    {
+      "date": "2026-06-03",
+      "title": "666 bytes",
+      "text": "An AGENTS.md that defines done without ever mentioning checks.",
+      "chapter": "06-augmented-or-alienated",
+      "intensity": 2
+    },
+    {
+      "date": "2026-06-04",
+      "title": "Augmented or alienated",
+      "text": "A workshop on posture: delivery against meta-cognition.",
+      "chapter": "06-augmented-or-alienated",
+      "intensity": 3
+    },
+    {
+      "date": "2026-06-10",
+      "title": "Absorb the mental load",
+      "text": "At 22:52, the question the whole system will answer.",
+      "chapter": "06-augmented-or-alienated",
+      "intensity": 3
     }
   ]
 }

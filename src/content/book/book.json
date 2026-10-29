@@ -3,9 +3,12 @@
   "subtitle": "From a button with a logo to a fleet of agents, 2023–2026",
   "author": "Floris Tisseyre",
   "epigraph": {
-    "text": "We come back to our job as engineers, which is to understand problems and find new solutions to them.",
+    "text": "We come back to our job as engineers, which is to understand problems and find innovative solutions to them.",
     "source": "A prompt I typed on 4 June 2026, translated from French"
   },
-  "voices": { "author": "Floris", "agent": "Claude" },
+  "voices": {
+    "author": "Floris",
+    "agent": "Claude"
+  },
   "historyFrom": "2026-10-29T05:30:00+01:00"
 }

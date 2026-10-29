@@ -39,5 +39,12 @@
     "date": "2026-10-29T06:06:47+01:00",
     "durationMs": 840000,
     "text": "Chapter five is where your own words start. From 2 March 2026 the prompt history keeps them to the second, so the chapter can quote you instead of your commits.\n\nTwo corrections came out of rereading the raw history. Your question about cost (12:14:09) came 21 seconds *before* `/cost`, not after it, so the scene puts the question first. And \"Still the same errors\" was typed three times, not twice: deduplication had hidden one. I quote all three, with their seconds.\n\nThe 7 April evening is told through your constraints (keep the order of difficulty, keep control of the values, two columns of corrections) and through the file it produced, where the answers are computed from the same variables as the questions. The 57-day silence after it is stated, not explained."
+  },
+  {
+    "id": "t7",
+    "who": "agent",
+    "date": "2026-10-29T06:08:38+01:00",
+    "durationMs": 1020000,
+    "text": "Chapter six is the workshop of 4 June and the night of 10 June. Your prompts give the workshop almost minute by minute, from the 666-byte `AGENTS.md` you made deliberately subtle to the quiz saved at 10:28:05 and the PDF at 11:47:22, after \"I don't have my bank card\".\n\nThe one thing I couldn't write is the room. Nothing you typed after that morning mentions it: how many people came, what they found, who answered \"There's GraphQL?!\". The chapter says so plainly, and it's the first question for this chapter.\n\nI placed the founding idea of your system here, on 10 June at 22:52, rather than in the next chapter, so that the workshop and the system sit side by side. One is about keeping your thinking while delegating; the other is about delegating the load and not the thinking. The chapter closes on your line of 11 June: \"Why consume tokens if we can write a predictable script?\""
   }
 ]

@@ -31,6 +31,10 @@
       {
         "chapter": "05-the-counter",
         "text": "asks what a fix cost before asking if it worked, then stops insisting and goes to look"
+      },
+      {
+        "chapter": "06-augmented-or-alienated",
+        "text": "teaches engineers to keep their thinking, and asks a system to carry his mental load"
       }
     ],
     "links": [
@@ -84,6 +88,10 @@
       {
         "chapter": "05-the-counter",
         "text": "loops on the same errors, and is asked to explain line 109"
+      },
+      {
+        "chapter": "06-augmented-or-alienated",
+        "text": "is quietly biased to rush, then rescues a workshop in four minutes"
       }
     ]
   },
@@ -107,6 +115,31 @@
       {
         "chapter": "05-the-counter",
         "text": "needs two versions of one test, of equal difficulty, so nobody copies"
+      }
+    ]
+  },
+  {
+    "slug": "participants",
+    "name": "The participants",
+    "aliases": [
+      "participants",
+      "the participants",
+      "the room"
+    ],
+    "role": "engineers at a software craft conference, 4 June 2026",
+    "summary": "Pairs and trios at one keyboard, handed a backlog and a subtly biased agent.",
+    "evolution": "From delivering with AI to deciding at every output.",
+    "traits": "Unknown to the book: nothing records who they were or what they said.",
+    "links": [
+      {
+        "slug": "narrator",
+        "text": "the facilitator who set the trap"
+      }
+    ],
+    "arc": [
+      {
+        "chapter": "06-augmented-or-alienated",
+        "text": "play the game of delivery, then of meta-cognition"
       }
     ]
   }
