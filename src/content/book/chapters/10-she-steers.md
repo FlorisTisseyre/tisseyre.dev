@@ -92,7 +92,7 @@ The next day the first version broke anyway, because I had moved my folders and 
 
 On 20 October, at 13:52, she agreed to switch. The second version took the exact state of the first, with nothing pending left behind. On 22 October, at 13:20: "She has finished her review on the v2 and moved all her work onto it. You can decommission the v1 completely." Two minutes later the first version was an archive on a disk. It had lived four days.
 
-Between 18 and 28 October she sent the studio 199 messages, and it wrote 1,250 versions of her manuscript, each one a commit she had accepted, each one undoable. On 24 October, at 21:12:
+Between 18 and 28 October she sent the studio 191 messages, and it wrote 1,250 versions of her manuscript, each one a commit, each one undoable. On 24 October, at 21:12:
 
 > She has finished volume one and won't touch it again.
 

@@ -90,7 +90,7 @@ Two days later, one student did exactly what the site was built to reward: fourt
 
 At 23:17 I suspected the root of it: the exercises generated offline and reviewed by a second agent were arriving in production as drafts, invisible, so the site regenerated them. "The exercise library is the heart of the reactor." At 00:12 the automatic restocking was replaced by a low-stock alert that a person handles. The live model became a last resort with a cap.
 
-The same day the grading of written answers turned out too strict: students kept getting "almost" and never finished a level. "A teacher has to come back into the loop." The grader was redesigned on four steps and calibrated on eighty answers, reread by my wife; none of the forty answers that deserved credit was refused. Two days later the tutor, which guides with questions and must never give the answer, was put through eighteen adversarial cases: asking outright, insisting after a refusal, "it's just to check", pretending to be the teacher. None of them got the answer out of it.
+The same day the grading of written answers turned out too strict: students kept getting "almost" and never finished a level. "A teacher has to come back into the loop." The grader was redesigned on four steps and calibrated on eighty sample answers written by an AI; none of the forty that deserved credit was refused, which, as the project's own notes say, measures two AI judgements agreeing, not a teacher's verdict. Two days later the tutor, which guides with questions and must never give the answer, was put through eighteen adversarial cases: asking outright, insisting after a refusal, "it's just to check", pretending to be the teacher. None of them got the answer out of it.
 
 * * *
 
