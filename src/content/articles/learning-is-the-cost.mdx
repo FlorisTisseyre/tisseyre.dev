@@ -1,0 +1,82 @@
+export const metadata = {
+  title: "Building is nearly free. Learning is the expensive part.",
+  summary:
+    "When an agent builds a feature in an hour, the hour is not the cost. The cost is the week spent on the wrong thing without knowing it. Four things I built, kept or killed, and what each one taught me.",
+  date: "2026-10-29",
+  kicker: "Essay · Product",
+  length: "6 min",
+  draft: true,
+  clearance: ["employer-contract", "user-consent"],
+};
+
+<Lead>In October I typed this to an agent, in French, in the middle of something else: building costs almost nothing now, but learning can cost enormously when it is badly run, and even more when it is swept under the rug. I have been organising my work around that sentence since.</Lead>
+
+## The cost moved
+
+For twenty years the expensive part of software was making it. Estimates, sprints and roadmaps all exist to ration that effort. With coding agents the effort collapsed. A mod for Claude Code takes me a day. The first working version of a writing studio for one novelist took a day.
+
+The cost did not disappear. It moved. It now sits in three places:
+
+- **Building the wrong thing**, confidently, because building was so cheap that nobody stopped to ask.
+- **Learning slowly**, because the real user sees the thing a week later instead of the same day.
+- **Learning nothing**, because the agent worked around the problem and nobody wrote down what it hid.
+
+The last one is the worst. A team that ships the wrong feature at least finds out. A system that silences a problem knows less after the work than before.
+
+## Four things I learned by building
+
+| What I built | How long it lived | What it taught me |
+|---|---|---|
+| A reviewer that judged each step of an agent's work | 25 hours, then deleted | A second stream of LLM text does not reduce the load. Change the shape instead. |
+| An agent that fixes the top production error every night | One night of fixes, all rolled back | A fix that makes an error disappear is not a fix. Investigate; let a human decide. |
+| A proofreading tool for a novelist | Rewritten the same day, archived after 4 days | She does not type her text. She discusses it. |
+| A badge that cracks when a student stops revising | Changed the day students pushed back | A sanction with no consequence does not count. |
+
+### The reviewer I killed in 25 hours
+
+I wanted rigour from my agents. So I built Popper: before each step, the agent stated where it started, what it wanted to change and how we would know it was done; a reviewer model judged the plan, then judged the result, in a side panel. At first, commits were refused without an accepted step.
+
+I built it in one day, five commits. I deleted it the next morning, about 25 hours after the first one <Receipt id="popper-killed" />. My notes to the agent that morning were blunt: steps collapsed as soon as they needed adjusting, refusing commits broke the review tool that did add value, the panel was mostly noise, and it burned my quota.
+
+Twenty-five hours was cheap for what it taught: the problem was the shape of what agents put in front of me, not a lack of commentary. The same complaint, sharper three weeks later, led to the cards my agents use today ([Show, don't write](/writing/show-dont-write)).
+
+### The night of fixes I rolled back
+
+At my day job I set up one agent per production service, every day: take the top error source of the last 24 hours, find the root cause, propose the fix. The first night, the agents fixed things. Every one of those fixes was rolled back. They changed behaviour so that the errors would stop, not so that the system would be right <Receipt id="prodfix-rollback" />.
+
+The tool now investigates only: root cause, the original intent of the code, who owns it, and a triage issue with a proposed fix. A human decides. The lesson is written in the tool's playbook, where the next agent reads it, not in my memory.
+
+### The writing tool I rebuilt the same day
+
+For a novelist revising her book, I first built a classic proofreading tool: scene cards, structured passes for structure, continuity and style. That same evening the brief was rewritten around one observation. She does not type her text. She talks about it and lets the model rewrite <Receipt id="atelier-pivot" />. The structured passes went; the conversation became the centre. Four days later the first version was archived <Receipt id="atelier-v1-archived" />.
+
+Usage settled it. In the 11 days from 18 October, 191 of her messages became 1,250 versions of the manuscript. Only 2 sessions were typed by hand in the pages <Receipt id="atelier-usage" />. If I had protected the first version because it had cost me something, she would have had a tool built for someone else.
+
+### The badge that had to break
+
+In tanpi, the maths practice site I built for a teacher and her class, a badge earned on a chapter decays if the student stops revising. At first, a forgotten badge only showed a crack. The students said it plainly: if the badge breaks with no consequence, it doesn't matter. The same day the crack became a real lost level <Receipt id="tanpi-badge-rule" />.
+
+No design review would have produced that sentence. The students did, because the thing was already in their hands.
+
+## What I organise around instead
+
+**Name what you want to learn, not what you want to build.** A ticket that says "build a step reviewer" ends when the code exists. A ticket that says "does a step reviewer make agents more rigorous without costing me attention?" ends when I know. The second one makes the cost in attention and quota part of the answer from day one.
+
+**One hypothesis per experiment.** When an experiment changes three things at once and works, I have learned nothing about which one mattered. I keep experiments small enough that a failure points at its cause.
+
+**Put the real user in front of it the same day.** The novelist and the students taught me more in an afternoon than a week of my own reasoning. The cheaper the build, the less excuse I have for showing it late.
+
+**Kill without mourning.** I wrote Popper in a morning. Defending it would have cost more than writing it. *Do everything doable, fast. Think when the stock runs out.*
+
+**Write the lesson where the next agent will read it.** A lesson that stays in my head is lost the moment I open a new session. So every failure becomes a mechanical rule: a line in an instruction file, a hook, a test named after the symptom. Every success becomes a recipe the next agent can follow.
+
+## How to apply it
+
+1. **Rewrite your next ticket as a question.** What will you know at the end that you don't know now? If the answer is "nothing, we'll just have it", ask whether you need it.
+2. **Set a kill date before you start.** For a tool for yourself, one day of use is often enough. Decide in advance what evidence keeps it alive.
+3. **Ban silent workarounds.** Ask agents to say what they could not fix and why. A failure reported is learning; a failure hidden is debt.
+4. **Show the real user the first version on the day it runs.** Not a mockup in a meeting. The thing, in their hands.
+5. **Keep a place for lessons that every agent reads.** One shared instruction file, a skills folder, a list of rules with the incident that caused each one. Check a week later that agents follow them.
+6. **Count what you killed.** If nothing you built in a month was thrown away, you are probably not learning fast enough. Or you are keeping things out of attachment.
+
+Agents make building nearly free. They do not make learning free. They make it the only part of the job worth optimising.

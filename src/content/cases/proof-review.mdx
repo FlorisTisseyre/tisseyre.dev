@@ -1,0 +1,126 @@
+export const metadata = {
+  title: "A judge that makes my agents prove their work",
+  summary:
+    "Every commit my agents make goes to a second model that never saw the session. It asks the agent for facts, not me. On one feature it demanded 81 proofs and caught a leak the diff did not show.",
+  date: "2026-10-29",
+  kicker: "Case study · Evaluation",
+  length: "7 min",
+  draft: true,
+  clearance: ["employer-contract"],
+};
+
+<Lead>I run several coding agents in parallel. Reading every diff they write costs me more than it cost them to write it. So I stopped reading first. Each agent commit now goes to an independent judge that asks the agent for proofs. I see the commit only when the proofs are attached, with a level of attention and at most three yes/no questions.</Lead>
+
+## The need
+
+By early October my agents wrote code faster than I could review it. I was the bottleneck of my own setup. The usual answer, reading the diff, had two problems.
+
+- **It doesn't scale.** Generating a commit got cheap. Reading one didn't. Every agent I added made the queue longer.
+- **It reads the wrong thing.** A diff shows code. It doesn't show what the code does: the real logs, a partner's real response, a consumer in another repository.
+
+Asking the agent didn't help either. An agent is bad at grading itself: its summary is a claim, not evidence. The judge's instructions now open on that sentence: "Coding agents over-report confidence; their statements are claims, not evidence." <Receipt id="revue-design" />
+
+## What exists, and what it leaves open
+
+| Approach | What it gives | What it leaves open |
+|---|---|---|
+| A human reads the diff | judgement | cost grows with every line; blind to runtime |
+| The agent's own summary | speed | raises trust more than it finds errors |
+| Model graders in evals | scale | offline, fixed tasks, not my commits |
+
+I read how the best open-source agent IDE handles this, in its code. In Orca, trust comes from permission modes, a human line review of the diff whose notes go back to the agent, and the hosted PR checks. There is no model reviewer, no proof requirement, no push gate. <Receipt id="revue-orca" />
+
+Research says why summaries alone are a trap: <Receipt id="revue-trust-research">two 2026 studies found that summaries of what a model or an agent did raise trust more than they help people catch its errors</Receipt>.
+
+The gap, for my daily work: nobody asks the author for the evidence a diff cannot contain. Nobody separates what a fact can settle from what only the owner can decide. And nobody calibrates the reviewer on the one person it serves.
+
+## The approach
+
+### An independent judge
+
+For every agent commit in my repositories, a Sonnet with no session context receives the diff, the proofs attached so far, its instructions and the lessons I adopted. It did not write the code and owes it nothing.
+
+### Two readers
+
+The judge writes to two people.
+
+- **To the agent: demands.** Everything a fact can settle. A missing test, a missing capture, a question whose answer is a fact ("does the front still read this field?").
+- **To me: questions.** At most three, yes or no, in plain words, and only when my answer could change what users see in production, money or data. Most commits get none.
+
+An empty question teaches me to ignore the judge. Its instructions say so: "Waste his attention and the system fails as surely as missing a risk."
+
+### Proofs by kind of change
+
+"Prove it works" is not a demand. A demand names the screen, the consumer, the environment, the boundary. The catalogue has 14 kinds of proof. <Receipt id="revue-catalogue" /> A few of them:
+
+| Change | Proof the agent must bring |
+|---|---|
+| Visible UI | a capture of every screen touched, each viewport, before and after for a fix |
+| Backend API | every consumer on the other side, found across the whole organisation, proven by a real call or a contract test |
+| Third-party call | one real sandbox call, request and response |
+| Business rule | boundary cases as tests (below, at, above), plus one real call |
+| Migration | applied on a database with data, replayed on an empty one |
+| Flaky test fix | ten green runs in a row |
+
+### Three rounds, then the truth
+
+The agent attaches its proofs and asks for a new judgment. Three rounds at most. What is still unproven reaches me labelled as such, at a level of at least "skim".
+
+### Levels of attention, and a gate
+
+Four levels: nothing to see, skim, careful read, colleague review. Payments, migrations, auth and security are at least a careful read, whatever the judge thinks; it asks for a colleague itself when it should. <Receipt id="revue-design" />
+
+An agent never pushes. The push happens on my click, and only once every older agent commit of that repository has been reviewed. <Receipt id="revue-push-gate" />
+
+Where a rule is enough, no model runs. A commit that only bumps dependencies within the same major version, with no payment or access package, is "nothing to see" without a model call. <Receipt id="revue-deps" />
+
+### It learns from my reviews
+
+Every verdict becomes a label: the judge's call, my decision, my click, then what happened after the push. A revert, a fix rewriting the same lines within seven days, or a red CI marks the outcome bad. Once a week a model proposes at most three lessons. Each one is replayed on my past reviews and only proposed if it adds no miss. I adopt it, or not.
+
+Trust is counted per repository. After twenty "nothing to see" with no miss and a known outcome, the board offers to push that repository's commits without me. Nothing switches on its own. <Receipt id="revue-loop" />
+
+## The result
+
+- **210 agent commits judged** since 6 October, across 20 repositories. <Receipt id="revue-judged" />
+- **$0.22 per judgment** on average, $0.74 at the 90th percentile. <Receipt id="revue-cost" />
+- **Calibration.** On 25 October I replayed the judge on 15 of my past reviews. Agreement went from 0 to 9 out of 15. Of the 6 remaining gaps, 4 are product questions I want it to keep asking. <Receipt id="revue-calibration" /> The surprise was where the error sat: the model's own level was right. My hand-written rules that raised it were wrong, and I removed them. The 23 replays cost $1.56. <Receipt id="revue-replay" />
+- **Lessons have a price, and the replay shows it.** The one lesson adopted so far removed the only miss on its replay set, at the cost of one more over-cautious call. <Receipt id="revue-lesson" />
+
+### One feature, end to end
+
+A delivery feature at my day job: when the delivery partner's courier needs a PIN at hand-off, the customer must see it on the order page. Two repositories, a Kotlin backend and a React front. One day.
+
+| Who | What |
+|---|---|
+| Me | 6 decisions: the task, the scope, the storage, the branch, the wording, merging the commits. 2 commits read. |
+| The agent | 27 files, a database migration, a real call to the partner's sandbox, the wording in 7 languages, captures on the test environment |
+| The judge | 81 proofs demanded, 17 on the backend and 64 on the front, over at most three rounds per commit |
+
+<Receipt id="proof-case" /> <Receipt id="proof-pin-detail" />
+
+Among the demands: the migration replayed on an empty database, the API's consumers searched across the whole organisation, captures with and without a PIN on mobile and desktop, and the PIN absent from every log.
+
+That last one caught a bug. The agent had kept the PIN out of the logs by overriding how the object prints itself. It looked right in the diff. To prove it, the agent read the real logs of the test environment: the framework's command bus logs fields by reflection and never calls that method. The PIN would have gone out in clear. The fix marks the field as personal data. The test sends a command through the real logging middleware: red without the fix, with the PIN in clear; green with it, masked. <Receipt id="proof-leak" />
+
+No reviewer reading the diff would have seen it. I wouldn't have.
+
+What stayed unproven: a real PIN callback. The partner's sandbox doesn't emit one. The judge passed it to me as unproven, and it went on the checklist for after release.
+
+The session changed the tool too. I asked "why so many commits for one topic?" That evening it became a rule: one commit per feature and repository, fixes folded in. Seven backend commits became one. <Receipt id="proof-one-commit" />
+
+## Limits
+
+<Receipt id="revue-limits" />
+
+- **One repository at a time.** The judge can't see how another repository consumes a config. I checked one false positive of exactly that kind.
+- **Agreement, not accuracy.** The ground truth is my clicks. One reviewer, 15 replayed reviews, 9 agreements.
+- **Silent failure, still.** As of 28 October, a judgment that fails falls back to "skim" without saying so. That is next on the list.
+- **No measure of time saved yet.** I know what it costs per commit. I haven't measured what it saves me.
+- **A colleague still reviews the dangerous commits.** The judge decides when to call one, it doesn't replace one.
+
+## What it adds up to
+
+My role moved from reading code to deciding, and to judging a summary that is already proven. I only act as the judge after the judge.
+
+The recipe, if you want to build your own: [Don't read the agent's code. Make it prove its work.](/writing/prove-it)

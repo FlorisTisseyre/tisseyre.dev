@@ -1,0 +1,88 @@
+export const metadata = {
+  title: "Temporary interfaces: one per need, and the document stays",
+  summary:
+    "When an agent builds a working interface in minutes or days, the interface stops being an asset to maintain. Build it for one person and one need, let their use correct it, throw it away. What has to last is the document underneath.",
+  date: "2026-10-29",
+  kicker: "Essay · Interfaces",
+  length: "6 min",
+  draft: true,
+  clearance: ["user-consent", "employer-contract"],
+};
+
+<Lead>For most of my career an interface was an asset. You designed it once, for many users, and maintained it for years. With coding agents I now build interfaces the way I write a script: for one person, one need, a few days or a few weeks. The interface is disposable. The document it edits is not.</Lead>
+
+## The cost moved
+
+The first sign was speed. An agent that had never seen my component kit built a decision board, with local data sources, decision buttons and an apply step with confirmation, in 2 min 14 s of agent work. About four minutes end to end, timed from the session transcript <Receipt id="ti-board" />. I had first announced "4 minutes". The transcript said otherwise, and I corrected the note the same evening.
+
+The second sign was a real user. A writing studio for one novelist took 86 commits over 11 days, built along her actual sessions <Receipt id="atelier-build" />.
+
+When an interface costs minutes to days instead of months, "one product for many users" stops being the only shape worth building. A third shape appears: an interface for exactly one person, kept as long as the need lasts.
+
+## The test case: one book, one author
+
+The author was revising her novel by talking to ChatGPT. It worked, with two gaps: the chat regenerated the whole book at every exchange, and she could not see what had changed <Receipt id="atelier-brief" />.
+
+My first guess was wrong. I built a proofreading tool, with scene cards and structured review passes. The same day, I rewrote the brief around what she actually did: she does not type her text, she discusses it and lets the AI rewrite <Receipt id="atelier-pivot" />. The studio became a conversation next to the book, with every proposed change shown in the page, to accept, refuse or undo.
+
+The usage settled the question. <Receipt id="atelier-usage">In 11 days, 191 of her messages became 1,250 versions of the manuscript; only 2 sessions were typed by hand.</Receipt> The full story is in [the case study](/work/atelier).
+
+What matters for this essay is what that interface is, and what it is not. It knows one book, one reader, one home network. It would make no sense as a product. It is exactly right for her, for now.
+
+## Four rules I now follow
+
+### 1. One real person, watched in real use
+
+Not a persona, not a survey. A person I can watch use the thing on day one. My first version is usually wrong, and her first session tells me how. I cannot judge an interface on paper; I need to see it in use, the same way I ask agents to show me three options for real rather than describe them.
+
+Each change to the studio answered something seen the day before: a quota hit, a long session, a second volume arriving as a PDF, the laptop going to sleep mid-message <Receipt id="atelier-log" />. None of it was on a roadmap.
+
+### 2. The document outlives the interface
+
+Decide this first. The book lives as one Markdown file per chapter, in its own git repository, readable without the app. Every accepted change is a commit whose message is the author's own request.
+
+So the app can die. Its first version lived four days and was archived <Receipt id="atelier-v1-archived" />. Not a word was lost, because no word lived in the app.
+
+### 3. The protections belong to the base, not to each interface
+
+Versions, backup, restore, checks: these are what make a throwaway interface safe to use. My working note says it plainly: they belong to a common base, and must not be rebuilt for every interface <Receipt id="ti-note" />.
+
+In the studio, undo is a `git revert`, a conflict is shown and never resolved silently, and the first volume is locked against edits <Receipt id="atelier-mechanics" />. Those guarantees are boring on purpose. They are what lets the interface on top be cheap.
+
+### 4. Check imported data against what the eye sees
+
+Importing her "corrected" PDF read text that was not visible on the page: the pages had been recomposed from cut strips. A second text extraction would have agreed with the first and been wrong too. The rule I kept: imported data is checked against the rendering <Receipt id="atelier-pdf" />.
+
+## Where I want to go: ask, adapt, try, keep or undo
+
+Today, changing the studio still goes through me and a coding agent. The direction I wrote down on 17 October is shorter: the person asks inside the interface, the agent adapts it, she tries it, she keeps it or undoes it <Receipt id="ti-note" />.
+
+I have not built that yet, and the note says so. My earlier draft of the flow looked like a software delivery process: request, isolated version, preview, my approval, release. That is the wrong default for a private app used by one person. What I want instead:
+
+- simple, reversible changes apply directly, with undo one click away;
+- display preferences are settings, not generated code;
+- code changes are prepared and verified in the background, without showing her branches, tests or deploys;
+- anything touching existing data, access or cost is handled by its real consequences. A simple flow never justifies a lost manuscript or a hidden bill.
+
+The first loop to prove is small: from inside the studio, ask for a side gallery, see it appear, adjust it by talking, undo it. Before it counts as done, I will measure:
+
+- the time from request to usable interface;
+- how many times I had to step in;
+- whether she can try and undo without help;
+- whether the documents survived every change.
+
+## What it is not
+
+- **Not a platform.** I am not building a general system before one useful loop has been proven on one real person.
+- **Not a replacement for products.** A product serves many users and must be maintained. A temporary interface serves one and must be replaceable.
+- **Not free.** It runs on subscription quotas, and the agent that changes the code consumes them too. The studio says when a quota is reached instead of quietly switching to paid API calls.
+
+## How to apply it
+
+1. **Pick one person and one task you can watch this week.** Not a market. Someone who already does the task, badly or with friction.
+2. **Write the brief as the gaps in what they already do.** Two or three lines. Keep what already works; she kept her conversation.
+3. **Decide where the data lives before you write any interface.** Plain files, git, or a database with an export. It must be readable without your app.
+4. **Ship the smallest version on day one, and watch the first session.** Expect to throw away your first guess. Rewrite the brief the same day if the session says so.
+5. **Make every change visible and reversible.** A diff in context, accept or refuse, revert. That is what lets a non-technical person trust an agent with their work.
+6. **Keep a three-column log: date, observed, change.** Each change answers one observation. If you cannot fill the "observed" column, do not build it.
+7. **Plan the end.** When the need ends, archive the app and keep the documents. If that step would lose anything, step 3 was skipped.

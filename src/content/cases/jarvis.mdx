@@ -1,0 +1,99 @@
+export const metadata = {
+  title: "Jarvis: an IDE above my coding agents",
+  summary:
+    "Many Claude Code agents in parallel, one engineer. The bottleneck stopped being code and became me: who is waiting, what is proven, what is left. Jarvis is the layer I built above them in six weeks.",
+  date: "2026-10-29",
+  kicker: "Case study · Agent tooling",
+  length: "7 min",
+  demo: "/demos/jarvis",
+  draft: true,
+  clearance: ["employer-contract"],
+};
+
+<Lead>Jarvis is a daemon, a visual brain, 15 mods on Claude Code's plugin API and about 37 command-line tools, built in <Receipt id="jarvis-commits">801 commits over six weeks</Receipt>. It has one job: cut the mental load of running many agents at once, so I go faster without burning out.</Lead>
+
+## The need
+
+By the autumn of 2026 I was running several Claude Code agents in parallel every day, each in its own terminal tab, on several repositories. Generating code was no longer the hard part. Three other things were:
+
+- **Knowing who is waiting on me.** The only way to find out was to walk the ring of tabs.
+- **Reading.** Over 30 days, the endings of my agents' turns alone came to <Receipt id="jarvis-text-volume">about 65 pages of text per working day</Receipt>. Plain text, in a terminal, to read before deciding anything.
+- **Trusting.** A diff tells me what changed, not whether it works.
+
+On 5 October I wrote it plainly in a session: <Receipt id="jarvis-bottleneck">I was becoming the bottleneck</Receipt>. Adding agents made it worse, not better. The work to do was not "more automation". It was a system that absorbs the load of the parallelism and hands me only the decisions.
+
+## The approach
+
+### What the leaders already do
+
+I did not start from my idea. Before the first line of the daemon, I had three studies on the table:
+
+- A state-of-the-art digest on six angles (Claude Code mods and agent channels, IDE architectures, interception and contracts, windowing, agent-UI protocols, malleable software). A separate verifier checked it: <Receipt id="sota-verified">45 claims confirmed, 3 corrected</Receipt>, each correction carried into the design.
+- A market scan of how agent products show a turn while it runs and after it ends: <Receipt id="survey-products">20 products, the strongest open-source one read in its code at a pinned commit</Receipt>.
+- About twenty open-source cockpits and agent runtimes, <Receipt id="combine-pinned">cloned and read at pinned commits</Receipt>. I also <Receipt id="combine-orca-trial">lived in the most-starred cockpit, Orca, for four days</Receipt> before dropping it. That story, and what I took from each, is in [I didn't rebuild the market's tools](/writing/combine-the-best).
+
+### What nobody solves
+
+The survey ended on a gap, not a feature list. <Receipt id="jarvis-gap">No product I found models the work the way I live it</Receipt>: spaces, subjects, tickets, and the agents on them. Fleet views had converged on good ideas (whoever needs you goes first, one line of status per agent), but <Receipt id="combine-multirepo-gap">scoped to one repository per task</Receipt>. My subjects span several repositories, trunk-based, with several agents and one human.
+
+### The answer: one door, one screen, proofs
+
+<Figure
+  src="/images/cases/jarvis/brain.webp"
+  alt="The Jarvis brain: a radial graph of spaces, subjects and agents around the daemon, with a list of agents on the left"
+  caption="The brain on demo data. Diamonds are agents in their space's colour. A question mark means the agent waits for me; an eye means commits to review. Nothing else pulses."
+/>
+
+| Part | What it does |
+|---|---|
+| **jarvisd**, the daemon | Holds the state and routes every action through one door: a typed command with one owner. Every dispatch can be rewritten, then guarded. <Receipt id="jarvis-daemon" /> |
+| **The brain** | One live graph of spaces, subjects, agents and services; the selected agent's turn on the right. <Receipt id="jarvis-brain" /> |
+| **The bridge** | A mod in each interactive session that streams the turn to the daemon, with no process launched. A question shows in the terminal and in the browser; the first answer wins. <Receipt id="jarvis-bridge" /> |
+| **15 mods** | Guards and habits inside every session: no `git push` by an agent, a quota guard, agents in the same repo that talk and never commit each other's files. <Receipt id="jarvis-mods" /> |
+| **~37 CLIs** | One door per need, short output written for an agent, the same exit codes everywhere. <Receipt id="jarvis-clis" /> |
+| **Boards** | Local web pages over CLI data, linked to an agent session in both directions. <Receipt id="jarvis-board" /> |
+
+Two design rules carry most of the weight.
+
+**The origin of an action is stamped by the transport, never declared by the caller.** An agent can read everything Jarvis knows. It cannot launch another agent: the kernel refuses any write from an agent origin that a command does not explicitly open to agents.
+
+**Show the state, not the stream.** A finished turn folds into one line ("worked 5 min · 5 tools") with the conclusion underneath. When the agent needs a decision, it does not end on a paragraph: it poses a card and waits for a click. That came from measuring my own sessions, and it has its own essay: [Show, don't write](/writing/show-dont-write).
+
+<Figure
+  src="/images/cases/jarvis/agent-card.webp"
+  alt="An agent card in the brain: the conclusion first, then a checklist of proofs (bug reproduced, tests green, staging matches), and the rollout left as my call"
+  caption="One agent, on demo data. The conclusion comes first, each claim carries its proof, and the only thing left to me is the decision the agent cannot take."
+/>
+
+### Around the brain
+
+Jarvis also holds the work I no longer want to hold in my head:
+
+- **Agents prove their commits** to an independent judge before I read them. [Proof review](/work/proof-review) is the full case.
+- **Recurring upkeep runs without me.** A plain script checks; an agent wakes only when a fact is new. Over one week, <Receipt id="ktlo-checks">2,143 of 2,686 checks closed with no model call</Receipt>. The principle is in [Deterministic first](/writing/deterministic-first).
+- **Each subject keeps a short state file**, <Receipt id="jarvis-state-file">rewritten at every closed step</Receipt>. A new session opens from that file alone. Once an agent is on track, I close the subject, in my head and on screen.
+
+## The result
+
+- **Built along the need.** The design document is dated 22 October; <Receipt id="jarvis-daemon">the daemon kernel landed four days later</Receipt>, with the brain on top of it the same day.
+- **Measured, then fixed.** Agents felt slow in the brain. The obvious suspect was the interface. Measurement said otherwise: my own background tooling was launching 15,000 to 18,000 processes an hour and saturating the laptop's security agent queue. Ranked by launches per hour and fixed top-down, <Receipt id="exec-storm">a process launch went back from 255 ms to 2 ms</Receipt>. The brain's latency went <Receipt id="ui-latency">from 3–5 s to 17 ms</Receipt>.
+- **Cheap where it can be.** Most recurring checks never call a model. When one does, the cost is counted: <Receipt id="revue-cost">$0.22 per judgment on average</Receipt>.
+- **Plan B kept, not shipped.** I built a headless engine on the Agent SDK and measured it. <Receipt id="jarvis-sdk-plan-b">It stays on a branch</Receipt>: the bridge inside the real interactive session keeps every mod and the terminal alive at the same time.
+
+What I have not measured yet is the effect on me: time saved, decisions per day, agents I can follow at once. Until that measurement exists, this page claims tooling, not productivity.
+
+## Proof
+
+Every number above opens its receipt. The Jarvis repository is private: a walkthrough of the code, the commits and the reports is on request.
+
+The demo is the real interface, not a mock-up. <Receipt id="jarvis-demo-data">The brain and subject boards run their own code on a made-up world</Receipt>: four spaces, twelve subjects, ten agents, a fictional online grocery shop. Actions are inert.
+
+<Figure
+  src="/demos/jarvis/media/jarvis-demo.mp4"
+  poster="/demos/jarvis/media/poster.png"
+  video
+  alt="50-second walkthrough of the Jarvis brain on demo data"
+  caption="50 seconds on demo data: what waits for me comes first, agents show instead of writing, each subject is a pile."
+/>
+
+[Walk into the demo →](/demos/jarvis)

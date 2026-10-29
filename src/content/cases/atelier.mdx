@@ -1,0 +1,97 @@
+export const metadata = {
+  title: "A writing studio built for one novelist and one book",
+  summary:
+    "A non-technical author revises her novel by talking to an agent; every change shows in the page, to accept, refuse or undo. In 11 days, 191 of her messages became 1,250 versions of the manuscript. The book lives outside the app, so the app can be thrown away.",
+  date: "2026-10-29",
+  kicker: "Case study · Writing studio",
+  length: "6 min",
+  demo: "/demos/atelier",
+  draft: true,
+  clearance: ["user-consent"],
+};
+
+<Lead>This is not a product. It is an interface for one person and one task: a novelist revising her two-volume book with an AI. I built it in days, got the first version wrong, and corrected it the same day by watching how she actually works. The manuscript lives outside the app, in plain text files under git. The app can disappear tomorrow without losing a word.</Lead>
+
+## The need
+
+The author was already revising her novel by talking to ChatGPT, and it worked. Two gaps, written in the brief <Receipt id="atelier-brief" />:
+
+1. the chat regenerated the whole book at every exchange;
+2. she could not see what had changed.
+
+Generic writing tools solve a different problem: a manuscript you type yourself. She does not type her text. She discusses it, and lets the AI rewrite. The rule for the project fit in one line: we are not building the next NovelCrafter. Keep the conversation she already likes, and make every change visible, reviewable and reversible.
+
+## The approach
+
+### First guess, then correction
+
+My first guess, the version running on 18 October, was a classic proofreading tool: a database, scene cards, structured review passes for structure, continuity and style. The same day I rewrote the brief around the conversation <Receipt id="atelier-pivot" />. The review passes went. The conversation became the centre.
+
+Getting it wrong was cheap. Keeping it would have cost the project. Building is nearly free now; learning is what costs, and here the learning came from watching what she did, not from what I had imagined. That first version was archived four days later <Receipt id="atelier-v1-archived" />.
+
+### Borrow the pattern that already solves "what changed"
+
+The gap was not about generating prose. Any model does that. The gap was trust: seeing each change, deciding on it, getting back to before. Software engineers solved that problem decades ago with diffs, review and revert. So the studio looks like an IDE while an agent runs, in three columns:
+
+- the table of contents on the left;
+- the book in the middle, laid out in 14 × 21 cm pages;
+- the conversation on the right.
+
+When the agent writes, the chapter opens by itself and the diff appears in the page as it happens: struck-through before, highlighted after.
+
+<Figure src="/images/cases/atelier/01-change-to-review.webp" alt="The studio in three columns: table of contents, a chapter page with a proposed change highlighted, and the conversation with the agent" caption="She asks in the conversation (right). The agent edits the chapter, and the change shows in the page (middle) before anything is kept: accept, refuse or retouch, one key each. Synthetic demo book." />
+
+### Change the engine when reality says so
+
+On 19 October, the ChatGPT Plus quota ran out right after the first real rewrite. The agent moved to Claude through the Agent SDK, on a subscription rather than an API key. Its permissions are narrow: file tools only, no shell, no web, writes limited to the book <Receipt id="atelier-engine" />.
+
+## How it works
+
+- **Nothing enters the book without her.** At the end of a turn, each group of rewritten paragraphs becomes a change to sort. An accepted change becomes a git commit on the book's repository, titled with her own message. The agent starts its next turn from its draft and learns what she refused <Receipt id="atelier-mechanics" />.
+- **Undo is a `git revert`.** The history lists every change with its diff and a "go back before" button. A conflict with a newer change is shown, never resolved silently <Receipt id="atelier-build" />.
+- **The agent sees what she sees.** The studio tells the agent which chapter, scene or character sheet is on screen, so "this passage" means something.
+- **The book's memory is kept by the agent and checked by code.** Chapter summaries, character sheets, plot and relationships live as Markdown next to the chapters. Quotes must be exact. A character's presence is computed from invisible scene markers, without AI. A note older than the last edit of its chapter is flagged "to review" from git dates.
+- **Volume I is locked.** The agent can read and quote it for consistency, not change it, unless she opens the lock for one message.
+- **The screen is the printed book.** Pages on screen match the PDF, and a script checks it.
+
+<Figure src="/images/cases/atelier/02-history-revert.webp" alt="History view: one accepted change with its diff in the page and a Go back before button" caption="History: every accepted change, its diff in the page, and “Go back before”. Undo is a git revert, so it is never lost and never silent." />
+
+<Figure src="/images/cases/atelier/03-character.webp" alt="Character sheet with relations, a to-review flag, and a presence chart per chapter" caption="A character sheet written by the agent. The presence chart at the bottom is computed from scene markers, not by AI. “To review” means a chapter it covers changed since." />
+
+## The result
+
+<Receipt id="atelier-usage">In 11 days, 191 messages from the author became 1,250 versions of the manuscript</Receipt>, each one a commit on the book's repository. On the busiest day, 21 October, there were 568 <Receipt id="atelier-peak" />.
+
+Only 2 sessions were typed directly in the pages. That number is the real verdict on my first version: she works by conversation, and the studio was right to be built around it.
+
+## Built along the need
+
+The studio is 86 commits in 11 days, about 14,000 lines of TypeScript and 32 test files <Receipt id="atelier-build" />. Each feature answers something that happened in a session <Receipt id="atelier-log" />:
+
+| Date | Observed | Change |
+|---|---|---|
+| 19 Oct | Quota exhausted after one rewrite | Claude through the Agent SDK |
+| 20 Oct | She works on the story, not only the text | Character, plot and relationship pages |
+| 21 Oct | Long sessions over a whole novel | Context compaction between turns above 300k tokens |
+| 25 Oct | Volume II arrives as a PDF | Two volumes, volume I locked |
+| 27 Oct | A change could not be located in the text | Changes anchored by position; an unplaceable one shown in clear |
+| 28 Oct | The laptop went to sleep mid-message | Draft kept at each keystroke, "connection lost" banner |
+
+None of these was on a roadmap. Each came from watching her use it the day before.
+
+## What is temporary, and what is not
+
+- **Disposable: the app.** It knows one book, one reader, one home network. Its first version lived four days.
+- **Durable: the book.** One Markdown file per chapter, the book's bible, illustrations and notes, all in their own git repository, readable without the app. Every accepted change is a commit with the author's intent as its message.
+- **Separate roles.** Claude edits the text inside the studio. Changes to the software itself happen in separate coding-agent sessions.
+
+The interface serves a real person, and it can be thrown away. The document is what has to last. I wrote about that idea on its own in [Temporary interfaces](/writing/temporary-interfaces).
+
+## Limits, stated plainly
+
+- Changing the interface still goes through me and a coding agent. Asking for an interface change from inside the interface is a direction, not a feature.
+- It runs on a laptop on the home network. No hosting, no other users.
+- It depends on subscription quotas, and says so when one is reached instead of falling back to paid API calls.
+- The numbers here are commit counts. They do not measure a gain in writing speed or quality. She is the judge of that.
+
+[Walk into the demo →](/demos/atelier)

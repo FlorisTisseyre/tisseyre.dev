@@ -1,0 +1,89 @@
+export const metadata = {
+  title: "Show, don't write: what an agent should put on screen",
+  summary:
+    "I measured a month of my own agent sessions: about 65 pages of text per working day, most of it shaped like a table, a choice or an order. So my agents now pose a card and wait for a gesture.",
+  date: "2026-10-29",
+  kicker: "Essay · Agent interfaces",
+  length: "7 min",
+  draft: true,
+  clearance: ["employer-contract"],
+};
+
+<Lead>The first cost of working with coding agents is not tokens. It is reading. Every turn ends with a block of prose, and with several agents running, the prose never stops. I stopped asking agents to write shorter. I gave them something else to put on screen.</Lead>
+
+## Sixty-five pages a day
+
+In late October I extracted every turn from my own Claude Code sessions over 30 days: 2,498 turns I started myself, across 507 sessions. One script, no model call. Then I counted what the agents had written back to me.
+
+- **Volume.** About 3.5 million characters of turn endings, roughly 65 pages of 2,000 characters per working day <Receipt id="turns-volume" />. I was reading a short book a week, written by agents, about my own work.
+- **Shape.** 60% of those endings had an obvious visual form that plain text flattened: a decision to make, a delivery status, a table, a before/after, a screen described in words <Receipt id="turns-measured" />.
+- **Decisions buried in prose.** 469 endings, 19.2%, closed on a decision written as text: a question mark and a few bullets. The native question tool appeared in only 9.8% of turns <Receipt id="turns-decisions" />.
+- **My own patience.** Complaints about text and noise went from 1.9% to 4.3% of my prompts between the first and the fourth week of October. Requests for a visual went from 1.7% to 5.4% <Receipt id="turns-complaints" />.
+
+I had written it to an agent a week earlier, before I had the numbers: *the endless stream of raw text is the number-one problem.* The data agreed, and it told me where to start: decisions.
+
+## What the market already does
+
+Before building anything I surveyed 20 products, from Claude Code, Codex and Cursor to Devin, Replit and Copilot, with each claim tagged verified or inferred <Receipt id="survey-products" />. Two things were settled.
+
+**Folding is solved.** By October 2026, folding a finished turn into one line is mainstream. Cursor shows "Worked for Ns", Amp "Ran 5 commands, read 2 files", Claude Code groups reads into "Read 3 files" <Receipt id="market-fold" />. Nobody needs me to reinvent the summary line.
+
+**The pipes are solved too.** MCP Apps, A2UI and AG-UI carry an interface from an agent to a screen. Products split between free HTML, rich but slow and unpredictable, and a fixed catalog of native components, plainer but fast, safe and good at collecting an answer <Receipt id="cards-catalog" />.
+
+What I could not find was the moment that mattered most in my data: the agent needs a decision from me. In Claude Code the question tool was still a text questionnaire with two to four options. Of 1,454 options my agents had offered me, 26 carried a preview, and every one of those previews was plain text <Receipt id="turns-decisions" />.
+
+That moment is not rare for anyone. In Anthropic's own study of agent autonomy, the most common reason Claude Code stops by itself is to present the user with a choice between approaches: 35% of its pauses <Receipt id="anthropic-autonomy" />.
+
+## Cards, not paragraphs
+
+So the agent now has a `show` tool. It passes a small JSON spec, the card appears in my cockpit, and my gesture comes back to the agent as the tool's result, also in JSON <Receipt id="cards-not-text" />.
+
+<Figure
+  src="/images/writing/show-dont-write/agent-cards.webp"
+  alt="Two cards in the Jarvis cockpit: a delivery card listing what is proven, and a decision card offering two rollout options"
+  caption="Demo data. Left, a read-only delivery card: what is proven, with its evidence, and what is left to me. Right, a decision card: two options, one click, and the answer goes back to the agent."
+/>
+
+The catalog is fixed and small <Receipt id="cards-catalog" />:
+
+| Kind | The agent needs | I give back |
+|---|---|---|
+| question, mockups | one option among a few, with rendered mockups when the choice is visual | the option |
+| table | rows to tick or correct | the rows, edited |
+| rank | an order | the ids, in order |
+| matrix | options weighed against criteria | the option |
+| graph | a branching choice with what follows each branch | the branch |
+| form | several short questions at once | one answer per question |
+
+Read-only cards cover the rest: a delivery, metrics, a timeline, a flow, a before/after, a tree, bars. Those come inside the agent's answer as a fenced JSON block and need nothing from me.
+
+Three rules made it work:
+
+1. **Always a text fallback.** Every card carries one to three lines of text for the terminal, where the agent still runs. Whichever answer arrives first wins.
+2. **Data back, not prose.** The agent receives `{"answers": {"How do we ship the rounding fix?": "Flag first, one market"}}` and does not have to parse my mood out of a sentence.
+3. **Mockups in a cage.** A card may draw HTML for a mockup or a before/after, but only in a sandboxed frame with no script. Everything else is plain components.
+
+Why a fixed catalog rather than letting the model generate any interface it likes? Generated interfaces are good: a 2026 paper on generative UI reports them overwhelmingly preferred over plain markdown, with a telling condition, "when ignoring generation speed" <Receipt id="genui-speed" />. Speed is exactly what I cannot ignore. A decision I make many times a day has to render instantly and render the same way every time.
+
+## Rules change agent behaviour fast
+
+The cards are one day old as I write this, so I will not claim a gain I have not measured. A remeasure is planned once a week of use has piled up.
+
+But I have a smaller measure of how fast a written rule changes what agents put on screen. I asked for every option to read `subtitle · cost · gain`, with the recommended one first. Before the rule, 0 to 1% of options followed that shape. The week the rule went into my instructions, 72% did <Receipt id="convention-adoption" />. One line in a shared instruction file changed what every new agent session showed me, within days. That is why I treat the instruction file as part of the interface.
+
+## What I learned on the way
+
+The cards exist because an earlier idea failed. In October I built a side panel where a reviewer model commented each step of an agent's work. I deleted it 25 hours later. In my own words that morning: the side panel was one more window where an LLM spills text <Receipt id="popper-killed" />. Adding a second stream of prose next to the first one does not reduce the load. Changing the shape does.
+
+The other lesson came from the opposite failure. When I pushed agents to be terse, one wrote so little that it referred to tickets that no longer existed <Receipt id="turns-complaints" />. Shorter is not the goal. The right form is.
+
+## How to apply it
+
+1. **Measure your own transcripts first.** Claude Code keeps them as JSON lines. A script with no model call can count turns, endings, characters and question-tool calls in an afternoon. Design for your real distribution, not for a demo.
+2. **Start with decisions.** They are frequent, they block the agent, and a click is cheaper than a paragraph. Give the agent a choice tool with the recommended option first and the cost of each option visible.
+3. **Pick a fixed catalog before free HTML.** Six or seven cards cover most exchanges. Keep generated HTML as the escape hatch, sandboxed.
+4. **Return the gesture as data.** Ids, edited rows, an order. The agent should never interpret your prose to know what you chose.
+5. **Keep a text fallback.** The terminal is still where the agent runs. A card that only works in one place will be skipped.
+6. **Write the rule where every agent reads it.** "A complex idea to decide becomes a card" is one line in a shared instruction file. Check its effect in the transcripts a week later.
+
+The aim is not prettier agents. It is fewer pages for me to read, so that the minutes I spend go to the calls only I can make.
