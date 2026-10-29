@@ -26,7 +26,7 @@ Three and a half minutes later, at 12:14:09, before saying anything about the fi
 
 > How much did that request cost?
 
-*Combien à couté cette requête*, in French, with a spelling mistake I would rather not correct.
+*Combien à couté cette requête*, in French, with two spelling mistakes I would rather not correct.
 
 Twenty-one seconds after that, at 12:14:30, I found the command that answers it and typed `/cost`.
 
@@ -64,7 +64,7 @@ It didn't. And at 16:33, fifteen minutes later, the tone changes completely:
 
 > How do I see a report of the visual test results?
 
-I had stopped asking it to fix the problem. I was asking how to look at the problem myself. That question is the end of the scene, and in a way the beginning of the book: when an agent loops, more insistence is not the answer. Evidence is. Go and see the report.
+I had stopped asking it to fix the problem. I was asking how to look at the problem myself. That question is the end of the scene, and in a way the beginning of everything that follows: when an agent loops, more insistence is not the answer. Evidence is. Go and see the report.
 
 * * *
 
