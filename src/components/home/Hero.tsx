@@ -33,23 +33,38 @@ const tape: TapeBlock[] = [
   },
 ];
 
+// What the tape says while every measured line is held back: declared, from the CV.
+const declaredTape: TapeBlock[] = [
+  {
+    title: "A steel plant · 2008 → 2014",
+    lines: [
+      { label: "Plant applications", value: "50+", proof: "arcelor-it" },
+      { label: "IT budget", value: "€16M", proof: "arcelor-it" },
+      { label: "Facilitators trained", value: "35", proof: "arcelor-it" },
+      { label: "Lean plan participants", value: "4,000", proof: "arcelor-it" },
+    ],
+  },
+  { strong: true, lines: [{ label: "Years in software", value: "20", proof: "career" }] },
+];
+
 /** The tape, minus the lines whose receipt is held back (src/lib/clearance.ts). */
 function clearedTape() {
-  return tape
+  const blocks = tape
     .map((b) => ({ ...b, lines: b.lines.filter((l) => receiptCleared(l.proof)) }))
     .filter((b) => b.lines.length > 0);
+  return blocks.length > 0 ? { blocks, caption: "One engineer, above the agents" } : { blocks: declaredTape, caption: "One engineer, twenty years" };
 }
 
 export function Hero({ demos }: { demos: boolean }) {
-  const blocks = clearedTape();
+  const { blocks, caption } = clearedTape();
   const sample = receiptCleared("jarvis-commits")
     ? { id: "jarvis-commits", label: "801 commits" }
     : { id: "career", label: "20 years" };
   return (
     <section
-      className={`wrap grid items-start gap-14 pt-10 pb-24 md:pt-20 lg:gap-10 lg:pt-16 lg:pb-32 ${blocks.length ? "lg:grid-cols-12" : ""}`}
+      className="wrap grid items-start gap-14 pt-10 pb-24 md:pt-20 lg:grid-cols-12 lg:gap-10 lg:pt-16 lg:pb-32"
     >
-      <div className={blocks.length ? "lg:col-span-7 lg:pt-4" : "max-w-[900px]"}>
+      <div className="lg:col-span-7 lg:pt-4">
         <p className="label rise" style={{ "--i": 0 } as React.CSSProperties}>
           Product engineer · 20 years in software
         </p>
@@ -97,23 +112,21 @@ export function Hero({ demos }: { demos: boolean }) {
         </p>
       </div>
 
-      {blocks.length > 0 && (
-        <div className="flex justify-center lg:col-span-5 lg:justify-end">
-          <Tape blocks={blocks} />
-        </div>
-      )}
+      <div className="flex justify-center lg:col-span-5 lg:justify-end">
+        <Tape blocks={blocks} caption={caption} />
+      </div>
     </section>
   );
 }
 
-function Tape({ blocks }: { blocks: TapeBlock[] }) {
+function Tape({ blocks, caption }: { blocks: TapeBlock[]; caption: string }) {
   return (
-    <figure className="tape print w-full max-w-[372px]" aria-label="Receipt: six weeks above the agents">
+    <figure className="tape print w-full max-w-[372px]" aria-label={`Receipt: ${caption}`}>
       <div className="slip-paper torn px-6 pt-6 text-[12.5px] sm:px-7">
         <div className="text-center">
           <div className="text-[13px] font-semibold tracking-[0.22em] uppercase">tisseyre.dev</div>
           <div className="mt-1 text-[11px] tracking-[0.12em] text-[var(--slip-muted)] uppercase">
-            One engineer, above the agents
+            {caption}
           </div>
         </div>
         {blocks.map((b, i) => (
