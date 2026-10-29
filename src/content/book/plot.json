@@ -42,6 +42,20 @@
       "text": "A rename at 22:52, after the vendor moved behind an interface.",
       "chapter": "02-the-bot-that-learned-to-use-tools",
       "intensity": 2
+    },
+    {
+      "date": "2025-01-30",
+      "title": "A different voice",
+      "text": "Five commit messages that don't sound like his, the day Cline arrives.",
+      "chapter": "03-the-first-rule",
+      "intensity": 2
+    },
+    {
+      "date": "2025-05-14",
+      "title": "The first rule",
+      "text": "Four lines in a .clinerules file: don't run the project, go and look at it.",
+      "chapter": "03-the-first-rule",
+      "intensity": 3
     }
   ]
 }
