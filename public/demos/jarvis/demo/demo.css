@@ -1,0 +1,55 @@
+/* The demo's layer over the real brain page (demo.js): badge, tour, phone tabs. Colours are the page's own tokens. */
+
+/* ---- top bar ---- */
+#board > .k-top { gap: 14px; }
+.jv-badge { display: inline-flex; align-items: center; gap: 7px; font: 11px/1 var(--cv-mono, ui-monospace, monospace); color: var(--cv-mute); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.jv-badge b { color: var(--cv-ink2); font-weight: 600; letter-spacing: .04em; }
+.jv-badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--cv-ok); box-shadow: 0 0 0 0 var(--cv-ok); animation: jv-live 2.4s infinite; flex: none; }
+@keyframes jv-live { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--cv-ok) 55%, transparent); } 70% { box-shadow: 0 0 0 7px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+.jv-tourbtn { flex: none; font: 600 11px/1 var(--cv-mono, ui-monospace, monospace); letter-spacing: .06em; color: var(--cv-on-amber); background: var(--cv-amber); border: 0; border-radius: 999px; padding: 7px 12px; cursor: pointer; }
+.jv-tourbtn:hover { filter: brightness(1.08); }
+
+/* ---- tour ---- */
+.jv-shade, .jv-ring, .jv-card { display: none; }
+.jv-touring .jv-card { display: block; }
+.jv-touring:not(.jv-spot) .jv-shade { display: block; position: fixed; inset: 0; z-index: 60; background: rgba(3, 5, 8, .55); backdrop-filter: blur(1.5px); }
+.jv-touring.jv-spot .jv-ring { display: block; position: fixed; z-index: 60; border-radius: 12px; pointer-events: none; border: 1.5px solid var(--cv-amber);
+  box-shadow: 0 0 0 9999px rgba(3, 5, 8, .52), 0 0 28px color-mix(in srgb, var(--cv-amber) 35%, transparent); transition: left .35s, top .35s, width .35s, height .35s; }
+.jv-card { position: fixed; z-index: 61; width: min(390px, calc(100vw - 32px)); box-sizing: border-box; padding: 16px 18px 14px; border-radius: 14px; background: var(--cv-card); color: var(--cv-ink2);
+  border: 1px solid color-mix(in srgb, var(--cv-amber) 40%, var(--cv-edge)); box-shadow: 0 18px 60px rgba(0, 0, 0, .55); font: 13.5px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  transition: left .35s, top .35s; }
+.jv-card.mid { left: 50% !important; top: 50% !important; transform: translate(-50%, -50%); width: min(520px, calc(100vw - 32px)); padding: 22px 26px 18px; }
+.jv-card .jv-k { display: flex; justify-content: space-between; align-items: center; font: 600 10px/1 var(--cv-mono, ui-monospace, monospace); letter-spacing: .2em; text-transform: uppercase; color: var(--cv-amber); }
+.jv-card h2 { text-transform: none; margin: 10px 0 8px; font: 600 18px/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--cv-ink); letter-spacing: -.01em; }
+.jv-card.mid h2 { font-size: 22px; }
+.jv-card p { margin: 0 0 9px; }
+.jv-acts { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.jv-dots { flex: 1; display: flex; gap: 5px; }
+.jv-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--cv-faint); }
+.jv-dots i.past { background: color-mix(in srgb, var(--cv-amber) 45%, var(--cv-faint)); }
+.jv-dots i.on { background: var(--cv-amber); width: 16px; border-radius: 3px; }
+.jv-next, .jv-back, .jv-skip { font: 600 12px/1 var(--cv-mono, ui-monospace, monospace); border-radius: 8px; cursor: pointer; }
+.jv-next { padding: 9px 14px; background: var(--cv-amber); color: var(--cv-on-amber); border: 0; }
+.jv-back { padding: 8px 11px; background: none; color: var(--cv-ink2); border: 1px solid var(--cv-edge); }
+.jv-skip { padding: 4px 6px; background: none; border: 0; color: var(--cv-mute); letter-spacing: .06em; text-transform: none; font-weight: 500; }
+.jv-skip:hover, .jv-back:hover { color: var(--cv-ink); }
+
+/* ---- phone and narrow windows: the side columns as tabs (the page hides them below 1100 px) ---- */
+.jv-tabs { display: none; }
+@media (max-width: 1100px) {
+  #board { height: 100dvh !important; }
+  .cv { position: relative; padding-bottom: 54px; }
+  .cv-foot { display: none; }
+  .jv-tabs { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; height: 54px; background: color-mix(in srgb, var(--cv-bg) 92%, transparent); backdrop-filter: blur(8px); border-top: 1px solid var(--cv-line); padding-bottom: env(safe-area-inset-bottom); }
+  .jv-tabs button { flex: 1; background: none; border: 0; color: var(--cv-mute); font: 600 11px/1 var(--cv-mono, ui-monospace, monospace); letter-spacing: .16em; text-transform: uppercase; cursor: pointer; position: relative; }
+  .jv-tabs button.on { color: var(--cv-amber); box-shadow: inset 0 2px 0 var(--cv-amber); }
+  .jv-tabs button[data-n]:not([data-n=""])::after { content: attr(data-n); position: absolute; top: 12px; margin-left: 6px; min-width: 16px; padding: 2px 4px; box-sizing: border-box; border-radius: 9px; background: var(--cv-amber); color: var(--cv-on-amber); font-size: 9.5px; letter-spacing: 0; }
+  html.jv-m-agents .cv-side:not(.r), html.jv-m-card .cv-side.r { display: flex !important; position: absolute; inset: 0 0 54px 0; z-index: 10; background: var(--cv-bg); border: 0; }
+  html.jv-m-card .cv-side.r.has-board { padding-top: 10px; }
+  .k-toasts { bottom: 66px !important; }
+  .jv-badge span { display: none; }
+  .jv-touring .jv-card { left: 12px !important; right: 12px; top: auto !important; bottom: 66px; width: auto; transform: none; max-height: 52dvh; overflow: auto; padding: 14px 16px 12px; }
+  .jv-touring .jv-shade { display: none !important; }
+  .jv-card h2 { font-size: 16px; }
+  .jv-card p { font-size: 13px; }
+}
