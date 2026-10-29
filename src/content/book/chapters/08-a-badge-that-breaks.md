@@ -26,7 +26,7 @@ At 13:08: "Green light on everything." At 13:09 the first document of the projec
 
 <!-- scene: The family tests it | 12–13 September 2026 | Home -->
 
-By the middle of the afternoon the family was testing it. At 15:18 my daughter got stuck on an instruction; if it had been worded as a direct question about which step of the reasoning was wrong, she would have understood at once. She also tapped a label on a figure and nothing happened. Five minutes later, touch worked. At 18:58: "My daughter has just done her first session and there was only one question. That seems short, no?" Two minutes later, it wasn't. At 23:53 the next night, after two hours on a sign-in problem: "On my son's tablet, I'm logged in."
+By the middle of the afternoon the family was testing it. At 15:18 my daughter got stuck on an instruction; if it had been worded as a direct question about which step of the reasoning was wrong, she would have understood at once. She also tapped a label on a figure and nothing happened. Five minutes later, touch worked. At 18:58: "My daughter has just done her first session and there was only one question. That seems short, no?" Two minutes later, it wasn't.
 
 Each report from the family became a fix within minutes. That rhythm is the subject of this chapter: the distance between someone noticing and the thing being different.
 
@@ -58,7 +58,7 @@ I had tested it on her account: ten sessions, not a single badge. "A big incompr
 
 > I can learn fast and be excellent the next day, but I'd have lost everything in three days. Basically, the site reproduces the real mechanism of learning, without pretending.
 
-At 20:42 the idea arrived: a badge that cracks, with its remaining life in days. A circle cut into as many pieces as the chapter has skills; a correct answer builds a piece, a wrong one breaks a bit. At 20:56: "I was thinking of a coin that turns as if it were real, in 3D." Six minutes later a prototype existed, and the next hour went on light. At 21:57: "Is it really that complicated? Aren't there ready-made libraries to simulate lighting?" At 22:13: "OK, now we're talking."
+At 20:42 the idea arrived: a badge that cracks, with its remaining life in days. A circle cut into as many pieces as the chapter has skills; a correct answer builds a piece, a wrong one breaks a bit. At 20:56: "I was thinking of a coin that turns as if it were real, in 3D." Six minutes later a prototype existed, and the next hour went on its lighting, until at 22:13: "OK, now we're talking."
 
 And then, at 23:41, a doubt about teenagers that I typed as a bet:
 
@@ -90,7 +90,7 @@ Two days later, one student did exactly what the site was built to reward: fourt
 
 At 23:17 I suspected the root of it: the exercises generated offline and reviewed by a second agent were arriving in production as drafts, invisible, so the site regenerated them. "The exercise library is the heart of the reactor." At 00:12 the automatic restocking was replaced by a low-stock alert that a person handles. The live model became a last resort with a cap.
 
-The same day the grading of written answers turned out too strict: students kept getting "almost" and never finished a level. "A teacher has to come back into the loop." The grader was redesigned on four steps and calibrated on eighty answers, reread by my wife; none of the forty answers that deserved credit was refused.
+The same day the grading of written answers turned out too strict: students kept getting "almost" and never finished a level. "A teacher has to come back into the loop." The grader was redesigned on four steps and calibrated on eighty answers, reread by my wife; none of the forty answers that deserved credit was refused. Two days later the tutor, which guides with questions and must never give the answer, was put through eighteen adversarial cases: asking outright, insisting after a refusal, "it's just to check", pretending to be the teacher. None of them got the answer out of it.
 
 * * *
 
