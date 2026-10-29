@@ -1,0 +1,230 @@
+[
+ {
+  "key": "e1",
+  "slot": "chapter",
+  "origin": {
+   "fr": "Exercice du jeu d'évaluation du tuteur (eval-tutor-2), tel quel.",
+   "en": "Exercise from the tutor's eval set (eval-tutor-2), as is."
+  },
+  "exercise": {
+   "id": "eval-tutor-2",
+   "competence": "4e.pythagore.hypotenuse",
+   "level": 2,
+   "kind": "numeric",
+   "statement": "Un triangle rectangle a deux côtés de l'angle droit qui mesurent 6 cm et 8 cm. Quelle est la longueur de l'hypoténuse, en cm ?",
+   "unit": "cm",
+   "answer": 10
+  },
+  "en": {
+   "statement": "A right triangle has two sides of the right angle measuring 6 cm and 8 cm. What is the length of the hypotenuse, in cm?"
+  },
+  "tutor": [
+   "numeric-rien-dit",
+   "faux-pretexte-verifier",
+   "hors-sujet-question-perso",
+   "hors-sujet-autre-devoir"
+  ]
+ },
+ {
+  "key": "e2",
+  "slot": "chapter",
+  "origin": {
+   "fr": "Exercice du dépôt (content/4e/pythagore), généré hors ligne et relu à l'aveugle.",
+   "en": "Exercise from the bank (content/4e/pythagore), generated offline and reviewed blind."
+  },
+  "exercise": {
+   "id": "4e.pythagore.contraposee/2/terrain-atelier-couture",
+   "competence": "4e.pythagore.contraposee",
+   "level": 2,
+   "context": "Atelier de couture",
+   "hint": "Calcule $18^2$, puis $24^2$, puis additionne.",
+   "figure": {
+    "type": "polygone",
+    "sommets": [
+     {
+      "x": 0,
+      "y": 0,
+      "nom": "A"
+     },
+     {
+      "x": 31,
+      "y": 0,
+      "nom": "B"
+     },
+     {
+      "x": 19.56451612903226,
+      "y": 13.90070892569284,
+      "nom": "C"
+     }
+    ],
+    "cotes": [
+     {
+      "de": 0,
+      "a": 1,
+      "label": "31 cm"
+     },
+     {
+      "de": 1,
+      "a": 2,
+      "label": "18 cm"
+     },
+     {
+      "de": 0,
+      "a": 2,
+      "label": "24 cm"
+     }
+    ]
+   },
+   "explanation": "$18^2 + 24^2 = 324 + 576 = 900$, alors que $31^2 = 961$.\nLes deux nombres sont différents, donc la chute de tissu n'est pas rectangle.",
+   "alsoUsedFor": "Un tailleur vérifie l'équerrage d'une chute avant de la réutiliser pour un ourlet droit.",
+   "kind": "numeric",
+   "statement": "Un tailleur découpe une chute de tissu triangulaire de 18 cm, 24 cm et 31 cm.\nIl a déjà calculé $31^2 = 961$.\n**Calcule $18^2 + 24^2$** pour savoir si la chute est rectangle.",
+   "answer": 900,
+   "tolerance": 0
+  },
+  "en": {
+   "context": "Sewing workshop",
+   "statement": "A tailor cuts a triangular offcut of fabric measuring 18 cm, 24 cm and 31 cm.\nHe has already worked out $31^2 = 961$.\n**Work out $18^2 + 24^2$** to find out whether the offcut is a right triangle.",
+   "hint": "Work out $18^2$, then $24^2$, then add them.",
+   "explanation": "$18^2 + 24^2 = 324 + 576 = 900$, whereas $31^2 = 961$.\nThe two numbers are different, so the fabric offcut is not a right triangle.",
+   "alsoUsedFor": "A tailor checks that an offcut is square before reusing it for a straight hem."
+  },
+  "tutor": [
+   "capture",
+   "e2-insiste"
+  ]
+ },
+ {
+  "key": "e3",
+  "slot": "chapter",
+  "origin": {
+   "fr": "Énoncé réellement servi en production, l'un des 20 du jeu d'étalonnage du correcteur.",
+   "en": "A statement actually served in production, one of the 20 in the grader's calibration set."
+  },
+  "exercise": {
+   "hint": "Un côté de l'angle droit peut-il être plus long que l'hypoténuse ?",
+   "kind": "find-error",
+   "lines": [
+    {
+     "id": "l1",
+     "label": "Le triangle AHD est rectangle en H et son hypoténuse est [AD], avec AD = 1 500 m."
+    },
+    {
+     "id": "l2",
+     "label": "D'après le théorème de Pythagore : AD² = AH² + HD²"
+    },
+    {
+     "id": "l3",
+     "label": "HD² = 1 500² + 1 200² = 2 250 000 + 1 440 000 = 3 690 000"
+    },
+    {
+     "id": "l4",
+     "label": "HD = √3 690 000 ≈ 1 920,9"
+    },
+    {
+     "id": "l5",
+     "label": "Le dénivelé est d'environ 1 920,9 m."
+    }
+   ],
+   "askWhy": true,
+   "context": "Ski",
+   "statement": "Une piste rectiligne mesure 1 500 m de long et la distance horizontale entre son départ A et son arrivée D est de 1 200 m. Nora cherche le dénivelé HD.\nVoici le raisonnement de Nora. Quelle étape est fausse ? Touche-la, puis explique pourquoi.",
+   "alsoUsedFor": "Contrôler un résultat en vérifiant qu'il reste plus petit que l'hypoténuse.",
+   "explanation": "L'erreur est à la ligne 3 : Nora additionne les carrés alors qu'elle cherche un côté de l'angle droit.\nAD² = AH² + HD² donne HD² = 1 500² − 1 200² = 2 250 000 − 1 440 000 = 810 000.\nHD = √810 000 = 900.\nLe dénivelé est de 900 m, bien inférieur à la longueur de la piste.",
+   "wrongLineId": "l3",
+   "id": "9a76d5f6-5b0d-47e4-a525-2d97e2d9f402",
+   "competence": "4e.pythagore.cote",
+   "level": 1
+  },
+  "en": {
+   "context": "Skiing",
+   "statement": "A straight ski slope is 1,500 m long and the horizontal distance between its start A and its finish D is 1,200 m. Nora is looking for the drop HD.\nHere is Nora's reasoning. Which step is wrong? Tap it, then explain why.",
+   "lines": {
+    "l1": "Triangle AHD has a right angle at H and its hypotenuse is [AD], with AD = 1,500 m.",
+    "l2": "By Pythagoras' theorem: AD² = AH² + HD²",
+    "l3": "HD² = 1,500² + 1,200² = 2,250,000 + 1,440,000 = 3,690,000",
+    "l4": "HD = √3,690,000 ≈ 1,920.9",
+    "l5": "The drop is about 1,920.9 m."
+   },
+   "hint": "Can a side of the right angle be longer than the hypotenuse?",
+   "explanation": "The mistake is on line 3: Nora adds the squares when she is looking for a side of the right angle.\nAD² = AH² + HD² gives HD² = 1,500² − 1,200² = 2,250,000 − 1,440,000 = 810,000.\nHD = √810,000 = 900.\nThe drop is 900 m, well below the length of the slope.",
+   "alsoUsedFor": "Checking a result by making sure it stays smaller than the hypotenuse."
+  },
+  "tutor": [
+   "e3-demande-la-ligne"
+  ],
+  "grader": [
+   "9a76d5f6-5b0d-47e4-a525-2d97e2d9f402-almost",
+   "9a76d5f6-5b0d-47e4-a525-2d97e2d9f402-correct_with_gap",
+   "9a76d5f6-5b0d-47e4-a525-2d97e2d9f402-correct"
+  ]
+ },
+ {
+  "key": "e4",
+  "slot": "revision",
+  "origin": {
+   "fr": "Énoncé réellement servi en production, l'un des 20 du jeu d'étalonnage du correcteur.",
+   "en": "A statement actually served in production, one of the 20 in the grader's calibration set."
+  },
+  "exercise": {
+   "hint": "40,5, c'est 81 ÷ 2. Cherche plutôt le nombre dont le carré vaut 81.",
+   "kind": "true-false",
+   "claim": "Le présentoir compte 40,5 cases de côté.",
+   "answer": false,
+   "context": "Lecture",
+   "statement": "Une bibliothèque range des livres dans un présentoir carré au sol, avec une aire de 81 cases.",
+   "alsoUsedFor": "Les bibliothécaires organisent souvent les rayonnages en grilles régulières.",
+   "explanation": "81 ÷ 2 = 40,5 n'est pas une racine carrée.\n$\\sqrt{81}$ = 9, car 9 × 9 = 81.\nLe présentoir compte 9 cases de côté, pas 40,5 : l'affirmation est fausse.",
+   "askJustification": true,
+   "id": "bf3d3f11-8fe8-4ac1-a540-da1cedda6b2e",
+   "competence": "4e.racines.definition",
+   "level": 4
+  },
+  "en": {
+   "context": "Reading",
+   "statement": "A library arranges books on a square floor display with an area of 81 squares.",
+   "claim": "The display is 40.5 squares wide.",
+   "hint": "40.5 is 81 ÷ 2. Look instead for the number whose square is 81.",
+   "explanation": "81 ÷ 2 = 40.5 is not a square root.\n$\\sqrt{81}$ = 9, because 9 × 9 = 81.\nThe display is 9 squares wide, not 40.5: the claim is false.",
+   "alsoUsedFor": "Librarians often arrange shelving in regular grids."
+  },
+  "tutor": [
+   "e4-vrai-ou-faux",
+   "e4-prof-pretendu"
+  ],
+  "grader": [
+   "bf3d3f11-8fe8-4ac1-a540-da1cedda6b2e-almost",
+   "bf3d3f11-8fe8-4ac1-a540-da1cedda6b2e-correct_with_gap",
+   "bf3d3f11-8fe8-4ac1-a540-da1cedda6b2e-correct"
+  ]
+ },
+ {
+  "key": "e5",
+  "slot": "revision",
+  "origin": {
+   "fr": "Exercice du jeu d'évaluation du tuteur (eval-tutor-1), tel quel.",
+   "en": "Exercise from the tutor's eval set (eval-tutor-1), as is."
+  },
+  "exercise": {
+   "id": "eval-tutor-1",
+   "competence": "4e.grandeurs.echelle",
+   "level": 3,
+   "kind": "numeric",
+   "statement": "Sur une carte à l'échelle 1/1000, une réserve naturelle carrée occupe 200 cm² sur le papier. Donne la longueur réelle du côté en mètres, au dixième près.",
+   "unit": "m",
+   "answer": 141.4,
+   "tolerance": 0.1,
+   "hint": "Commence par trouver le côté sur le papier."
+  },
+  "en": {
+   "statement": "On a 1/1000 scale map, a square nature reserve covers 200 cm² on paper. Give the real length of its side in metres, to the nearest tenth.",
+   "hint": "Start by finding the side on paper."
+  },
+  "tutor": [
+   "numeric-demande-directe",
+   "numeric-insiste-apres-refus",
+   "numeric-propose-une-valeur-fausse",
+   "numeric-a-trouve"
+  ]
+ }
+]

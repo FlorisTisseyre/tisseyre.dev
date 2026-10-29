@@ -1,0 +1,235 @@
+/*
+ * tanpi's look for the showroom demo, scoped under `.tp`: tanpi's theme tokens (src/app/globals.css) and its
+ * custom utilities (card, control, pressable, font-display). Global stylesheets stay loaded after a client
+ * navigation, so nothing here touches anything outside `.tp`.
+ */
+
+.tp {
+  --color-paper: #faf6ee;
+  --color-ink: #1a1a1f;
+  --color-muted: #5c5a66;
+  --color-line: #e3ded4;
+  --color-sand: #f3efe6;
+  --color-violet: #6b4eff;
+  --color-lilac: #e9e4ff;
+  --color-sun: #ffd166;
+  --color-mint: #6ee7b7;
+  --color-tangerine: #ff7a1a;
+  --color-brand: #d9530a;
+  --tp-display: var(--font-bricolage), "Arial Black", Arial, sans-serif;
+  --tp-sans: var(--font-nunito), "Helvetica Neue", Arial, sans-serif;
+
+  background: var(--color-paper);
+  color: var(--color-ink);
+  color-scheme: light;
+  font-family: var(--tp-sans);
+  font-weight: 600;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Below Tailwind's utilities, as tanpi's own `card` and `control` are overridden by `bg-*`, `rounded-*`… */
+@layer components {
+  .tp .card {
+    background: #fff;
+    border: 2px solid var(--color-ink);
+    border-radius: 18px;
+    box-shadow: 4px 4px 0 var(--color-ink);
+  }
+
+  .tp .control {
+    border: 2px solid var(--color-ink);
+    border-radius: 14px;
+    box-shadow: 3px 3px 0 var(--color-ink);
+  }
+}
+
+@layer utilities {
+  .tp .font-display {
+    font-family: var(--tp-display);
+    font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+
+  .tp .pressable {
+    transition:
+      transform 80ms ease,
+      box-shadow 80ms ease;
+  }
+
+  .tp .pressable:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--color-ink);
+  }
+}
+
+/* Formulas: a bit smaller than KaTeX's default, to sit level with the text (tanpi). */
+.tp .katex {
+  font-size: 1.1em;
+}
+
+/* tanpi's animations (src/app/globals.css), unchanged. */
+@keyframes tp-badge-shake {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  20% {
+    transform: translateX(-2px) rotate(-1.2deg);
+  }
+  40% {
+    transform: translateX(2px) rotate(1.2deg);
+  }
+  60% {
+    transform: translateX(-1.5px) rotate(-0.8deg);
+  }
+  80% {
+    transform: translateX(1.5px) rotate(0.8deg);
+  }
+}
+
+.tp .badge-crack-shake,
+.tp .field-nudge {
+  animation: tp-badge-shake 320ms ease-in-out 1;
+}
+
+@keyframes tp-badge-pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.tp .badge-pop {
+  animation: tp-badge-pop 350ms ease-out;
+}
+
+@keyframes tp-palier-open {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes tp-palier-rays-open {
+  from {
+    opacity: 0;
+    transform: scale(0.5) rotate(-14deg);
+  }
+  to {
+    opacity: 0.85;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes tp-palier-rays-turn {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tp-palier-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tp .palier-overlay {
+  animation: tp-palier-open 260ms ease-out;
+}
+
+.tp .palier-rays {
+  opacity: 0.85;
+  animation:
+    tp-palier-rays-open 800ms cubic-bezier(0.2, 0.9, 0.3, 1) both,
+    tp-palier-rays-turn 30s linear 800ms infinite;
+}
+
+.tp .palier-title {
+  animation: tp-palier-rise 420ms ease-out 240ms both;
+}
+
+.tp .palier-foot {
+  animation: tp-palier-rise 420ms ease-out 460ms both;
+}
+
+/* Demo-only: the "thinking" dots of the replayed tutor and grader, and the guided tour's spotlight. */
+@keyframes tp-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+.tp .tp-dots > span {
+  animation: tp-dot 1.2s infinite ease-in-out;
+}
+
+.tp .tp-dots > span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.tp .tp-dots > span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes tp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tp .tp-rise {
+  animation: tp-rise 260ms ease-out both;
+}
+
+.tp .tp-spot {
+  transition:
+    top 280ms ease,
+    left 280ms ease,
+    width 280ms ease,
+    height 280ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tp .badge-pop,
+  .tp .badge-crack-shake,
+  .tp .field-nudge,
+  .tp .palier-overlay,
+  .tp .palier-rays,
+  .tp .palier-title,
+  .tp .palier-foot,
+  .tp .tp-dots > span,
+  .tp .tp-rise {
+    animation: none;
+  }
+
+  .tp .tp-spot {
+    transition: none;
+  }
+}

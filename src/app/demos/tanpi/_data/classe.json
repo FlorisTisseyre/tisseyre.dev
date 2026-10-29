@@ -1,0 +1,46 @@
+{
+  "note": "Fictional demo class: invented names, simulated progress. No real student data.",
+  "today": "2026-10-15",
+  "classLabel": "4e B",
+  "otherClasses": [{ "label": "4e D", "count": 24 }],
+  "chapterCode": "4e.pythagore",
+  "status": { "4e.relatifs": "done", "4e.fractions": "done", "4e.puissances": "done", "4e.racines": "done", "4e.pythagore": "current" },
+  "students": [
+    { "id": "adam", "first": "Adam", "last": "Bernard", "week": 4, "pythagore": { "level": "novice", "fills": [2, 2, 2, 1, 2] } },
+    { "id": "lea", "first": "Léa", "last": "Fontaine", "week": 3, "pythagore": { "level": "novice", "fills": [2, 2, 1, 1, 1] } },
+    { "id": "zoe", "first": "Zoé", "last": "Garnier", "week": 1, "pythagore": { "level": "curieux", "fills": [1, 2, 2, 2, 2] } },
+    { "id": "malo", "first": "Malo", "last": "Girard", "week": 6, "pythagore": { "level": "confirme", "peak": "confirme", "fills": [1, 1, 1, 1, 0] } },
+    { "id": "hugo", "first": "Hugo", "last": "Lambert", "week": 2, "pythagore": { "level": "curieux", "fills": [2, 2, 2, 1, 2] } },
+    { "id": "lina", "first": "Lina", "last": "Martin", "week": 5, "pythagore": { "level": "apprenti", "peak": "confirme", "fills": [2, 1, 2, 1, 1] } },
+    { "id": "ines", "first": "Inès", "last": "Moreau", "week": 3, "pythagore": { "level": "novice", "fills": [2, 2, 2, 1, 1] } },
+    { "id": "sacha", "first": "Sacha", "last": "Perrin", "week": 0, "pythagore": { "level": "curieux", "fills": [2, 2, 1, 2, 1] } },
+    { "id": "jules", "first": "Jules", "last": "Petit", "week": 1, "pythagore": { "level": "curieux", "fills": [1, 0, 1, 0, 0] } },
+    { "id": "nathan", "first": "Nathan", "last": "Roux", "week": 2, "pythagore": { "level": "apprenti", "fills": [2, 2, 1, 2, 1] } },
+    { "id": "emma", "first": "Emma", "last": "Vidal", "week": 4, "pythagore": { "level": "novice", "fills": [2, 1, 1, 1, 0] } },
+    { "id": "yanis", "first": "Yanis", "last": "Lefèvre", "week": 0, "pythagore": null }
+  ],
+  "featured": {
+    "id": "lea",
+    "sessionsCount": 31,
+    "streakDays": 4,
+    "lastActivityAt": "2026-10-14",
+    "stats": { "total": 214, "correct": 163, "assisted": 27, "calibrated": 74 },
+    "weeklySessions": [0, 0, 1, 2, 3, 2, 4, 3, 2, 3],
+    "progression": [{ "fr": "sept.", "en": "Sep", "value": 1.8 }, { "fr": "oct.", "en": "Oct", "value": 2.4 }],
+    "badges": [
+      { "chapterCode": "4e.relatifs", "level": "confirme", "peakLevel": "confirme", "fills": { "4e.relatifs.produit": 2, "4e.relatifs.signe": 1, "4e.relatifs.enchainer": 1 }, "intervalDays": 16, "expiresAt": "2026-10-31", "levelGainedOn": "2026-09-29" },
+      { "chapterCode": "4e.fractions", "level": "apprenti", "peakLevel": "confirme", "fills": { "4e.fractions.comparer": 2, "4e.fractions.addition": 1 }, "intervalDays": 4, "expiresAt": "2026-10-18", "levelGainedOn": "2026-09-22" },
+      { "chapterCode": "4e.puissances", "level": "novice", "peakLevel": "novice", "fills": { "4e.puissances.notation": 2, "4e.puissances.dix": 1 }, "intervalDays": 8, "expiresAt": "2026-10-21", "levelGainedOn": "2026-10-06" },
+      { "chapterCode": "4e.racines", "level": "apprenti", "peakLevel": "apprenti", "fills": { "4e.racines.carres": 1 }, "intervalDays": 8, "expiresAt": "2026-10-23", "levelGainedOn": "2026-10-08" },
+      { "chapterCode": "4e.pythagore", "level": "novice", "peakLevel": "novice", "fills": { "4e.pythagore.reconnaitre": 2, "4e.pythagore.hypotenuse": 2, "4e.pythagore.cote": 1, "4e.pythagore.reciproque": 1, "4e.pythagore.contraposee": 1 }, "intervalDays": 4, "expiresAt": "2026-10-19", "levelGainedOn": "2026-10-13" }
+    ],
+    "comments": [{ "fr": "Participe bien à l'oral ; à encourager à rédiger ses justifications.", "en": "Speaks up well in class; to be encouraged to write out her justifications.", "visible": false, "at": "2026-10-09" }],
+    "history": [
+      { "chapterCode": "4e.pythagore", "kind": "gain", "from": "curieux", "to": "novice", "at": "2026-10-13" },
+      { "chapterCode": "4e.racines", "kind": "gain", "from": "novice", "to": "apprenti", "at": "2026-10-08" },
+      { "chapterCode": "4e.fractions", "kind": "perte", "from": "confirme", "to": "apprenti", "at": "2026-10-06" },
+      { "chapterCode": "4e.relatifs", "kind": "gain", "from": "apprenti", "to": "confirme", "at": "2026-09-29" }
+    ]
+  },
+  "visitor": { "chapterCode": "4e.pythagore", "level": "novice", "fills": { "4e.pythagore.reconnaitre": 2, "4e.pythagore.hypotenuse": 2, "4e.pythagore.cote": 2, "4e.pythagore.reciproque": 2, "4e.pythagore.contraposee": 1 } }
+}
