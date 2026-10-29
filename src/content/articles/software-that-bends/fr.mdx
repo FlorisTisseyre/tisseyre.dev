@@ -1,0 +1,140 @@
+import { CloseBands } from "@/components/figures/software-that-bends/CloseBands";
+import { GridVsTree } from "@/components/figures/software-that-bends/GridVsTree";
+
+export const metadata = {
+  title: "L'interface se plie, pas moi",
+  summary:
+    "Les logiciels nous rangent dans leurs grilles : des tâches, des numéros, un dépôt par onglet. Ma pensée avance en arbre, par associations et par reprises. Pour piloter mes agents, j'ai construit l'inverse : une interface qui prend la forme de ma tête, avec la charge mentale pour seule boussole.",
+  date: "2026-10-29",
+  kicker: "Essai · Interfaces",
+  length: "9 min",
+  clearance: ["employer-contract"],
+};
+
+<Lead>En anglais, certains s'amusent qu'on appelle ça du *soft*ware : il n'a rien de souple. La boutade tient parce qu'elle est vraie. Depuis vingt ans, c'est moi qui me plie aux logiciels. Avec des agents qui écrivent une interface en quelques minutes, j'ai voulu essayer l'inverse : une interface qui prend la forme de ma pensée.</Lead>
+
+## Le logiciel range, la tête associe
+
+Le mot promettait pourtant de la souplesse. Quand John Tukey l'imprime en 1958, le *software* est la partie du calculateur qu'on programme, par opposition au *hardware*, les tubes et les fils <Receipt id="lit-tukey-software" />. La partie qu'on pouvait changer. En pratique, c'est nous qui changeons.
+
+Un outil de tickets me range dans des lignes numérotées. Un cockpit d'agents ouvre un dépôt par onglet. Un tableau de bord me montre tout, tout le temps. Chaque grille a sa logique, et c'est à moi de traduire ma journée dans la sienne.
+
+Le constat a quatre-vingts ans. En 1945, Vannevar Bush écrit que notre difficulté à retrouver l'information vient de « l'artificialité des systèmes d'indexation ». Puis : « L'esprit humain ne fonctionne pas ainsi. Il opère par association. » <Receipt id="lit-bush-association" />
+
+En 2004, deux chercheurs suivent des analystes, des développeurs et des managers. Ils n'organisent pas leur journée en tâches, mais en « sphères » bien plus larges : une dizaine en parallèle, environ 12 minutes dans chacune avant de basculer. Les outils, eux, restent découpés par tâche, et c'est aux gens de recoller les morceaux <Receipt id="lit-working-spheres" />. Don Norman avait un nom pour ça : une orientation « centrée sur la machine », qui relègue les gens à un rôle de soutien pour lequel ils sont le moins faits <Receipt id="lit-norman-machine" />. En 2025, Ink & Switch le dit en une ligne : on nous force à adapter notre façon de travailler au logiciel, alors que ce devrait être l'inverse <Receipt id="lit-malleable" />.
+
+Je l'ai vécu une nuit d'octobre. J'essayais Orca, un cockpit d'agents très suivi <Receipt id="combine-orca-trial" />. Il attache chaque tâche à un dépôt ; mes sujets en couvrent plusieurs. À 1 h 49, j'écris à l'agent : « pourquoi Orca s'accroche à un repo ». Un quart d'heure plus tard, je propose de tout réorganiser « pour coller à Orca, si ça peut faire rentrer les carrés dans des ronds ». Puis : « j'ai l'impression de me faire des nœuds à la tête avec Orca alors que c'était censé me simplifier la vie » <Receipt id="tree-orca-square" />. Le mauvais réflexe, en direct : plier ma tête à l'outil.
+
+## Ma pensée est un arbre, mais pas seulement
+
+Le 3 octobre, je cherchais comment suivre des agents qui avancent en parallèle vers un même objectif. J'ai écrit : « Certains humains comme moi ont une pensée en arborescence. Le point clé est de pouvoir partager avec l'agent une représentation mentale de l'avancement […] et des obstacles actuels ou à venir. » <Receipt id="tree-thinking" /> L'agent m'a rendu trois maquettes propres. Je les ai refusées : « très conformiste », chacune ressemblait à un cours de gestion de projet. Le lendemain, trois autres, et « toujours ce sentiment de dashboard hyper complexe », quand je cherchais « une représentation ultra-simplifiée, ultra-impactante » <Receipt id="tree-conformist" />.
+
+Je me méfie pourtant du mot. « Pensée en arborescence » vient des écrits sur le haut potentiel, souvent grand public. Une pédopsychiatre rappelait en 2023 que ce mode de pensée n'en est pas l'apanage, et je n'ai trouvé aucune étude qui le mesure <Receipt id="lit-arborescence" />. Je le garde comme une description de ma façon de travailler, pas comme un diagnostic. Ce qui est solide est ailleurs, en trois points.
+
+**Une hiérarchie aide à retrouver.** En 1969, des listes de mots présentées en arbre sont rappelées deux à trois fois mieux que les mêmes mots en désordre : l'arbre sert de plan de recherche <Receipt id="lit-bower-hierarchy" />. Même avec un bon moteur de recherche, les gens retrouvent leurs fichiers en naviguant dans leurs dossiers ; ils estiment ne chercher que dans 4 à 15 % des cas, surtout quand ils ont oublié l'emplacement <Receipt id="lit-navigation-preference" />. Et à l'IRM, naviguer dans des dossiers sollicite des régions proches de celles qui servent à s'orienter dans l'espace réel <Receipt id="lit-navigation-brain" />.
+
+**Mais la mémoire n'est pas un arbre pur.** Le modèle hiérarchique de la mémoire sémantique (Collins et Quillian, 1969) a vite été contesté : la familiarité et la typicité expliquent mieux les temps de réponse, d'où le réseau d'associations de Collins et Loftus en 1975. En 2012, une réplication conclut qu'on sait ranger en hiérarchie, mais que c'est « difficile et évité dès que possible » <Receipt id="lit-hierarchy-avoided" />. Christopher Alexander disait la même chose des villes en 1965 : celles que dessinent les planificateurs sont des arbres, les villes vivantes sont des semi-treillis, où un même élément appartient à plusieurs ensembles <Receipt id="lit-alexander-semilattice" />.
+
+**Et la pensée procède par reprises.** L'envie de revenir à une tâche interrompue est bien établie ; la fameuse meilleure mémoire des tâches inachevées, l'effet Zeigarnik, ne tient pas à la méta-analyse <Receipt id="lit-zeigarnik-meta" />. Pour reprendre, il faut un indice : un but suspendu ne revient que si quelque chose le rappelle <Receipt id="lit-goal-cues" />.
+
+Un arbre pour m'orienter, des associations pour penser, des points de reprise pour revenir. C'est la forme que j'ai donnée au cerveau de Jarvis. Je ne l'ai pas dessiné d'après ces travaux : son code et son document de conception n'en citent aucun <Receipt id="tree-no-cogsci" />. Je les ai cherchés après coup, pour confronter mon intuition.
+
+## Le cerveau : un arbre qui respire
+
+<GridVsTree
+  grid={{
+    title: "Le logiciel : une grille",
+    sub: "je traduis ma journée dans sa logique",
+    tabs: ["storefront", "api", "infra"],
+    columns: { id: "N°", title: "Titre", status: "Statut" },
+    rows: [
+      { id: "ABC-212", title: "Arrondi de TVA", status: "En cours", dot: true },
+      { id: "ABC-213", title: "Faute dans la recherche", status: "Revue", dot: true },
+      { id: "ABC-219", title: "Relance des paiements", status: "Bloqué", dot: true },
+      { id: "ABC-224", title: "Textes en allemand", status: "À faire" },
+      { id: "ABC-230", title: "Cartes audio", status: "En cours", dot: true },
+      { id: "ABC-231", title: "Retour sur l'essai", status: "Revue", dot: true },
+      { id: "ABC-238", title: "Plan du jardin", status: "À faire", dot: true },
+      { id: "ABC-241", title: "Nommer les mods", status: "En cours", dot: true },
+    ],
+    more: "… et toutes les autres lignes",
+    notes: ["des numéros", "un dépôt par onglet", "tout signale, tout le temps"],
+  }}
+  tree={{
+    title: "Le cerveau : un arbre",
+    sub: "il prend la forme de ma journée",
+    label: "Le cerveau de Jarvis : le démon au centre, un anneau d'espaces, leurs sujets dont la taille suit l'attention, leurs agents en losanges, deux signaux seulement, un sujet en veille estompé. Données fictives.",
+    core: "jarvisd",
+    spaces: ["Jarvis", "Northwind", "Studio"],
+    subjects: ["cerveau", "mods", "checkout", "search", "flashcards", "garden · en veille"],
+    agents: ["cerveau-zoom", "mods-naming", "checkout-tax", "search-typo", "flashcards-audio"],
+    tool: "outil utilisé",
+    fictional: "données fictives",
+    notes: ["des noms", "la taille suit mon attention récente", "deux signaux seulement : « ? » et l'œil", "en veille : hors de l'écran"],
+  }}
+  caption="Données fictives. À gauche, je traduis ma journée dans la logique de l'outil. À droite, l'outil prend la forme de ma journée : des noms, une taille qui suit mon attention, deux signaux seulement, un sujet en veille qui s'efface."
+/>
+
+Le cerveau est la vue de tous mes agents <Receipt id="jarvis-brain" />. Au centre, le démon. Autour, un anneau d'espaces ; chacun reçoit un secteur à la mesure de ce qu'il contient. Sur l'anneau suivant, ses sujets. Juste à l'extérieur de chaque sujet, ses agents, en losanges <Receipt id="tree-rings" />. À gauche, le même arbre en liste : espace, sujet, agent, et une seule ligne pour dire ce que fait l'agent ou ce qu'il me demande.
+
+Tout porte un nom : `checkout-tax`, `search-typo`. Le 29 octobre, j'ai écrit que jongler avec des références de tickets numérotées était « très bof pour la charge mentale », et j'ai demandé « des noms porteurs de sens pour l'humain que je suis, avec sa charge mentale limitée ». Le jour même, tickets et agents portaient un nom <Receipt id="tree-names" />.
+
+Sur cet arbre, trois choses imitent la pensée.
+
+**Des associations.** Deux agents qui se sont écrit sont reliés par un trait. Les outils, mods et skills forment une ceinture autour du cercle : ils s'allument quand un agent s'en sert, s'éteignent en 30 minutes, et ceux qui servent se tournent vers les agents qui les appellent <Receipt id="tree-associations" />. L'arbre donne l'adresse, les traits donnent les liens.
+
+**Une activation qui s'estompe.** Un sujet grossit et bat surtout selon mon attention : une demande que je tape ou une question à laquelle je réponds compte 1, un appel d'outil d'un agent 0,05. La chaleur perd la moitié de sa valeur en 6 heures ; le travail d'hier soir est encore tiède ce matin <Receipt id="tree-heat" />. Bush le notait déjà de la mémoire : les pistes qu'on ne suit pas souvent ont tendance à s'effacer <Receipt id="lit-bush-association" />.
+
+**Un signal par besoin.** Sur tout le graphe, deux signes seulement pulsent : un « ? » quand un agent attend une réponse, un œil quand des commits attendent ma revue <Receipt id="jarvis-brain" />. Pirolli et Card parlent d'« odeur » de l'information : des indices proches qui disent où il vaut la peine d'aller <Receipt id="lit-information-scent" />. Ce qui n'attend rien de moi ne doit rien me coûter. Ce que l'agent écrit, je l'ai traité dans [Montrer plutôt qu'écrire](/writing/show-dont-write) ; ici, c'est la forme de l'écran entier.
+
+## Stable, pas figé
+
+Le 27 octobre au soir, j'ai demandé que le graphe « bouge un peu » quand je clique. Le lendemain matin, survols et surlignages se marchaient dessus. J'ai écrit que le graphe était « top mais les glitches graphiques le rendent pénible à utiliser et augmentent la charge mentale ». Six minutes plus tard, la règle était dans le code : les nœuds ne bougent jamais au clic, seul le nœud choisi grossit. Puis deux modes seulement : normal et surligné <Receipt id="tree-stable" />.
+
+La recherche va dans le même sens. Des menus qui se réorganisent seuls selon l'usage sont plus lents que des menus fixes, et les participants préféraient les menus qu'ils réglaient eux-mêmes <Receipt id="lit-static-menus" />. Se modeler sur la pensée ne veut pas dire bouger tout le temps. La forme suit l'usage en bougeant le moins possible ; rien ne glisse sous le pointeur.
+
+## Fermer dans ma tête, fermer à l'écran
+
+La phrase qui guide le reste date du 28 octobre : « porter mon attention signifie forcément que ça prenne de la place dans mon esprit et donc dans la fenêtre ». Lancer un agent sur un sujet neuf demande du focus : le panneau s'ouvre en grand. Puis, « dès que j'ai confiance que l'agent est lancé en bonne voie et autonome, je ferme le sujet dans mon esprit et dans l'interface » <Receipt id="tree-mind-window" />.
+
+<CloseBands
+  screen="Écran"
+  mind="Tête"
+  phases={[
+    { name: "Lancer", sub: "focus : en grand", level: 1 },
+    { name: "En bonne voie", sub: "une ligne", level: 0.18 },
+    { name: "Veille", sub: "passation + réveil", level: 0, mark: "handover" },
+    { name: "Fermé", sub: "ni à l'écran, ni en tête", level: 0 },
+    { name: "Réveil", sub: "un indice", level: 0, mark: "cue" },
+    { name: "Reprise", sub: "sur l'état écrit", level: 0.5 },
+  ]}
+  caption="La place qu'un sujet prend à l'écran suit celle qu'il prend dans ma tête. Fermer n'est sûr que si la reprise est préparée."
+/>
+
+Une place à l'écran, une place dans la tête. La règle a donné trois mécanismes.
+
+- **Mettre en veille.** Le 20 octobre à 8 h 50, j'écris à propos d'un sujet qui attend quelqu'un : « je ne veux pas me rappeler constamment ce sujet ». À 9 h 10, `veille` existe : le sujet sort « de l'écran et de la tête », avec une passation et ce qui doit le réveiller <Receipt id="tree-veille" />. La passation est l'indice de reprise que ma tête n'a plus à porter.
+- **Reprendre sur un état écrit.** Chaque sujet tient un fichier d'état de 4 Ko au plus, réécrit à chaque étape close ; une nouvelle session s'ouvre sur ce seul fichier <Receipt id="jarvis-state-file" />. Le 27 octobre, j'ai demandé mieux : qu'à l'ouverture, le sujet ne présente « que le résultat d'un process qui a tourné bien avant ». Le brief est arrivé dans le cerveau le matin même, marqué « ancien » quand le sujet a bougé depuis <Receipt id="tree-brief" />. C'est le carnet d'Otto, l'exemple de Clark et Chalmers pour l'esprit étendu : une mémoire hors de la tête, toujours là, à laquelle on se fie. La thèse reste disputée <Receipt id="lit-extended-mind" />, et je n'ai pas besoin de la trancher : il me suffit que le fichier soit juste.
+- **Refuser la liste.** Le 21 octobre, la première version de mon outil de maintenance m'a rendu ce que font les logiciels par défaut : une liste de tâches et un journal. Je l'ai refusée : « tu me crées une liste de tâches et un journal dans lequel je ne fais rien d'autre que charger des infos inutiles dans ma tête » <Receipt id="tree-ktlo-list" />. Une liste qu'il faut relire est une charge, pas une aide.
+
+## Ce que je ne sais pas encore
+
+Le cerveau existe depuis le 26 octobre. Je n'ai pas mesuré son effet sur moi : temps gagné, sujets suivis à la fois, décisions par jour. Tant que cette mesure n'existe pas, cet essai décrit une conception, pas un gain.
+
+Je sais en revanche ce qui la tue : une interface qui épouse la pensée mais répond en trois secondes la trahit. Le 28 octobre, j'ai jugé le résultat de mes dernières sessions « désastreux » : l'interface censée alléger la charge mentale avait « une latence qui rend dingue » <Receipt id="tree-latency-verdict" />. J'ai mesuré au lieu de deviner : de 3–5 secondes à 17 millisecondes <Receipt id="ui-latency" />.
+
+## Comment l'appliquer
+
+1. **Dessine les unités de la personne, pas celles de l'outil.** Pour moi : espaces, sujets, agents. Pas des tickets, des dépôts ou des onglets. Si l'outil impose son unité, la personne passera sa journée à traduire.
+2. **Un arbre court pour s'orienter.** Trois niveaux suffisent. Chaque nœud garde sa place : la mémoire des lieux fait le reste.
+3. **Des liens pour associer.** L'arbre donne l'adresse ; les liens transverses, qui parle à qui, qui utilise quoi, s'allument quand on regarde.
+4. **Mesure l'attention de la personne, pas l'activité de la machine.** Ce qui chauffe, c'est ce sur quoi elle a travaillé, et ça refroidit tout seul.
+5. **Une place à l'écran vaut une place dans la tête.** Ce qui n'attend rien ne clignote pas. Deux signaux, pas dix.
+6. **Rends la fermeture sûre.** Une passation écrite et une condition de réveil. Sans elles, la tête garde le sujet ouvert par prudence.
+7. **Reprends sur un état préparé d'avance.** À l'ouverture, le résultat, pas une attente.
+8. **Des noms, pas des numéros.** Un numéro demande une table de correspondance de plus, dans la tête.
+9. **Traite chaque glitch comme une charge.** Une capture, un correctif, le jour même.
+
+Le logiciel n'a jamais été souple. Maintenant qu'un agent écrit une interface en quelques minutes <Receipt id="jarvis-board" />, il peut le devenir, à condition de lui donner la forme de la tête, pas celle d'un tableur.
+
+[Le cerveau tourne sur des données fictives dans la démo →](/demos/jarvis)
