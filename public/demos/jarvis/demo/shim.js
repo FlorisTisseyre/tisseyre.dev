@@ -50,7 +50,7 @@ window.fetch = async (input, init = {}) => {
     const name = url.searchParams.get('name'), raw = url.searchParams.get('params') || '{}'
     const params = JSON.parse(raw)
     const rows = demo.world.source(name, params)
-    if (rows === undefined) return reply({ rows: [], error: { stderr: 'not in the demo', code: 4 } })
+    if (rows === undefined) return reply({ rows: [], error: { stderr: document.documentElement.lang === 'fr' ? 'absent de la démo' : 'not in the demo', code: 4 } })
     const json = JSON.stringify(rows ?? [])
     live.set(`${name}|${raw}`, { name, params, last: json })
     return reply({ rows: JSON.parse(json), fetchedAt: new Date().toISOString(), ms: 3 })

@@ -1,4 +1,4 @@
-// Snapshot of jarvis boards/cerveau/roster.js @ 39e5c46 (comments removed, UI in English), by src/app/demos/jarvis/_snapshot/snapshot.mjs: do not edit.
+// Snapshot of jarvis boards/cerveau/roster.js @ 39e5c46 (comments removed, UI in English), by src/demos/jarvis/_snapshot/snapshot.mjs: do not edit.
 export const RANK = { waiting: 0, review: 0, done: 1, running: 2, idle: 3 }
 const rank = (a) => RANK[a.state] ?? 4
 const byUrgency = (a, b) => rank(a) - rank(b) || (b.since ?? 0) - (a.since ?? 0)

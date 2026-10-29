@@ -1,4 +1,4 @@
-// Snapshot of jarvis boards/cerveau/marks.js @ 39e5c46 (comments removed, UI in English), by src/app/demos/jarvis/_snapshot/snapshot.mjs: do not edit.
+// Snapshot of jarvis boards/cerveau/marks.js @ 39e5c46 (comments removed, UI in English), by src/demos/jarvis/_snapshot/snapshot.mjs: do not edit.
 export const agent = (n) => n.kind === 'agent' || n.kind === 'worker'
 export const service = (n) => n.kind === 'organ' && n.id !== 'organ:memoire'
 export const living = (n) => agent(n) || service(n)

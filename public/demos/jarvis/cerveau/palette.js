@@ -1,4 +1,4 @@
-// Snapshot of jarvis boards/cerveau/palette.js @ 39e5c46 (comments removed, UI in English), by src/app/demos/jarvis/_snapshot/snapshot.mjs: do not edit.
+// Snapshot of jarvis boards/cerveau/palette.js @ 39e5c46 (comments removed, UI in English), by src/demos/jarvis/_snapshot/snapshot.mjs: do not edit.
 export const PAL = {
   dark: {
     space: {'jarvis':'#5b8cff','northwind':'#f062d0','studio':'#a78bfa','floris':'#3ddc97','ailleurs':'#8a8f98'},

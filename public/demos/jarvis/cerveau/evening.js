@@ -1,4 +1,4 @@
-// Snapshot of jarvis boards/cerveau/evening.js @ 39e5c46 (comments removed, UI in English), by src/app/demos/jarvis/_snapshot/snapshot.mjs: do not edit.
+// Snapshot of jarvis boards/cerveau/evening.js @ 39e5c46 (comments removed, UI in English), by src/demos/jarvis/_snapshot/snapshot.mjs: do not edit.
 export const FROM = 18 * 60 + 30
 export const UNTIL = 6 * 60
 

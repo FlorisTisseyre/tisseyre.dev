@@ -1,4 +1,4 @@
-// Snapshot of jarvis boards/cerveau/icon.js @ 39e5c46 (comments removed, UI in English), by src/app/demos/jarvis/_snapshot/snapshot.mjs: do not edit.
+// Snapshot of jarvis boards/cerveau/icon.js @ 39e5c46 (comments removed, UI in English), by src/demos/jarvis/_snapshot/snapshot.mjs: do not edit.
 import { service, mark, asks, hollow, living, ticket } from './marks.js'
 
 const SVG = 'http://www.w3.org/2000/svg'

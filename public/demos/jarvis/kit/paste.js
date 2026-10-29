@@ -1,4 +1,4 @@
-// Snapshot of jarvis tools/board-cli/kit/paste.js @ 39e5c46 (comments removed, UI in English), by src/app/demos/jarvis/_snapshot/snapshot.mjs: do not edit.
+// Snapshot of jarvis tools/board-cli/kit/paste.js @ 39e5c46 (comments removed, UI in English), by src/demos/jarvis/_snapshot/snapshot.mjs: do not edit.
 const TOKEN = /\[image: ([^\]\s]+\/paste\/([0-9a-f]{16}\.(?:png|jpg|gif|webp)))\]/g
 const isField = (el) => el instanceof HTMLTextAreaElement || (el instanceof HTMLInputElement && /^(text|search|)$/.test(el.type))
 const strips = new Map()
