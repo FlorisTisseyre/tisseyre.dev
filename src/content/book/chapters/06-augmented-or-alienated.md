@@ -6,7 +6,7 @@ summary: I design a workshop that lets engineers feel themselves hand their thin
 
 <!-- scene: A trap for my own audience | 3 June 2026, 16:49–21:32 | Home, the day before -->
 
-3 June 2026, 16:49. After fifty-seven days without a single prompt, the first thing I typed into Claude Code was a crash: an application I had just started, back end and front end, failing even in a private window.
+3 June 2026, 16:49. The first thing I typed into Claude Code after the silence was a crash: an application I had just started, back end and front end, failing even in a private window.
 
 The application was not mine. It was Conduit, a public clone of Medium that developers use to compare frameworks, and I had chosen it as the playground for a workshop I was giving the next morning at Alpes Craft, a software craftsmanship conference in the Alps. Title: *AI = Augmented Engineer / Alienated Engineer*. Every bug I hit while getting it to run went into a backlog for the participants, B1 to B5, next to fourteen features, F1 to F14.
 
@@ -94,7 +94,7 @@ At 11:46: "And a PDF as a handout." At 11:47:05 an HTML page called *Quiz: Alien
 
 I would like to tell you what happened in that room. How many people were there, which pairs found the leaking drafts, who answered "There's GraphQL?!". I can't. Nothing I typed after that morning mentions the workshop again, and I'm not going to invent an audience. It is the first question on my list for this chapter.
 
-What the record does show is an irony worth keeping. I had spent the morning teaching that the agents should not do our thinking for us. At 11:43, in front of everyone, I asked one to get me out of a jam in four minutes. It did. Both things are true. That was rather the point.
+What the record does show is an irony worth keeping. I had spent the morning teaching that the agents should not do our thinking for us. At 11:43, with the room waiting, I asked one to get me out of a jam in four minutes. It did. Both things are true. That was rather the point.
 
 * * *
 
