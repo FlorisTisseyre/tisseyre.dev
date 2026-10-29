@@ -1,8 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Receipt } from "@/components/Receipt";
 import { ArrowRight } from "@/components/icons";
 import { SectionHead } from "@/components/SectionHead";
 import type { Demo } from "@/lib/site";
+import { Film } from "./Film";
 
 export function WalkIn({ n, demos, caseSlugs }: { n: string; demos: Demo[]; caseSlugs: string[] }) {
   const [first, ...rest] = demos;
@@ -48,13 +50,12 @@ function DemoCard({
     <article
       className={`demo-card reveal grid gap-7 ${wide ? "lg:grid-cols-12 lg:items-start lg:gap-10" : ""}`}
     >
-      <Link
-        href={demo.href}
-        className={`block ${wide ? "lg:col-span-7" : ""}`}
-        aria-label={`Walk into the ${demo.name} demo`}
-      >
-        <Poster demo={demo} />
-      </Link>
+      <div className={`relative ${wide ? "lg:col-span-7" : ""}`}>
+        <Link href={demo.href} className="block" aria-label={`Walk into the ${demo.name} demo`}>
+          <Poster demo={demo} wide={wide} />
+        </Link>
+        {demo.film && <Film {...demo.film} name={demo.name} />}
+      </div>
       <div className={wide ? "lg:col-span-5 lg:pt-2" : ""}>
         <p className="label">
           Demo {String(index).padStart(2, "0")} · {demo.kicker}
@@ -94,7 +95,7 @@ function DemoCard({
   );
 }
 
-function Poster({ demo }: { demo: Demo }) {
+function Poster({ demo, wide }: { demo: Demo; wide?: boolean }) {
   return (
     <div className="poster">
       <div className="poster-fallback" aria-hidden="true">
@@ -105,11 +106,12 @@ function Poster({ demo }: { demo: Demo }) {
           <div className="label mt-3">{demo.href}</div>
         </div>
       </div>
-      <div
+      <Image
+        src={demo.poster}
+        alt={`${demo.name}: ${demo.title}`}
+        fill
+        sizes={wide ? "(min-width: 1240px) 670px, (min-width: 1024px) 55vw, 100vw" : "(min-width: 1240px) 560px, (min-width: 768px) 46vw, 100vw"}
         className="poster-img"
-        role="img"
-        aria-label={`${demo.name}: ${demo.title}`}
-        style={{ backgroundImage: `url(${demo.poster})` }}
       />
     </div>
   );

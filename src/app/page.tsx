@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Shell } from "@/components/Shell";
 import { Career } from "@/components/home/Career";
 import { Contact } from "@/components/home/Contact";
+import { Convictions } from "@/components/home/Convictions";
 import { Hero } from "@/components/home/Hero";
 import { Ledger, ledgerEntries } from "@/components/home/Ledger";
 import { Method, methodSteps } from "@/components/home/Method";
@@ -24,6 +25,7 @@ export default async function Home() {
     demos.length > 0 && "demos",
     steps.length > 0 && "method",
     entries.length > 0 && "proof",
+    "convictions",
     articles.length > 0 && "writing",
     "career",
     "contact",
@@ -36,6 +38,7 @@ export default async function Home() {
       {demos.length > 0 && <WalkIn n={n("demos")} demos={demos} caseSlugs={cases.map((c) => c.slug)} />}
       {steps.length > 0 && <Method n={n("method")} steps={steps} />}
       {entries.length > 0 && <Ledger n={n("proof")} entries={entries} />}
+      <Convictions n={n("convictions")} />
       {articles.length > 0 && <Writing n={n("writing")} articles={articles} />}
       <Career n={n("career")} />
       <Contact n={n("contact")} />

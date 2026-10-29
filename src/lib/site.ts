@@ -21,6 +21,8 @@ export type Demo = {
   title: string;
   pitch: string;
   facts: { figure: string; text: string; proof: string }[];
+  /** A short film of the demo, loaded only when the visitor asks for it. */
+  film?: { src: string; poster: string; length: string };
 };
 
 // Posters are produced by the demo builds at these fixed paths (1600×1000).
@@ -30,6 +32,7 @@ export const demos: Demo[] = [
     name: "Jarvis",
     href: "/demos/jarvis",
     poster: "/demos/jarvis/media/poster.png",
+    film: { src: "/demos/jarvis/media/jarvis-demo.mp4", poster: "/demos/jarvis/media/jarvis-demo-poster.jpg", length: "50 s" },
     kicker: "An IDE above agents",
     title: "The cockpit I built to run a fleet of Claude Code agents.",
     pitch:

@@ -21,7 +21,7 @@ const tape: TapeBlock[] = [
     lines: [
       { label: "Files changed by the agent", value: "27", proof: "proof-case" },
       { label: "Proofs demanded by the judge", value: "81", proof: "proof-case" },
-      { label: "Leak caught, hidden in the diff", value: "1", proof: "proof-leak" },
+      { label: "Leak the diff didn't show", value: "1", proof: "proof-leak" },
     ],
   },
   {
@@ -59,10 +59,9 @@ export function Hero({ demos }: { demos: boolean }) {
         >
           Product engineering, <em className="text-ink-2">multiplied.</em>
         </h1>
-        <p className="lede rise mt-8 max-w-[40ch]" style={{ "--i": 2 } as React.CSSProperties}>
-          I apply a results-driven engineering approach and multiply it with systems of AI agents:
-          I decide what they may do alone, what they must prove, and what comes back to me. Agents
-          write most of the code.
+        <p className="lede rise mt-8 max-w-[42ch]" style={{ "--i": 2 } as React.CSSProperties}>
+          I own the outcome, not just the code. I survey the leaders, name the gap, measure. Then a
+          fleet of coding agents builds, and proves its work before I read any of it.
           <span className="mt-3 block text-ink">An engineer, not a coder.</span>
         </p>
         <div
