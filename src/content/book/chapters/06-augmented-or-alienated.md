@@ -8,7 +8,7 @@ summary: I design a workshop that lets engineers feel themselves hand their thin
 
 3 June 2026, 16:49. After fifty-seven days without a single prompt, the first thing I typed into Claude Code was a crash: an application I had just started, back end and front end, failing even in a private window.
 
-The application was not mine. It was Conduit, a public clone of Medium that developers use to compare frameworks, and I had chosen it as the playground for a workshop I was giving the next morning at Alpes Craft, a software craft conference in the mountains. Title: *AI = Augmented Engineer / Alienated Engineer*. Every bug I hit while getting it to run went into a backlog for the participants, B1 to B5, next to fourteen features, F1 to F14.
+The application was not mine. It was Conduit, a public clone of Medium that developers use to compare frameworks, and I had chosen it as the playground for a workshop I was giving the next morning at Alpes Craft, a software craftsmanship conference in the Alps. Title: *AI = Augmented Engineer / Alienated Engineer*. Every bug I hit while getting it to run went into a backlog for the participants, B1 to B5, next to fourteen features, F1 to F14.
 
 At 16:58, correcting the agent's wording of one of them:
 
@@ -111,6 +111,8 @@ At 22:52 the question grew:
 I sketched it in the same message. A central task file, mine, whatever repository or agent window a task came from. A central agent looping over the tasks every few minutes and warning me, a green tick or a red cross with a time next to each. A command to add a task from any agent. And then the doubt, in my own words:
 
 > Am I imagining a gas factory when we could do much simpler?
+
+A *usine à gaz*, a gas factory, is what French engineers call a contraption far too complicated for the job it does. The phrase will come back in this book, each time an agent, or I, built one.
 
 At 22:58: "Excellent, write that in a markdown file, then launch another agent to build it, and here we carry on with the next repos." I didn't stop what I was doing to build the tool that would lighten what I was doing. I handed it to a second agent and went on.
 
