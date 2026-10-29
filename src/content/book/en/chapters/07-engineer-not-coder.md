@@ -96,7 +96,7 @@ The next day the agent moved forward with plenty of ambiguity. At 17:52 on 11 Au
 
 > I'm not at all comfortable with the approach in the code, and I expected us to discuss it before you made implementation choices yourself… why does your code have fallbacks?
 
-At 18:10 it changed a production configuration in a syntax none of our dozens of back ends used. "So either we find another way that doesn't change the prod config, or we drop it." That was the last prompt of the day.
+By 18:10 it had changed a production configuration in a syntax none of our dozens of back ends used. "So either we find another way that doesn't change the prod config, or we drop it." That was the last prompt of the day.
 
 12 August, 09:48:43, after a night on it:
 
@@ -132,4 +132,4 @@ At 18:59, rereading how I had described my own work, I saw the gap:
 
 Eight minutes earlier, at 18:51, a new file had been created to hold all of it, described in its commit as the "single source of truth". It still is.
 
-Five words, "engineer, not coder", are the title of this book, and I have just admitted I asked for them to be rewritten in the positive. Both versions are true. The negative one is how I first said it. The positive one is what I do.
+Five words, "an engineer, not a coder", gave this book its title, and I have just admitted I asked for them to be rewritten in the positive. Both versions are true. The negative one is how I first said it. The positive one is what I do.

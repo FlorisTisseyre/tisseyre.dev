@@ -1,9 +1,11 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import type { Lang } from "@/i18n/config";
 import { applyProposal, diffLine, diffText, revertBody } from "../lib/diff";
 import { chapterText } from "../lib/frontmatter";
 import type { BookData, HistoryData, Proposal, Text, Turn, Version } from "../lib/types";
+import { strings } from "./strings";
 
 export type Section = "book" | "characters" | "plot" | "history";
 export type Decision = "pending" | "accepted" | "refused";
@@ -23,7 +25,7 @@ function fromHistory(h: HistoryData): Version[] {
         local: false,
         date: v.date,
         author: v.author,
-        kind: /^revert/i.test(v.title) ? "revert" : v.dialogue.length ? "conversation" : "writing",
+        kind: /^(revert|annuler)\b/i.test(v.title) ? "revert" : v.dialogue.length ? "conversation" : "writing",
         title: v.title,
         body: v.body,
         dialogue: v.dialogue,
@@ -43,7 +45,11 @@ export function versionCounts(v: Version): Record<string, number> {
   return out;
 }
 
-function useStore(data: BookData) {
+/** The history of the book in its language: one chunk per language, loaded after the first paint. */
+const loadHistory = (lang: Lang) => (lang === "fr" ? import("@/content/book/fr/history.json") : import("@/content/book/en/history.json"));
+
+function useStore(data: BookData, lang: Lang) {
+  const t = strings[lang];
   const initialTexts = useMemo(() => Object.fromEntries(data.chapters.map((c) => [c.id, { title: c.title, body: c.body }])) as Record<string, Text>, [data.chapters]);
   const [texts, setTexts] = useState<Record<string, Text>>(initialTexts);
   const [decisions, setDecisions] = useState<Record<string, Decision>>({});
@@ -67,13 +73,13 @@ function useStore(data: BookData) {
   // The git history is a separate chunk, loaded right after the first paint.
   useEffect(() => {
     let alive = true;
-    import("@/content/book/history.json")
+    loadHistory(data.lang)
       .then((m) => alive && setHistory(fromHistory(m.default as unknown as HistoryData)))
       .catch(() => alive && setHistoryError(true));
     return () => {
       alive = false;
     };
-  }, []);
+  }, [data.lang]);
 
   const versions = useMemo(() => [...local, ...(history ?? [])], [local, history]);
   const counts = useMemo(() => new Map(versions.map((v) => [v.id, versionCounts(v)])), [versions]);
@@ -118,10 +124,10 @@ function useStore(data: BookData) {
         id: `local-${Date.now()}`,
         local: true,
         date: new Date().toISOString(),
-        author: "You",
+        author: t.you,
         kind: "conversation",
         title: requestOf(first),
-        body: `${done.length > 1 ? `Accepted ${done.length} changes` : "Accepted one change"} proposed by ${data.book.voices.agent}${edited ? ", rewritten before accepting" : ""}: ${chosen
+        body: `${t.acceptedVersion(done.length, data.book.voices.agent, Boolean(edited))}${chosen
           .filter((p) => done.includes(p.id))
           .map((p) => p.rationale)
           .join(" · ")}`,
@@ -130,7 +136,7 @@ function useStore(data: BookData) {
       };
       setLocal((l) => [v, ...l]);
     },
-    [data.proposals, data.book.voices.agent, texts, requestOf],
+    [data.proposals, data.book.voices.agent, texts, requestOf, t],
   );
 
   const previewRevert = useCallback(
@@ -170,9 +176,9 @@ function useStore(data: BookData) {
         id: `local-${Date.now()}`,
         local: true,
         date: new Date().toISOString(),
-        author: "You",
+        author: t.you,
         kind: "revert",
-        title: `Revert “${v.title.replace(/\.$/, "")}”`,
+        title: t.revertTitle(v.title.replace(/\.$/, "")),
         body: "",
         dialogue: [],
         files,
@@ -188,7 +194,7 @@ function useStore(data: BookData) {
       }
       return true;
     },
-    [versions, previewRevert, texts, data.proposals, decisions],
+    [versions, previewRevert, texts, data.proposals, decisions, t],
   );
 
   const reset = useCallback(() => {
@@ -224,6 +230,8 @@ function useStore(data: BookData) {
 
   return {
     data,
+    lang,
+    t,
     texts,
     decisions,
     pending,
@@ -264,8 +272,9 @@ function useStore(data: BookData) {
 export type Store = ReturnType<typeof useStore>;
 const Ctx = createContext<Store | null>(null);
 
-export function StoreProvider({ data, children }: { data: BookData; children: React.ReactNode }) {
-  const store = useStore(data);
+/** `lang`: the page's language, for the studio's own words; the book is in `data.lang`. */
+export function StoreProvider({ data, lang, children }: { data: BookData; lang: Lang; children: React.ReactNode }) {
+  const store = useStore(data, lang);
   return <Ctx.Provider value={store}>{children}</Ctx.Provider>;
 }
 

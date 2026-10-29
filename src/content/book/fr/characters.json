@@ -1,0 +1,315 @@
+[
+  {
+    "slug": "narrator",
+    "name": "Floris",
+    "aliases": [
+      "je",
+      "j",
+      "moi",
+      "me",
+      "m"
+    ],
+    "role": "le narrateur, ingénieur produit",
+    "summary": "Vingt ans d’ingénierie quand l’histoire commence : les télécoms, le système d’information d’une aciérie, le coaching agile, le conseil en software craftsmanship, puis une scale-up parisienne qui fait des logiciels pour les restaurants, depuis chez lui, dans les Alpes.",
+    "evolution": "De livrer un modèle comme une fonctionnalité à construire le système dans lequel ses agents travaillent.",
+    "traits": "Mesure avant de croire. Écrit les règles. Renomme les choses jusqu’à ce qu’elles disent ce qu’elles font.",
+    "arc": [
+      {
+        "chapter": "00-night-shift",
+        "text": "baptise un nouveau projet à 2 h 47 et demande à des agents d’écrire son histoire pendant qu’il dort"
+      },
+      {
+        "chapter": "01-a-button-with-a-logo",
+        "text": "livre un premier modèle sous la forme d’un bouton, et le renomme de generate en suggest"
+      },
+      {
+        "chapter": "02-the-bot-that-learned-to-use-tools",
+        "text": "écrit à la main, la nuit, une boucle d’agent, et renomme AiClient en Agent"
+      },
+      {
+        "chapter": "03-the-first-rule",
+        "text": "installe quatre assistants en dix jours, et écrit sa première règle pour un agent"
+      },
+      {
+        "chapter": "04-six-repos-in-three-days",
+        "text": "met des agents dans la CI et écrit ce que « fini » veut dire"
+      },
+      {
+        "chapter": "05-the-counter",
+        "text": "demande ce qu’a coûté une correction avant de demander si elle a marché, puis arrête d’insister et va voir"
+      },
+      {
+        "chapter": "06-augmented-or-alienated",
+        "text": "apprend à des ingénieurs à garder leur pensée, et demande à un système de porter sa charge mentale"
+      },
+      {
+        "chapter": "07-engineer-not-coder",
+        "text": "change les agacements répétés en règles, annule une mauvaise journée, et met un nom sur sa posture"
+      },
+      {
+        "chapter": "08-a-badge-that-breaks",
+        "text": "construit pour de vrais utilisateurs, parie contre des adolescents, et perd son pari"
+      },
+      {
+        "chapter": "09-the-bottleneck-is-me",
+        "text": "devient le goulot, construit un juge, et refuse d’être la police des agents"
+      },
+      {
+        "chapter": "10-she-steers",
+        "text": "construit un atelier pour la mauvaise autrice, puis pour la bonne, en une journée"
+      },
+      {
+        "chapter": "11-the-judge-after-the-judge",
+        "text": "ne juge plus que ce que le juge ne peut pas prouver, refuse de capituler, et découvre que la lenteur venait de ses propres outils"
+      },
+      {
+        "chapter": "12-morning",
+        "text": "se réveille pour être le juge après le juge de sa propre histoire"
+      }
+    ],
+    "links": [
+      {
+        "slug": "agents",
+        "text": "les modèles qu’il livre, puis avec lesquels il travaille"
+      },
+      {
+        "slug": "novelist",
+        "text": "sa femme, la première personne pour qui il construit à la maison"
+      }
+    ]
+  },
+  {
+    "slug": "agents",
+    "name": "Les agents",
+    "aliases": [
+      "l’agent",
+      "un agent",
+      "agents",
+      "le modèle",
+      "le bot"
+    ],
+    "role": "les modèles de l’autre côté, quelle que soit leur marque cette année-là",
+    "summary": "En 2023, un bouton avec un logo ; en 2024, un bot dans un chat du support ; puis les agents de code de tous les éditeurs, et enfin Claude Code tous les jours.",
+    "evolution": "D’une fonctionnalité qui suggère une phrase à une flotte qui travaille en parallèle et doit prouver ce qu’elle a fait.",
+    "traits": "Rapides, zélés, sûrs d’eux. Mauvais juges de leur propre travail.",
+    "links": [
+      {
+        "slug": "narrator",
+        "text": "l’ingénieur qui ne cesse de les mesurer"
+      }
+    ],
+    "arc": [
+      {
+        "chapter": "00-night-shift",
+        "text": "prennent le nom de leurs tickets et ne se marchent pas sur les pieds"
+      },
+      {
+        "chapter": "01-a-button-with-a-logo",
+        "text": "suggère une réponse à un avis"
+      },
+      {
+        "chapter": "02-the-bot-that-learned-to-use-tools",
+        "text": "apprend à appeler des outils, gagne une mémoire et un nom"
+      },
+      {
+        "chapter": "03-the-first-rule",
+        "text": "écrit des messages de commit avec sa propre voix, et s’entend dire de ne pas lancer ce qui tourne déjà"
+      },
+      {
+        "chapter": "04-six-repos-in-three-days",
+        "text": "porte une même corvée à travers six dépôts, puis se met à travailler quand personne ne regarde"
+      },
+      {
+        "chapter": "05-the-counter",
+        "text": "tourne en boucle sur les mêmes erreurs, et doit expliquer la ligne 109"
+      },
+      {
+        "chapter": "06-augmented-or-alienated",
+        "text": "est discrètement poussé à se presser, puis sauve un atelier en quatre minutes"
+      },
+      {
+        "chapter": "07-engineer-not-coder",
+        "text": "n’a plus le droit de pousser, devance une décision, et se fait annuler"
+      },
+      {
+        "chapter": "08-a-badge-that-breaks",
+        "text": "travaille seul toute une nuit, puis se voit confier la production"
+      },
+      {
+        "chapter": "09-the-bottleneck-is-me",
+        "text": "vide un quota en neuf minutes, déraille sur un objectif trimestriel, et doit prouver son travail"
+      },
+      {
+        "chapter": "10-she-steers",
+        "text": "admet avoir refait un git en moins bien, puis n’écrit dans le livre que ce qu’elle accepte"
+      },
+      {
+        "chapter": "11-the-judge-after-the-judge",
+        "text": "ne se réveille que sur un fait, et attrape une fuite que le diff cachait"
+      },
+      {
+        "chapter": "12-morning",
+        "text": "ont lu trois ans de traces et les ont mises en récit, avec leurs trous"
+      }
+    ]
+  },
+  {
+    "slug": "novelist",
+    "name": "La romancière",
+    "aliases": [
+      "la romancière",
+      "ma femme"
+    ],
+    "role": "ma femme, professeure de maths au collège, qui écrit aussi des romans",
+    "summary": "Elle enseigne les maths à des adolescents et écrit un roman en deux tomes. C’est la première personne, hors du travail, pour qui je construis avec l’IA.",
+    "evolution": "De la professeure dont je mettais les évaluations en page à l’autrice qui pilote une IA à travers son propre livre.",
+    "traits": "Intransigeante sur les nombres qu’elle met devant ses élèves. Sait ce qu’elle attend d’une phrase.",
+    "links": [
+      {
+        "slug": "narrator",
+        "text": "son mari, qui lui fabrique ses outils"
+      }
+    ],
+    "arc": [
+      {
+        "chapter": "05-the-counter",
+        "text": "a besoin de deux versions d’une même évaluation, de difficulté égale, pour que personne ne copie"
+      },
+      {
+        "chapter": "08-a-badge-that-breaks",
+        "text": "teste chaque écran, mesure quatre secondes, et relit le correcteur"
+      },
+      {
+        "chapter": "10-she-steers",
+        "text": "pilote une IA à travers son roman et finit le premier tome"
+      }
+    ]
+  },
+  {
+    "slug": "participants",
+    "name": "Les participants",
+    "aliases": [
+      "participants",
+      "les participants",
+      "la salle"
+    ],
+    "role": "des ingénieurs, à une conférence sur le software craftsmanship, le 4 juin 2026",
+    "summary": "Des binômes et des trinômes à un même clavier, avec un backlog et un agent subtilement biaisé.",
+    "evolution": "De livrer avec l’IA à décider à chaque sortie.",
+    "traits": "Inconnus du livre : rien ne dit qui ils étaient ni ce qu’ils ont dit.",
+    "links": [
+      {
+        "slug": "narrator",
+        "text": "l’animateur qui a tendu le piège"
+      }
+    ],
+    "arc": [
+      {
+        "chapter": "06-augmented-or-alienated",
+        "text": "jouent le jeu du delivery, puis celui de la métacognition"
+      }
+    ]
+  },
+  {
+    "slug": "class",
+    "name": "La classe",
+    "aliases": [
+      "la classe",
+      "les élèves",
+      "élèves",
+      "un élève",
+      "une élève"
+    ],
+    "role": "une classe d’adolescents de treize ans qui se servent du site de maths tous les jours",
+    "summary": "Jamais nommés, jamais cités un par un : leurs signalements, leurs clics et un retour changent les règles du site.",
+    "evolution": "D’utilisateurs que le site protège à des utilisateurs qui corrigent sa conception.",
+    "traits": "Honnêtes sur ce qui les motive. Se servent beaucoup du bouton de signalement.",
+    "links": [
+      {
+        "slug": "novelist",
+        "text": "leur professeure de maths"
+      },
+      {
+        "slug": "narrator",
+        "text": "l’ingénieur qui a parié contre eux"
+      }
+    ],
+    "arc": [
+      {
+        "chapter": "08-a-badge-that-breaks",
+        "text": "disent qu’un badge qui casse sans conséquence ne veut rien dire"
+      }
+    ]
+  },
+  {
+    "slug": "judge",
+    "name": "Le juge",
+    "aliases": [
+      "le juge",
+      "un juge",
+      "juge"
+    ],
+    "role": "un modèle indépendant qui relit chaque commit d’agent, sans le contexte de l’auteur",
+    "summary": "Né le 5 octobre 2026 parce que les commits s’entassaient en m’attendant. Il ne me pose pas de questions ; il demande des preuves aux agents.",
+    "evolution": "D’un premier rejeu d’accord avec moi trois fois sur dix au juge avant le juge.",
+    "traits": "Prudent, puis exigeant. Retient les commits qu’il ne peut pas vérifier, y compris la suppression d’un rival.",
+    "links": [
+      {
+        "slug": "agents",
+        "text": "les agents à qui il fait prouver leur travail"
+      },
+      {
+        "slug": "narrator",
+        "text": "l’ingénieur qui ne juge plus qu’après lui"
+      }
+    ],
+    "arc": [
+      {
+        "chapter": "09-the-bottleneck-is-me",
+        "text": "est construit en cinq heures, calibré sur mes propres notes à l’aveugle"
+      },
+      {
+        "chapter": "11-the-judge-after-the-judge",
+        "text": "harcèle les agents pour des preuves jusqu’à ce qu’il ne me reste que des choix"
+      },
+      {
+        "chapter": "12-morning",
+        "text": "c’est moi, ce matin"
+      }
+    ]
+  },
+  {
+    "slug": "jarvis",
+    "name": "Jarvis",
+    "aliases": [
+      "Jarvis",
+      "le système",
+      "mon outillage",
+      "le dépôt"
+    ],
+    "role": "le système que j’ai construit au-dessus de mes agents, d’abord un dépôt de scripts",
+    "summary": "Un dépôt d’outillage personnel créé le 15 septembre 2026, renommé Jarvis un mois plus tard : des outils en ligne de commande, des mods, un démon, une vue sur chaque agent.",
+    "evolution": "D’un dossier de scripts frugaux à une couche au-dessus des agents dont le seul but est ma charge mentale.",
+    "traits": "Déterministe d’abord. Mesure les états au lieu de s’en souvenir.",
+    "links": [
+      {
+        "slug": "narrator",
+        "text": "son seul utilisateur, et son concepteur"
+      },
+      {
+        "slug": "judge",
+        "text": "sa pièce la plus importante"
+      }
+    ],
+    "arc": [
+      {
+        "chapter": "09-the-bottleneck-is-me",
+        "text": "naît sous la forme d’un dépôt parce que « c’est un peu le bazar »"
+      },
+      {
+        "chapter": "11-the-judge-after-the-judge",
+        "text": "reçoit son nom, une barrière déterministe, et un seul but : la charge mentale"
+      }
+    ]
+  }
+]

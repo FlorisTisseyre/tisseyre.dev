@@ -1,0 +1,30 @@
+[
+  {
+    "id": "p1",
+    "chapter": "01-a-button-with-a-logo",
+    "before": "Je ne peux pas vous dire quand j’ai tapé ma première question dans ChatGPT. Rien de ce que j’ai gardé de cet hiver-là ne le dit, et je préfère laisser la page blanche plutôt que de la meubler d’un souvenir que je n’ai pas.",
+    "after": "30 mars 2023, 11 h 05. J’ai commité un seul fichier, et il tenait en une ligne : le logo d’OpenAI.\n\nJe ne peux pas vous dire quand j’avais tapé ma première question dans ChatGPT. Rien de ce que j’ai gardé de cet hiver-là ne le dit, et je préfère laisser la page blanche plutôt que de la meubler d’un souvenir que je n’ai pas.",
+    "rationale": "Ouvrir le chapitre un sur un horodatage, comme tous les autres chapitres. Le logo revient dans la deuxième scène, l’ouverture devient donc une anticipation ; à garder seulement si l’écho te plaît."
+  },
+  {
+    "id": "p2",
+    "chapter": "03-the-first-rule",
+    "before": "Si c’est un agent qui les a écrites, cette matinée est la première fois qu’un agent a écrit du code en mon nom et l’a signé dans son propre style, et le quart d’heure entre 12 h 14 et 12 h 29, la première fois que j’ai jeté le travail d’un agent.",
+    "after": "C’est Cline qui les a écrites. Cette matinée est la première fois qu’un agent a écrit du code en mon nom et l’a signé dans son propre style, et le quart d’heure entre 12 h 14 et 12 h 29, la première fois que j’ai jeté le travail d’un agent.",
+    "rationale": "Affirmer que Cline a écrit les commits du matin du 30 janvier 2025. N’accepte que si tu te souviens que c’est le cas : l’historique seul ne peut pas le prouver."
+  },
+  {
+    "id": "p3",
+    "chapter": "05-the-counter",
+    "before": "Pourquoi Claude Code s’est tu en avril, et pourquoi il est revenu comme il l’a fait en juin, les traces ne me le disent pas. Je sais seulement comment il est revenu : le 3 juin, avec un plantage dans un atelier que je préparais pour le lendemain matin.",
+    "after": "Pourquoi Claude Code s’est tu en avril, les traces ne me le disent pas. Pourquoi il est revenu en juin, elles le suggèrent : j’avais un atelier à donner, et le premier prompt après le silence, le 3 juin, est un plantage dans son exercice.",
+    "rationale": "Donner l’atelier comme la raison du retour de Claude Code en juin. C’est une déduction tirée du premier prompt après 57 jours de silence ; accepte si c’est bien comme ça que ça s’est passé."
+  },
+  {
+    "id": "p4",
+    "chapter": "12-morning",
+    "before": "Je dois être honnête sur cette phrase, parce que tout ce livre a essayé d’être honnête sur qui parle. Chaque *je* qu’il contient, c’est moi : mes commits, mes prompts, mes règles, mes erreurs. Mais les phrases autour, ce n’est pas moi qui les ai tapées. Elles ont été écrites pendant que je dormais, par des agents, à partir de ce que j’avais tapé, comme presque tout ce que je fabrique aujourd’hui. Je l’ai demandé à 5 h 08. Voilà à quoi ça ressemble.",
+    "after": "Chaque *je* de ce livre, c’est moi : mes commits, mes prompts, mes règles, mes erreurs. Les phrases autour ont été écrites pendant que je dormais, à partir de ce que j’avais tapé, comme presque tout ce que je fabrique aujourd’hui.",
+    "rationale": "Dire plus brièvement qui a écrit le livre. Deux cadrages sont possibles : la version longue insiste sur l’honnêteté, la courte se contente d’énoncer le fait."
+  }
+]

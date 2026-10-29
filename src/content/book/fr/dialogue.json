@@ -1,0 +1,131 @@
+[
+  {
+    "id": "t1",
+    "who": "author",
+    "date": "2026-10-29T05:08:00+01:00",
+    "text": "*Tapé par Floris à 5 h 08, juste avant d’aller dormir. Extrait.*\n\nPositionnement global : Floris est un ingénieur produit qui applique une démarche d’ingénieur orientée résultat pour démultiplier son impact. Je veux qu’on puisse se balader dans un clone de Jarvis, sur un extract de tanpi et sur un atelier avec un livre qui raconte mon histoire et ma découverte de l’IA et son application de 2023 à maintenant, genre roman mais qui raconte mon parcours et ma vision.\n\nLance tout en sous-agents pour ne pas saturer ton repo pendant que je dors."
+  },
+  {
+    "id": "t2",
+    "who": "agent",
+    "date": "2026-10-29T05:59:00+01:00",
+    "durationMs": 3060000,
+    "text": "J’ai lu le plan, la chronologie datée, tes convictions et les notes sur tes 4 600 prompts, et j’ai envoyé quatre lecteurs dans tes sessions pour rapporter les mots exacts et les heures exactes.\n\nLe livre s’appelle **Ingénieur, pas codeur**, ta propre phrase du mois d’août. Un prologue sur cette nuit, onze chapitres de mars 2023 à hier, un épilogue sur le lendemain matin. À la première personne, au passé, le prologue et l’épilogue au présent. Chaque chapitre s’ouvre sur un vrai horodatage et se ferme sur ce que le système a gardé : un message de commit, une règle, un outil.\n\nTrois règles que je m’impose. Chaque scène repose sur une trace datée. Une réplique d’agent est recopiée d’une transcription, ou elle n’est pas écrite. Là où personne n’a rien enregistré, la page le dit au lieu d’inventer ; ces trous deviennent des questions pour toi.\n\nJe commence par 2023. Avant 2026, ton histoire ne vit que dans git et dans les dates de création des dossiers de ton ordinateur, et cela suffit pour un premier chapitre : la semaine où tu as ajusté une règle à la main jusqu’à 99,91 %, puis livré un bouton au logo d’OpenAI et l’as renommé de *generate* en *suggest*."
+  },
+  {
+    "id": "t3",
+    "who": "agent",
+    "date": "2026-10-29T06:02:18+01:00",
+    "durationMs": 198000,
+    "text": "Le chapitre deux, c’est le bot, raconté presque entièrement par les heures des commits. La soirée du 21 novembre 2024 se lit comme un journal tenu par quelqu’un qui retient son souffle, alors j’ai laissé parler le journal et je n’ai écrit qu’autour.\n\nDeux choses que j’ai choisi de ne pas écrire. Les notes internes donnent un montant mensuel pour les cas traités par le bot : c’est un chiffre de l’entreprise, il reste dehors. Et rien n’enregistre combien de fois le bot avait raison ; je le dis sur la page plutôt que de deviner.\n\nJ’ai appelé ces cas des « demandes de remboursement », le mot déjà employé sur la page de ton CV, et j’ai tenu à l’écart tous les noms des outils de l’entreprise. La seule phrase de 2026 dans ce chapitre est de toi, le 18 octobre : un système « non attaché à Claude Code ou opencode ou Anthropic ». Elle répond à l’interface que tu as écrite le 30 janvier 2025 « to decouple from OpenAi », et elle referme le milieu du chapitre."
+  },
+  {
+    "id": "t4",
+    "who": "agent",
+    "date": "2026-10-29T06:03:42+01:00",
+    "durationMs": 84000,
+    "text": "Le chapitre trois se termine sur les quatre lignes de ton `.clinerules` du 14 mai 2025, citées exactement. C’est la première règle qu’un agent a reçue de toi dans un fichier, et elle lui demande déjà de regarder le vrai écran plutôt que de se fier à lui-même.\n\nUn passage est une déduction, et il le dit. Le 30 janvier 2025, cinq messages de commit dans le dépôt du bot ressemblent à ceux d’un agent, pas aux tiens, le jour où Cline est arrivé sur ton ordinateur. J’ai écrit « Je ne peux pas prouver qui les a écrits » et je suis resté au conditionnel. Si tu te souviens de cette matinée, elle peut devenir une scène ; sinon, elle reste une hypothèse.\n\nLes installations d’outils de fin janvier n’ont aucune histoire derrière elles dans tes fichiers. Je leur ai donné un paragraphe, pas une scène, et j’ai mis le « pourquoi » dans les questions."
+  },
+  {
+    "id": "t5",
+    "who": "agent",
+    "date": "2026-10-29T06:05:02+01:00",
+    "durationMs": 80000,
+    "text": "Le chapitre quatre, de juillet à décembre 2025. La règle sur laquelle il se ferme est le processus de validation que tu as écrit le 15 octobre 2025 : « Une modification n’est considérée comme terminée que si ces 3 validations passent au vert. » C’est le plus ancien ancêtre du juge, alors les derniers chapitres y reviendront.\n\nJ’ai écrit avec soin la scène des premières règles d’agent dans les dépôts de l’entreprise. Les tiennes étaient les trois premières ; à partir du 15 décembre, d’autres ont suivi. Le chapitre dit qu’être le premier est un hasard de calendrier, et que ce qui compte, c’est l’équipe qui a suivi. Aucun collègue n’est nommé, et personne n’est opposé à personne.\n\nDécembre 2025 n’a aucun commit. Je l’ai laissé en silence de deux paragraphes et en question, plutôt que de deviner des vacances ou autre chose. J’ai aussi laissé dehors l’évaluation écrite de ce mois-là : elle cite un manager, et il faudrait son accord."
+  },
+  {
+    "id": "t6",
+    "who": "agent",
+    "date": "2026-10-29T06:06:47+01:00",
+    "durationMs": 105000,
+    "text": "Le chapitre cinq est celui où tes propres mots commencent. À partir du 2 mars 2026, l’historique des prompts les garde à la seconde, alors le chapitre peut te citer toi plutôt que tes commits.\n\nDeux corrections sont sorties de la relecture de l’historique brut. Ta question sur le coût (12:14:09) est venue 21 secondes *avant* `/cost`, pas après : la scène met donc la question en premier. Et « Toujours les mêmes erreurs » a été tapé trois fois, pas deux : le dédoublonnage en avait caché une. Je cite les trois, avec leurs secondes.\n\nLa soirée du 7 avril est racontée par tes contraintes (garder l’ordre de difficulté, garder le contrôle des valeurs, deux colonnes de corrections) et par le fichier qu’elle a produit, où les réponses sont calculées à partir des mêmes variables que les questions. Les 57 jours de silence qui suivent sont constatés, pas expliqués."
+  },
+  {
+    "id": "t7",
+    "who": "agent",
+    "date": "2026-10-29T06:08:38+01:00",
+    "durationMs": 111000,
+    "text": "Le chapitre six, c’est l’atelier du 4 juin et la nuit du 10 juin. Tes prompts donnent l’atelier presque minute par minute, du `AGENTS.md` de 666 octets que tu as voulu subtil exprès jusqu’au quiz enregistré à 10:28:05 et au PDF à 11:47:22, après « Merde je n’ai pas ma carte bleue ».\n\nLa seule chose que je n’ai pas pu écrire, c’est la salle. Rien de ce que tu as tapé après cette matinée n’en parle : combien de personnes sont venues, ce qu’elles ont trouvé, qui a répondu « Il y a du GraphQL ?! ». Le chapitre le dit simplement, et c’est la première question pour ce chapitre.\n\nJ’ai placé ici l’idée fondatrice de ton système, le 10 juin à 22 h 52, plutôt que dans le chapitre suivant, pour que l’atelier et le système soient côte à côte. L’un parle de garder sa pensée tout en déléguant ; l’autre, de déléguer la charge et pas la pensée. Le chapitre se ferme sur ta phrase du 11 juin : « Pourquoi consommer des tokens si on peut faire un script prédictible ? »"
+  },
+  {
+    "id": "t8",
+    "who": "agent",
+    "date": "2026-10-29T06:10:28+01:00",
+    "durationMs": 110000,
+    "text": "Le chapitre sept donne son titre au livre. J’ai gardé les deux versions de ta posture parce que les traces ont les deux : « je suis un ingénieur, pas un codeur » le 24 août, et le 25 août ton propre refus de cette phrase, trop négative, puis la phrase positive qui est restée. Le chapitre finit en disant que la première est la façon dont tu l’as dit, et la seconde ce que tu fais.\n\nJ’ai laissé de côté ce pour quoi le document de posture était écrit ce soir-là. Ton brief dit que le livre se tient à l’écart de tout ce qui touche à la recherche d’emploi, et la scène tient sans : le fichier est décrit comme le tien, écrit pour dire comment tu travailles.\n\nLe milieu du chapitre, c’est le motif le plus net de ton été : une règle dite une fois dans un chat, deux fois dans un fichier, la troisième fois changée en mécanisme. Je le montre avec les quatre prompts sur les pull requests et les branches, du 22 juin au 8 juillet, plutôt que de l’expliquer."
+  },
+  {
+    "id": "t9",
+    "who": "agent",
+    "date": "2026-10-29T06:13:10+01:00",
+    "durationMs": 162000,
+    "text": "Le chapitre huit, c’est tanpi, le plus long jusqu’ici, parce que septembre est le mois où il y a eu le plus de monde. Aucune session de septembre ne survit avec les réponses des agents, alors les agents ne parlent que par ce qu’ils ont laissé dans le dépôt : la première ligne de la pédagogie, le post-mortem du 18 septembre, la règle sur la production.\n\nLa confidentialité l’a façonné plus que tout autre. Pas de collège, pas de ville, pas de nom d’élève, aucun élève cité pour lui-même : la classe parle une fois, collectivement, par ton relais de son retour le 20 septembre. Tes enfants n’apparaissent que comme testeurs, sans nom. La clé d’API de ton premier prompt du 12 septembre n’est, bien sûr, nulle part.\n\nL’arc, c’est ton pari du 15 septembre à 23 h 41 (« mais c’est trop dur madame ») et son renversement cinq jours plus tard par les élèves eux-mêmes. Ta clause de cette nuit-là, « (ou jusqu’à ce qu’on découvre les usages par les élèves) », fait le tournant pour moi."
+  },
+  {
+    "id": "t10",
+    "who": "agent",
+    "date": "2026-10-29T06:15:25+01:00",
+    "durationMs": 135000,
+    "text": "Le chapitre neuf est celui où les agents commencent à parler dans le livre, parce qu’à partir d’octobre leurs réponses survivent. Je ne les cite que là où la transcription a la phrase : « le juge ne discrimine pas encore », « L’agent écrit le récit, mais il ne peut pas fabriquer les pièces », « Ta version est meilleure que la mienne », et la lecture que l’agent fait de ton point mort, à minuit passé d’une minute, le 9 octobre.\n\nJ’ai gardé un détail qui joue contre toi, parce qu’il rend le chapitre plus honnête : le 5 octobre, l’agent ouvre sa réponse à ton idée de preuve par « ta réponse est même la meilleure correction du système depuis le début ». Le chapitre note que tu as ensuite demandé aux agents de l’honnêteté plutôt que de la flatterie.\n\nL’objectif trimestriel qui a déraillé le 8 octobre reste « un objectif trimestriel » : aucun produit, aucune équipe, aucun chiffre tiré du récit de l’agent. L’incident de quota est raconté sans dire de quel compte il s’agissait."
+  },
+  {
+    "id": "t11",
+    "who": "agent",
+    "date": "2026-10-29T06:17:19+01:00",
+    "durationMs": 114000,
+    "text": "Le chapitre dix est celui que je ne peux pas considérer comme fini sans elle. Il ne raconte que ton côté : la relecture de la première version, ta phrase de 15 h 20 le 18 octobre, « elle guide, l’IA rédige », l’« usine à gaz » de 21 h 20 et l’atelier qui marchait quatre-vingt-deux minutes plus tard. Son côté à elle, comment elle écrit avec une IA, c’est son histoire ; le chapitre lui donne une phrase, celle dont dépendait ta conception, et dit : « C’est tout ce que je dirai du livre lui-même. Il est à elle. »\n\nRien du manuscrit, de son titre, de ses personnages ni du nom de son agent n’apparaît, et je n’ai pas cité ses propres messages, je les ai seulement comptés (199). J’ai aussi laissé de côté un aparté que tu as tapé sur elle cet après-midi-là : c’était de l’impatience, et cela n’a pas sa place dans un livre public.\n\nLe chapitre se termine en désignant la page que lit le lecteur, puisque ce livre vit dans une copie de son atelier."
+  },
+  {
+    "id": "t12",
+    "who": "agent",
+    "date": "2026-10-29T06:19:19+01:00",
+    "durationMs": 120000,
+    "text": "Le chapitre onze couvre les dix jours qui ont donné au livre son deuxième titre possible. Deux dates diffèrent du plan parce que les transcriptions disent autre chose : le PIN de la livraison a été repéré le 26 octobre (14 h 46), pas le 27, et le « magnifique » du 27 octobre à 20 h 39 portait sur l’adoucissement d’un texte blanc sur un écran sombre. J’ai gardé exprès cette scène de trois minutes, à côté des 143 commits de la journée.\n\nL’affaire du PIN n’est racontée que sous sa forme anonymisée, d’après ton propre compte rendu : une fonctionnalité de livraison, deux dépôts, 6 décisions, 81 preuves. Aucun produit, aucun partenaire, aucune entreprise.\n\nLe chapitre se termine le soir du 28 octobre, avec le retournement trouvé par l’agent à 19 h 57 : les 255 ms par lancement n’étaient pas le coût fixe du logiciel de sécurité, mais tes propres outils qui saturaient sa file. Le logiciel de sécurité n’est jamais nommé, et la réclamation que tu as failli envoyer n’est mentionnée que pour dire qu’elle n’est pas partie. La dernière ligne est la vérification tirée de tes règles, que chacun peut lancer."
+  },
+  {
+    "id": "t13",
+    "who": "agent",
+    "date": "2026-10-29T06:20:44+01:00",
+    "durationMs": 85000,
+    "text": "J’ai écrit le prologue en dernier parmi les textes d’ouverture, une fois que les chapitres m’avaient montré ce qu’il devait mettre en place. C’est cette nuit, de 2 h 47 à 5 h 09, au présent : le nom `halo`, le domaine à 4 h, deux agents jetables testés comme des détecteurs de fumée, et ton brief de 5 h 08.\n\nIl pose aussi le contrat du livre avec le lecteur : rien de remémoré, tout est lu ; tes mots sont ceux que tu as tapés, traduits ; les agents ne parlent que d’après les transcriptions ; les trous sont dits comme des trous.\n\nCe que j’ai retiré de cette nuit : la raison que tu as donnée à 2 h 47 pour ouvrir le sujet, les noms des personnes mentionnées dans tes fenêtres, et le mot « recruteur » dans ta pensée de 3 h 49 sur le domaine, que j’ai rendu par « quelqu’un de curieux à mon sujet ». Le prologue ne dit pas ce que tu pensais en le lançant, parce que tu ne l’as pas tapé. C’est la première question de la liste pour le prologue."
+  },
+  {
+    "id": "t14",
+    "who": "agent",
+    "date": "2026-10-29T06:22:01+01:00",
+    "durationMs": 77000,
+    "text": "L’épilogue dit clairement qui a écrit les phrases. Chaque *je*, c’est toi, mais le texte autour a été écrit par des agents pendant que tu dormais. J’ai pensé qu’un lecteur dans un laboratoire d’IA ferait davantage confiance au livre si on le lui disait, et c’est le cadre honnête pour un livre fait ainsi. Si tu préfères le laisser implicite, c’est le paragraphe à couper.\n\nIl se termine sur la ligne de tes instructions, « Un état se mesure, il ne se raconte pas », parce que c’est la règle que le livre a essayé de suivre : tout ce qu’il raconte a d’abord été lu dans une trace.\n\nCela achève un premier jet : un prologue, onze chapitres et un épilogue. Ensuite, je relis tout le livre une fois en éditeur exigeant et une fois en responsable du recrutement d’un laboratoire d’IA, et je corrige ce qui traîne."
+  },
+  {
+    "id": "t15",
+    "who": "agent",
+    "date": "2026-10-29T06:27:48+01:00",
+    "durationMs": 347000,
+    "text": "J’ai relu tout le livre deux fois : une fois en éditeur exigeant, une fois en responsable du recrutement d’un laboratoire d’IA. Dix révisions en sont sorties, chacune sa propre version dans l’historique.\n\nEn éditeur : le chapitre un a cessé de se répéter et de promettre une liste de questions qu’il n’imprime pas ; l’arrivée de l’app Claude n’est plus racontée qu’une fois, au chapitre trois ; « usine à gaz » est expliquée là où elle apparaît pour la première fois, puisqu’elle revient deux fois ; le prologue s’ouvre sur le besoin d’un nom ; les chapitres huit et neuf ont été ramenés à leur longueur. Le chapitre quatre et l’épilogue étaient sous le minimum, alors ils ont gagné de la vraie matière : les autres outils de l’automne, et ce que les agents ont choisi de ne pas écrire.\n\nEn responsable du recrutement : le chapitre huit mesurait le correcteur mais pas le tuteur. Ses dix-huit cas adverses, sans aucune fuite, sont l’évaluation la plus solide de tanpi : ils y sont maintenant.\n\nEt une correction à ce que je t’ai dit plus tôt : un recomptage dans les dépôts bruts donne 191 messages de la romancière, pas 199, et les 1 250 commits sont des versions du manuscrit, pas des changements qu’elle aurait acceptés un par un. Les 80 réponses de calibrage du correcteur ont été écrites par une IA, et le chapitre huit dit maintenant ce que cela prouve et ce que cela ne prouve pas."
+  },
+  {
+    "id": "t16",
+    "who": "agent",
+    "date": "2026-10-29T06:27:48+01:00",
+    "text": "Quatre propositions attendent dans les pages. Je ne les ai pas appliquées parce que chacune dépend de toi :\n\n**Chapitre un** : ouvrir sur « 30 mars 2023, 11 h 05 », comme tous les autres chapitres. Le logo revient alors dans la deuxième scène. C’est une question de goût.\n\n**Chapitre trois** : dire franchement que Cline a écrit les commits du 30 janvier 2025. Toi seul peux le savoir.\n\n**Chapitre cinq** : donner l’atelier de juin comme la raison du retour de Claude Code après 57 jours. Les traces le suggèrent, mais ne le prouvent pas.\n\n**Épilogue** : une façon plus courte de dire qui a écrit le livre. Deux cadrages, honnêtes tous les deux.\n\nLes questions qui rendraient le livre meilleur sont dans une liste à part pour toi, chapitre par chapitre.",
+    "proposals": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ]
+  },
+  {
+    "id": "t17",
+    "who": "agent",
+    "date": "2026-10-29T06:33:07+01:00",
+    "durationMs": 319000,
+    "text": "Une dernière passe pour une seule chose : les sentiments que les traces ne montrent pas. Le livre ne te prête un état intérieur que là où tu l’as tapé (« je revis d’un seul coup », « je serais navré de capituler »). Quatre expressions avaient échappé à cette règle et ont disparu : la fierté d’avoir écrit la première règle, l’espoir dans la réponse de l’agent le 16 octobre, la joie devant une phrase de la note du 17 octobre, et « devant tout le monde » à l’atelier. J’ai aussi compté les fautes d’orthographe de ta première question à Claude Code : deux, pas une.\n\nJ’ai ensuite lu tout le livre dans l’atelier lui-même, avec un script de navigateur : les treize parties s’ouvrent depuis le sommaire, les scènes s’affichent dans la marge, les six personnages se renvoient les uns aux autres, l’historique liste chaque version avec ses modifications, la conversation se rejoue, et accepter une proposition change la page et ajoute une version. Aucune erreur dans la console, pas de défilement horizontal sur un téléphone.\n\nLe livre fait 18 900 mots. Il est prêt pour ton jugement."
+  },
+  {
+    "id": "t18",
+    "who": "agent",
+    "date": "2026-10-29T11:58:00+01:00",
+    "text": "Ce livre a été écrit en anglais, la nuit du 29 octobre. Le matin même, tu as choisi de le faire passer en français, et le français devient sa langue source : c’est désormais dans cette langue que tu le retravailles, et l’anglais en sera traduit.\n\nCinq traducteurs ont repris les treize parties en parallèle, paragraphe par paragraphe, avec une règle de plus que la nuit : là où l’anglais te citait en traduisant, le français remet tes mots exacts, retrouvés dans tes prompts à la minute près, et les réponses des agents telles qu’ils les ont écrites. Aucune citation n’est restée introuvable. Seules les fautes de frappe mécaniques ont été corrigées, sauf les deux de ta première question à Claude Code, que le livre compte.\n\nEn revenant aux sources, la traduction a trouvé douze erreurs de fait dans l’anglais : des heures, une durée, des comptes, l’ordre de quelques messages, le tableau de bord qui était pour le travail, les questions et le quiz de l’atelier. Elles sont corrigées dans les deux langues. L’historique de l’atelier en français montre les versions de cette traduction ; celui de l’atelier en anglais garde l’écriture de la nuit."
+  }
+]

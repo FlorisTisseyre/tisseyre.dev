@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { paragraphs } from "../lib/diff";
 import { kindOf, plain, scenesOf, wordCount } from "../lib/markdown";
-import { minutes, plural } from "../lib/format";
+import { minutes } from "../lib/format";
 import { Icon } from "./common";
 import { useAtelier } from "./store";
 
@@ -34,7 +34,7 @@ function useSearch(query: string): Hit[] {
  */
 export function Sommaire({ query, setQuery, onPick }: { query: string; setQuery: (q: string) => void; onPick?: () => void }) {
   const s = useAtelier();
-  const { data, texts, pending, position, bookView } = s;
+  const { data, texts, pending, position, bookView, t } = s;
   const field = useRef<HTMLInputElement>(null);
   const hits = useSearch(query);
   const words = useMemo(() => data.chapters.reduce((n, c) => n + wordCount(texts[c.id].body), 0), [data.chapters, texts]);
@@ -62,12 +62,12 @@ export function Sommaire({ query, setQuery, onPick }: { query: string; setQuery:
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={(e) => e.key === "Escape" && setQuery("")}
-          placeholder="Search the book"
-          aria-label="Search the book"
+          placeholder={t.search}
+          aria-label={t.search}
           className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-(--faint)"
         />
         {query ? (
-          <button type="button" onClick={() => setQuery("")} aria-label="Clear the search" className="text-(--faint) hover:text-(--ink)">
+          <button type="button" onClick={() => setQuery("")} aria-label={t.clearSearch} className="text-(--faint) hover:text-(--ink)">
             <Icon name="close" />
           </button>
         ) : (
@@ -76,8 +76,8 @@ export function Sommaire({ query, setQuery, onPick }: { query: string; setQuery:
       </label>
 
       {query.trim().length >= 2 ? (
-        <section aria-label="Search results" className="text-[13px]">
-          <p className="mb-2 px-2 text-xs font-medium text-(--faint)">{hits.length ? plural(hits.length, "passage") : "Nothing found"}</p>
+        <section aria-label={t.searchResults} className="text-[13px]">
+          <p className="mb-2 px-2 text-xs font-medium text-(--faint)">{t.passages(hits.length)}</p>
           <ol className="space-y-0.5">
             {hits.map((h) => (
               <li key={`${h.chapter}:${h.paragraph}`}>
@@ -104,15 +104,15 @@ export function Sommaire({ query, setQuery, onPick }: { query: string; setQuery:
           </ol>
         </section>
       ) : (
-        <nav aria-label="Contents" className="text-[13px]" data-tour="contents">
+        <nav aria-label={t.contents} className="text-[13px]" data-tour="contents">
           <p className="mb-2 flex items-baseline justify-between px-2 text-xs font-medium text-(--faint)">
-            <span>Contents</span>
+            <span>{t.contents}</span>
             {lit ? (
-              <button type="button" onClick={() => (s.openReview(), onPick?.())} className="text-(--accent) hover:underline" title="Chapters with changes proposed by the agent">
-                {lit} with changes
+              <button type="button" onClick={() => (s.openReview(), onPick?.())} className="text-(--accent) hover:underline" title={t.withChangesTitle}>
+                {t.withChanges(lit)}
               </button>
             ) : (
-              <span className="font-normal">{minutes(words)} min read</span>
+              <span className="font-normal">{t.minRead(minutes(words))}</span>
             )}
           </p>
           <ol className="space-y-px">
@@ -143,7 +143,7 @@ export function Sommaire({ query, setQuery, onPick }: { query: string; setQuery:
                           s.openReview(c.id);
                           onPick?.();
                         }}
-                        title={`Review the ${plural(count, "change")} the agent proposes in this chapter`}
+                        title={t.reviewIn(count)}
                         data-tour="proposals-badge"
                         className="mr-1.5 shrink-0 rounded-full bg-(--accent-soft) px-1.5 text-xs font-medium tabular-nums text-(--accent) hover:bg-(--accent) hover:text-(--accent-ink)"
                       >
@@ -177,7 +177,7 @@ export function Sommaire({ query, setQuery, onPick }: { query: string; setQuery:
             })}
           </ol>
           <p className="mt-6 px-2 text-xs leading-relaxed text-(--faint)">
-            {plural(data.chapters.length, "chapter")} · {words.toLocaleString("en-US")} words
+            {t.bookSize(data.chapters.length, words)}
           </p>
         </nav>
       )}

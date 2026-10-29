@@ -56,7 +56,7 @@ It is a modest file. Build, test, rules. But it is the oldest ancestor of everyt
 
 That autumn I kept trying everything else too, and the laptop kept its diary. On 1 October the ChatGPT app grew its first Codex environments. On 12 October a folder appeared for Goose, an open-source agent. On 21 November, one for Gemini's command line. None of them left a story behind, only a birth date.
 
-Two other first commits from those weeks are mine and nothing to do with work. On 20 October, a small native app for my Mac that crops the screen. On 28 October, a dashboard to follow deployments, whose design, says a commit of that very day, was aligned with something called `personal-cockpit`: an earlier tool of mine I can no longer find. If the system in the second half of this book has ancestors, they are probably there. The record stops at that name.
+Two other first commits from those weeks are mine. On 20 October, a small native app for my Mac that crops the screen, nothing to do with work. On 28 October, a dashboard to follow deployments at work, whose design, says a commit of that very day, was aligned with something called `personal-cockpit`: an earlier tool of mine I can no longer find. If the system in the second half of this book has ancestors, they are probably there. The record stops at that name.
 
 * * *
 

@@ -19,7 +19,7 @@ Un commit (ou une fusion) qui touche un fichier français (`fr.ts`, `fr.mdx`) la
 - Où en est l'anglais : `yarn i18n:status` (`--json`, `--all`). États : `ok`, `stale`, `missing`, `adopt` (les deux langues écrites, jamais verrouillées), `orphan` (français supprimé), `French source missing` (l'anglais attend son français).
 - Écrire le français d'un texte dont l'anglais existe déjà (création initiale du français) : écrire `fr.*`, puis `yarn i18n:lock --adopt` dans le même commit, sinon l'anglais d'origine serait retraduit. Toute retouche ultérieure du français retraduit l'anglais.
 - Couper la traduction : `TISSEYRE_NO_TRANSLATE=1 git commit …` (une fois), `touch ~/.local/state/tisseyre-translate.off` (jusqu'à suppression). Essai à blanc : `TISSEYRE_TRANSLATE_DRY=1 git commit …` affiche la commande sans lancer.
-- Le livre (`src/content/book/`) est encore hors de ce circuit.
+- Le livre de l’atelier aussi : `src/content/book/fr/` (source) → `en/`, un fichier entier par unité (`src/content/book/README.md`).
 
 ## Le reste
 

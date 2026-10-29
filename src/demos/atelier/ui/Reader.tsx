@@ -2,7 +2,6 @@
 
 import { Fragment, useEffect, useRef } from "react";
 import { scenesOf } from "../lib/markdown";
-import { plural } from "../lib/format";
 import { ChapterSheet, FrontPage } from "./Sheet";
 import { useAtelier } from "./store";
 
@@ -12,7 +11,7 @@ import { useAtelier } from "./store";
  */
 export function Reader({ active, query }: { active: boolean; query: string }) {
   const s = useAtelier();
-  const { data, texts, pending, position, setPosition, jump } = s;
+  const { data, texts, pending, position, setPosition, jump, t: words } = s;
   const scroller = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
   const here = useRef(position);
@@ -92,7 +91,7 @@ export function Reader({ active, query }: { active: boolean; query: string }) {
         <span ref={bar} style={{ transform: "scaleX(0)" }} />
       </div>
       <div className="px-6 pb-24 pt-8 max-[620px]:px-0 max-[620px]:pt-0">
-        <FrontPage book={data.book} />
+        <FrontPage book={data.book} label={words.titlePage} />
         {data.chapters.map((c, i) => {
           const t = texts[c.id];
           const mine = pending.filter((p) => p.chapter === c.id);
@@ -114,7 +113,7 @@ export function Reader({ active, query }: { active: boolean; query: string }) {
                   <div className="mt-10 flex items-center justify-center gap-3 ui text-[13px]">
                     {next ? (
                       <button type="button" onClick={() => s.goToChapter(next.id)} className="rounded-full border border-(--line) px-4 py-1.5 text-(--muted) hover:border-(--accent) hover:text-(--ink)">
-                        Next · {next.num}. {texts[next.id].title} →
+                        {words.nextChapter} · {next.num}. {texts[next.id].title} →
                       </button>
                     ) : (
                       <span className="end">· · ·</span>
@@ -129,7 +128,7 @@ export function Reader({ active, query }: { active: boolean; query: string }) {
                     className="absolute right-4 top-4 flex items-center gap-1.5 rounded-full bg-(--accent-soft) px-2.5 py-1 ui text-[12px] font-medium text-(--accent) hover:bg-(--accent) hover:text-(--accent-ink) max-[620px]:static max-[620px]:mb-6 max-[620px]:inline-flex"
                   >
                     <span className="size-1.5 rounded-full bg-current" />
-                    {plural(mine.length, "change")} proposed · review
+                    {words.proposedReview(mine.length)}
                   </button>
                 ) : null}
               </ChapterSheet>
