@@ -19,14 +19,17 @@ export const clearance = {
 } satisfies Record<string, boolean>;
 
 export type Flag = keyof typeof clearance;
-type Gate = Flag | null;
+/** One flag, several (all must be open), or null = public. */
+type Gate = Flag | readonly Flag[] | null;
+
+const flagsOf = (gate: Gate | undefined): readonly Flag[] => (!gate ? [] : typeof gate === "string" ? [gate] : gate);
 
 /** Demos: the route /demos/<slug> and its files in public/demos/<slug>/. */
 export const demoGates = {
   jarvis: "employer-contract",
   tanpi: "user-consent",
-  // The book is only shown inside this clone of her studio.
-  atelier: "user-consent",
+  // The book is shown inside this clone of her studio, and it tells of work done on the job.
+  atelier: ["user-consent", "employer-contract"],
 } satisfies Record<string, Gate>;
 
 /** Every receipt of proofs.ts, classified (a new id fails the typecheck until it is listed). null = public. */
@@ -159,12 +162,12 @@ export function showUncleared() {
 }
 
 export function isCleared(gate: Gate | undefined) {
-  return !gate || clearance[gate] || showUncleared();
+  return flagsOf(gate).every((flag) => clearance[flag]) || showUncleared();
 }
 
 /** Flags among these that are still closed (whatever this build shows): for "not public yet" marks. */
 export const closedFlags = (gates: (Gate | undefined)[]) =>
-  [...new Set(gates.filter((g): g is Flag => !!g && !clearance[g]))];
+  [...new Set(gates.flatMap(flagsOf).filter((flag) => !clearance[flag]))];
 
 export const demoCleared = (slug: string) => isCleared(demoGates[slug as DemoSlug]);
 
