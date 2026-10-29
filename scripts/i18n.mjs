@@ -2,7 +2,7 @@
 // French is the source, English is derived. This tool says which English units are behind their French source,
 // and records which French text each English unit was translated from (src/i18n/lock.json).
 //
-//   node scripts/i18n.mjs status [--rev <rev>] [--json] [--text] [--all]   always exits 0
+//   node scripts/i18n.mjs status [--rev <rev>] [--json] [--text] [--all] [--count]   always exits 0
 //   node scripts/i18n.mjs lock   [--rev <rev>] (<id>… | --adopt)
 //   node scripts/i18n.mjs commit "<what>"                                  commits English + lock only
 //
@@ -215,6 +215,12 @@ async function status(opts) {
     }
     return item;
   };
+  if (opts.count) {
+    // For the commit hook: how many units the translator has to handle (0 = do not launch it).
+    console.log(todo.length);
+    if (fr !== work) fr.close();
+    return;
+  }
   const items = [];
   for (const u of todo) items.push(await describe(u));
   if (opts.json) {
@@ -308,7 +314,7 @@ try {
   else if (cmd === "lock") await lockCmd(opts);
   else if (cmd === "commit") commit(opts);
   else {
-    console.error("usage: i18n.mjs status [--rev R] [--json] [--text] [--all] | lock [--rev R] (<id>… | --adopt) | commit \"<what>\"");
+    console.error("usage: i18n.mjs status [--rev R] [--json] [--text] [--all] [--count] | lock [--rev R] (<id>… | --adopt) | commit \"<what>\"");
     process.exit(2);
   }
 } catch (e) {

@@ -1,0 +1,148 @@
+#!/bin/sh
+# Automatic translation of tisseyre.dev: French is the source, English follows without anyone asking.
+#
+#   translate trigger commit|merge     from post-commit / post-merge: quick checks, then `run` in the background
+#   translate run <repo> <branch>      one translator at a time; launches it while English is behind, at most 3 rounds
+#
+# Chain: a commit (or merge) touches a French source (src/i18n/fr.ts, src/content/**/fr.mdx,
+# src/content/receipts/*/fr.ts) → `run` takes the lock → `yarn i18n:status --rev HEAD` says something is behind →
+# one Claude Code session, named "translate", in the halo subject (so Jarvis lists it like any agent), through the
+# `claude` wrapper (account from halo's .jarvis) → it follows .claude/skills/translate/SKILL.md and commits the
+# English on that same branch (`yarn i18n:commit`, message "i18n: translate …", English files and the lock only, so
+# its commit never re-triggers) → the lock goes, and `run` checks again for French committed meanwhile.
+#
+# Off for one commit: TISSEYRE_NO_TRANSLATE=1 git commit …     off until removed: touch ~/.local/state/tisseyre-translate.off
+# Dry run (prints the exact launch, launches nothing): TISSEYRE_TRANSLATE_DRY=1 git commit …
+# Log: ~/.local/state/tisseyre-translate.log. No polling anywhere: each step runs once, on a commit or when the agent ends.
+
+state="$HOME/.local/state"
+log="$state/tisseyre-translate.log"
+lockdir="$state/tisseyre-translate.lock"
+pending="$state/tisseyre-translate.pending"
+halo="${TISSEYRE_TRANSLATE_HOME:-$HOME/spaces/floris/subjects/halo}"
+mkdir -p "$state"
+
+say() { echo "$(date '+%F %T') $*" >> "$log"; }
+
+node_bin() { command -v node 2>/dev/null || echo "$HOME/.volta/bin/node"; }
+
+# Units the translator has to handle at the branch's HEAD (French as committed), "?" if the tool fails.
+behind() {
+  n=$(cd "$1" && "$(node_bin)" --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/i18n.mjs status --rev HEAD --count 2>>"$log")
+  case $n in '' | *[!0-9]*) echo "?" ;; *) echo "$n" ;; esac
+}
+
+# The launch, one line per argument (the dry run prints it as is).
+launch() {
+  top=$1 branch=$2 sid=$3
+  claude="$HOME/spaces/jarvis/shell/bin/claude"
+  [ -x "$claude" ] || claude=$(command -v claude)
+  sha=$(git -C "$top" rev-parse HEAD)
+  prompt="You are the translator of tisseyre.dev: French is the source, English is derived from it. French text changed on branch $branch of $top; REV (the French you translate, as committed) is $sha.
+Follow $top/.claude/skills/translate/SKILL.md exactly, working in $top (absolute paths, \`cd $top\` in shell commands). Commit only on $branch, only through \`yarn i18n:commit\`.
+Unattended run: nobody will answer, never ask a question. Never push, never switch branches, never edit a French file.
+End with one line: what you translated, or why nothing."
+  # A fresh environment: nothing of the session that made the commit (its account, its tab, its Claude session).
+  set -- env -i HOME="$HOME" USER="$USER" LOGNAME="${LOGNAME:-$USER}" SHELL=/bin/zsh PATH="$PATH" LANG="${LANG:-en_US.UTF-8}" \
+    TMPDIR="${TMPDIR:-/tmp}" VOLTA_HOME="${VOLTA_HOME:-$HOME/.volta}" TERM=dumb \
+    AGENT_NAME=translate TISSEYRE_TRANSLATOR=1 TISSEYRE_TRANSLATE_BRANCH="$branch" \
+    /usr/bin/caffeinate -i "$claude" -p "$prompt" --name translate --session-id "$sid" --add-dir "$top" \
+    --permission-mode bypassPermissions \
+    --disallowedTools "Bash(git push:*)" "Bash(git checkout:*)" "Bash(git switch:*)" "Bash(git reset:*)" \
+    "Bash(git rebase:*)" "Bash(git stash:*)" "Bash(git clean:*)" "Bash(git merge:*)" "Bash(git pull:*)"
+  if [ -n "$TISSEYRE_TRANSLATE_DRY" ]; then
+    say "dry-run $top ($branch): cd $halo && $(printf '%s ' "$@" | tr '\n' ' ')"
+    echo "translate (dry run): cd $halo &&"
+    for a in "$@"; do printf '  %s\n' "$a"; done
+    return 0
+  fi
+  (cd "$halo" && "$@") </dev/null >> "$log" 2>&1
+}
+
+run() {
+  top=$1 branch=$2
+  if ! mkdir "$lockdir" 2>/dev/null; then
+    holder=$(cat "$lockdir/pid" 2>/dev/null)
+    if [ -n "$holder" ] && kill -0 "$holder" 2>/dev/null; then
+      # The running translator checks again when it is done: it will see this commit.
+      printf '%s\t%s\n' "$top" "$branch" >> "$pending"
+      say "queued $top ($branch): translator $holder already running"
+      return 0
+    fi
+    rm -rf "$lockdir"
+    mkdir "$lockdir" 2>/dev/null || { say "lock busy, skipped $top"; return 0; }
+  fi
+  echo $$ > "$lockdir/pid"
+  rounds=0
+  queue=$(printf '%s\t%s' "$top" "$branch")
+  while [ -n "$queue" ] && [ $rounds -lt 3 ]; do
+    next=""
+    # Every repo waiting (this one, those queued meanwhile), once each.
+    seen=""
+    while IFS='	' read -r t b; do
+      [ -n "$t" ] || continue
+      case "$seen" in *"|$t|$b|"*) continue ;; esac
+      seen="$seen|$t|$b|"
+      [ "$(git -C "$t" symbolic-ref --short -q HEAD </dev/null)" = "$b" ] || { say "skip $t: no longer on $b"; continue; }
+      n=$(behind "$t" </dev/null)
+      if [ "$n" = "0" ]; then say "up to date $t ($b)"; continue; fi
+      if [ "$n" = "?" ]; then say "status failed in $t, see above"; continue; fi
+      rounds=$((rounds + 1))
+      sid=$(uuidgen </dev/null | tr 'A-Z' 'a-z')
+      say "launch $t ($b): $n unit(s) behind, session $sid (claude --resume $sid)"
+      launch "$t" "$b" "$sid"
+      say "ended $t ($b), exit $?"
+      [ -n "$TISSEYRE_TRANSLATE_DRY" ] && continue
+      next=$(printf '%s\n%s\t%s' "$next" "$t" "$b")
+    done <<QUEUE
+$queue
+QUEUE
+    # French committed while the translator worked: queued by the hooks, or still behind here.
+    if [ -s "$pending" ]; then
+      next=$(printf '%s\n%s' "$next" "$(cat "$pending")")
+      : > "$pending"
+    fi
+    [ -n "$TISSEYRE_TRANSLATE_DRY" ] && next=""
+    queue=$(printf '%s\n' "$next" | sed '/^$/d')
+  done
+  rm -rf "$lockdir"
+  # A commit queued between the last check and the release: it found the lock taken, so look once more.
+  if [ -s "$pending" ] && [ -z "$TISSEYRE_TRANSLATE_DRY" ]; then
+    first=$(head -1 "$pending")
+    say "pending after release, again"
+    run "${first%%	*}" "${first#*	}"
+  fi
+}
+
+trigger() {
+  [ -n "$TISSEYRE_NO_TRANSLATE" ] && exit 0
+  [ -e "$state/tisseyre-translate.off" ] && exit 0
+  [ -n "$TISSEYRE_TRANSLATOR" ] && exit 0
+  gitdir=$(git rev-parse --git-dir)
+  { [ -d "$gitdir/rebase-merge" ] || [ -d "$gitdir/rebase-apply" ]; } && exit 0
+  branch=$(git symbolic-ref --short -q HEAD) || exit 0
+  if [ "$1" = merge ]; then
+    files=$(git diff --name-only ORIG_HEAD HEAD 2>/dev/null)
+  else
+    files=$(git diff-tree --no-commit-id --name-only -r -m --root HEAD)
+  fi
+  hit=""
+  for f in $files; do
+    case $f in src/i18n/fr.ts | src/content/*/fr.mdx | src/content/receipts/*/fr.ts) hit=1 && break ;; esac
+  done
+  [ -n "$hit" ] || exit 0
+  top=$(git rev-parse --show-toplevel)
+  say "trigger $1 $(git rev-parse --short HEAD) on $branch in $top"
+  if [ -n "$TISSEYRE_TRANSLATE_DRY" ]; then
+    run "$top" "$branch"
+  else
+    nohup "$0" run "$top" "$branch" </dev/null >/dev/null 2>&1 &
+  fi
+  exit 0
+}
+
+case $1 in
+  trigger) trigger "$2" ;;
+  run) run "$2" "$3" ;;
+  *) echo "usage: translate trigger commit|merge | run <repo> <branch>" >&2; exit 2 ;;
+esac
