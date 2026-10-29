@@ -39,6 +39,10 @@
       {
         "chapter": "07-engineer-not-coder",
         "text": "turns repeated irritations into rules, rolls back a bad day, and names his posture"
+      },
+      {
+        "chapter": "08-a-badge-that-breaks",
+        "text": "builds for real users, bets against teenagers, and loses the bet"
       }
     ],
     "links": [
@@ -100,6 +104,10 @@
       {
         "chapter": "07-engineer-not-coder",
         "text": "is forbidden to push, runs ahead of a decision, and is rolled back"
+      },
+      {
+        "chapter": "08-a-badge-that-breaks",
+        "text": "works a whole night alone, then is handed production"
       }
     ]
   },
@@ -123,6 +131,10 @@
       {
         "chapter": "05-the-counter",
         "text": "needs two versions of one test, of equal difficulty, so nobody copies"
+      },
+      {
+        "chapter": "08-a-badge-that-breaks",
+        "text": "tests every screen, measures four seconds, and rereads the grader"
       }
     ]
   },
@@ -148,6 +160,37 @@
       {
         "chapter": "06-augmented-or-alienated",
         "text": "play the game of delivery, then of meta-cognition"
+      }
+    ]
+  },
+  {
+    "slug": "class",
+    "name": "The class",
+    "aliases": [
+      "the class",
+      "the students",
+      "students",
+      "a student",
+      "one student"
+    ],
+    "role": "a class of thirteen-year-olds who use the maths site every day",
+    "summary": "Never named, never quoted one by one: their reports, their clicks and one piece of feedback change the rules of the site.",
+    "evolution": "From users the site protects to users who correct its design.",
+    "traits": "Honest about what motivates them. Use the report button a lot.",
+    "links": [
+      {
+        "slug": "novelist",
+        "text": "their maths teacher"
+      },
+      {
+        "slug": "narrator",
+        "text": "the engineer who bet against them"
+      }
+    ],
+    "arc": [
+      {
+        "chapter": "08-a-badge-that-breaks",
+        "text": "say a badge that breaks without consequence means nothing"
       }
     ]
   }

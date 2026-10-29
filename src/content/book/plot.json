@@ -147,6 +147,41 @@
       "text": "The posture, then rewritten in the positive the next day.",
       "chapter": "07-engineer-not-coder",
       "intensity": 3
+    },
+    {
+      "date": "2026-09-12",
+      "title": "A site for one class",
+      "text": "A Saturday-morning prompt, and the family testing it by the afternoon.",
+      "chapter": "08-a-badge-that-breaks",
+      "intensity": 2
+    },
+    {
+      "date": "2026-09-16",
+      "title": "The first planned night",
+      "text": "Nine batches by sub-agents while he sleeps; review at 05:28.",
+      "chapter": "08-a-badge-that-breaks",
+      "intensity": 2
+    },
+    {
+      "date": "2026-09-17",
+      "title": "$7.79",
+      "text": "One diligent student and live generation: an alert replaces restocking.",
+      "chapter": "08-a-badge-that-breaks",
+      "intensity": 2
+    },
+    {
+      "date": "2026-09-18",
+      "title": "All green, nothing saved",
+      "text": "A day of students' answers lost with every test green; production handed to the agent.",
+      "chapter": "08-a-badge-that-breaks",
+      "intensity": 3
+    },
+    {
+      "date": "2026-09-20",
+      "title": "A badge that breaks",
+      "text": "The class changes the rule: a forgotten badge loses a level.",
+      "chapter": "08-a-badge-that-breaks",
+      "intensity": 3
     }
   ]
 }
