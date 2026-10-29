@@ -28,19 +28,19 @@ At 13:08: "Green light on everything." At 13:09 the first document of the projec
 
 By the middle of the afternoon the family was testing it. At 15:18 my daughter got stuck on an instruction; if it had been worded as a direct question about which step of the reasoning was wrong, she would have understood at once. She also tapped a label on a figure and nothing happened. Five minutes later, touch worked. At 18:58: "My daughter has just done her first session and there was only one question. That seems short, no?" Two minutes later, it wasn't. At 23:53 the next night, after two hours on a sign-in problem: "On my son's tablet, I'm logged in."
 
-Each report from the family became a fix within minutes. That rhythm is the real subject of this chapter: not the code, which the agents wrote, but the distance between a person noticing something and the thing being different.
+Each report from the family became a fix within minutes. That rhythm is the subject of this chapter: the distance between someone noticing and the thing being different.
 
 The next morning, 13 September, at 11:21:
 
 > My wife has just done a series of exercises and the result is disastrous: when she moves from one exercise to the next, the exercises are already answered.
 
-The verdict for one exercise, coming back slowly from the server, landed on the next one if you had already pressed Next. Fixed at 11:28, deployed at 11:29. At 11:40 another of her measurements: four seconds to get an answer corrected. "That's not acceptable in a modern interface. Look up the market standards, write them down, and find solutions." The cause was geography: the site's functions ran in Virginia, the database sat in Paris, and one answer made eight requests in a row across the Atlantic. Twenty-five minutes later the functions were in Paris. The verdict now shows in a few milliseconds. At 12:51: "Excellent result."
+A slow verdict from the server landed on the next exercise if you had already pressed Next. Fixed at 11:28, deployed at 11:29. At 11:40 another of her measurements: four seconds to get an answer corrected. "That's not acceptable in a modern interface. Look up the market standards, write them down, and find solutions." The cause was geography: the site's functions ran in Virginia, the database sat in Paris, and one answer made eight requests in a row across the Atlantic. Twenty-five minutes later the functions were in Paris. The verdict now shows in a few milliseconds. At 12:51: "Excellent result."
 
 The same morning I had learned the other lesson of the weekend, at 10:18:
 
 > Whoa, your approach blew my token quota for the four-hour window, and even used 58% of the week's tokens for the big model… So let's learn together.
 
-Twelve agents of the most expensive model had been launched in parallel to write exercises, and had been cut off by rate limits after 417 half-finished ones. The cost file the project still keeps opens its lessons with four words: never the big model in bulk.
+Twelve agents of the most expensive model had been writing exercises in parallel until rate limits cut them off, 417 half-finished exercises in. The cost file the project still keeps opens its lessons with four words: never the big model in bulk.
 
 That evening I corrected forty generated exercises by hand. At 23:35: "There's no way I'm doing it again, it took me two hours." So my corrections became a style guide, and the agents rewrote twenty chapters from it before one in the morning. My two hours were spent once.
 
@@ -86,7 +86,7 @@ At 06:40: "I'm going back to bed. Handle everything you can on your own. Don't h
 
 <!-- scene: $7.79 | 17 September 2026 | Production -->
 
-Two days later, one student did exactly what the site was built to reward. Fourteen sessions on a single chapter, the top badge, and a level beyond the ones we had stocked exercises for. So the site bought them live, one by one, from the most expensive model: thirty calls, $7.79 in a day. At that rate the daily cap alone was worth three hundred dollars a month, for six students.
+Two days later, one student did exactly what the site was built to reward: fourteen sessions on a single chapter, the top badge, and a level beyond the ones we had stocked. So the site bought exercises live, one by one, from the most expensive model: thirty calls, $7.79 in a day. At that rate the daily cap alone was worth three hundred dollars a month, for six students.
 
 At 23:17 I suspected the root of it: the exercises generated offline and reviewed by a second agent were arriving in production as drafts, invisible, so the site regenerated them. "The exercise library is the heart of the reactor." At 00:12 the automatic restocking was replaced by a low-stock alert that a person handles. The live model became a last resort with a cap.
 
