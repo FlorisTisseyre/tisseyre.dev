@@ -7,7 +7,7 @@ export const fr = {
     meta: "Page introuvable",
     code: "404",
     title: "Pas de reçu *pour celle-ci.*",
-    text: "Cette page n’existe pas, ou n’est pas encore publique.",
+    text: "Cette page n’existe pas, ou elle n’est pas encore publique.",
     back: "Retour au début",
     cv: "Lire le CV",
   },
