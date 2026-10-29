@@ -2,56 +2,14 @@
   {
     "id": "t1",
     "who": "author",
-    "date": "2026-10-29T05:24:30+01:00",
-    "text": "Let's set up the book. Two placeholder chapters for now: one for the first contact, in 2023, one for the first time I let an agent work alone. Keep them obviously placeholder — the real text comes later."
+    "date": "2026-10-29T05:08:00+01:00",
+    "text": "*Translated from French. Floris typed this at 05:08, then went to sleep.*\n\nOverall positioning: Floris is a product engineer who applies a results-driven engineering approach to multiply his impact. I want someone to be able to wander through a clone of Jarvis, an extract of tanpi, and a writing studio with a book that tells my story and my discovery of AI and how I applied it, from 2023 to now. A novel, sort of, but one that tells my path and my vision.\n\nLaunch everything in sub-agents so as not to saturate your repo while I sleep."
   },
   {
     "id": "t2",
     "who": "agent",
-    "date": "2026-10-29T05:24:44+01:00",
-    "durationMs": 14000,
-    "text": "Done. Two chapters, each marked as a placeholder in its first line:\n\n**First contact** (2023) — two scenes, \"A window that answers\" and \"The first useful answer\".\n**Handing over the keyboard** (2025) — two scenes, \"Permission\" and \"Proof\".\n\nThey describe what each chapter will cover without claiming anything that happened."
-  },
-  {
-    "id": "t3",
-    "who": "author",
-    "date": "2026-10-29T05:24:47+01:00",
-    "context": "01-first-contact",
-    "text": "The first paragraph of chapter one is too long. Cut it in two."
-  },
-  {
-    "id": "t4",
-    "who": "agent",
-    "date": "2026-10-29T05:24:51+01:00",
-    "durationMs": 4000,
-    "text": "Split after \"whether the machine would bluff\". The second paragraph now opens on its own sentence: \"The chapter will stay close to that moment.\" I also changed \"realisation\" to \"discovery\" further down, to avoid a second abstract noun in a row."
-  },
-  {
-    "id": "t5",
-    "who": "author",
-    "date": "2026-10-29T05:24:53+01:00",
-    "context": "02-handing-over",
-    "text": "Chapter two needs a pause before its last scene."
-  },
-  {
-    "id": "t6",
-    "who": "agent",
-    "date": "2026-10-29T05:24:56+01:00",
-    "durationMs": 3000,
-    "text": "Added a scene break before \"Proof\", and loosened two sentences at the end so the chapter closes more slowly."
-  },
-  {
-    "id": "t7",
-    "who": "author",
-    "date": "2026-10-29T05:25:10+01:00",
-    "text": "Read both chapters again and suggest what you would change. Don't apply anything: I want to decide."
-  },
-  {
-    "id": "t8",
-    "who": "agent",
-    "date": "2026-10-29T05:25:40+01:00",
-    "durationMs": 30000,
-    "proposals": ["p1", "p2", "p3"],
-    "text": "Three suggestions, shown in the pages: two in chapter one, one in chapter two. Each one is small and can be accepted, rejected or rewritten on its own. Nothing changes in the book until you decide."
+    "date": "2026-10-29T05:59:00+01:00",
+    "durationMs": 2940000,
+    "text": "I read the plan, the dated timeline, your convictions and the notes on your 4,600 prompts, and I sent four readers through your sessions to bring back exact words and times.\n\nThe book is called **Engineer, Not Coder**, your own sentence from August. A prologue on tonight, eleven chapters from March 2023 to yesterday, an epilogue on the morning after. First person, past tense, the prologue and epilogue in the present. Each chapter opens on a real timestamp and closes on what the system kept: a commit message, a rule, a tool.\n\nThree rules I hold myself to. Every scene rests on a dated trace. An agent's line is copied from a transcript or not written. Where nobody recorded something, the page says so instead of inventing it; those holes become questions for you.\n\nI'm starting with 2023. Before 2026 your story lives only in git and in the creation dates of folders on your laptop, and that is enough for a first chapter: the week you hand-tuned a rule to 99.91 percent, then shipped a button with the OpenAI logo and renamed it from *generate* to *suggest*."
   }
 ]

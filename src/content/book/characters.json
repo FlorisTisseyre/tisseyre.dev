@@ -2,29 +2,11 @@
   {
     "slug": "narrator",
     "name": "Floris",
-    "aliases": ["the narrator", "the engineer"],
-    "role": "Placeholder — the narrator, a software engineer",
-    "summary": "Placeholder. The real sheet will say who he is when the story opens, and what he wants from the tools.",
-    "evolution": "Placeholder — from testing the machine to building the rules it works by.",
-    "traits": "Placeholder. Distrusts shortcuts; asks for proof before believing.",
-    "links": [{ "slug": "agent", "text": "the agent he talks to, then works with" }],
-    "arc": [
-      { "chapter": "01-first-contact", "text": "Placeholder — tests the tool with a question he can check" },
-      { "chapter": "02-handing-over", "text": "Placeholder — lets an agent work alone, and learns to ask for proof" }
-    ]
-  },
-  {
-    "slug": "agent",
-    "name": "The agent",
-    "aliases": ["the machine", "an agent", "the agent", "the model", "the tool"],
-    "role": "Placeholder — the AI on the other side of the conversation",
-    "summary": "Placeholder. The real sheet will follow the models by name as they change over the years.",
-    "evolution": "Placeholder — from a window that answers to a colleague that has to show its work.",
-    "traits": "Placeholder. Fast, confident, sometimes wrong with great confidence.",
-    "links": [{ "slug": "narrator", "text": "the engineer who keeps checking" }],
-    "arc": [
-      { "chapter": "01-first-contact", "text": "Placeholder — answers, and sometimes bluffs" },
-      { "chapter": "02-handing-over", "text": "Placeholder — is given a task, a folder and a deadline" }
-    ]
+    "aliases": ["I ", "my "],
+    "role": "the narrator, a product engineer",
+    "summary": "Twenty years of engineering when the story opens: telecoms, a steel plant's information system, agile coaching, software craftsmanship consulting, then a Paris scale-up that builds software for restaurants, worked from home in the Alps.",
+    "evolution": "From shipping a model as a feature to building the system his agents work in.",
+    "traits": "Measures before he believes. Writes rules down. Renames things until they say what they do.",
+    "arc": [{ "chapter": "01-a-button-with-a-logo", "text": "ships a first model as a button, and renames it from generate to suggest" }]
   }
 ]

@@ -30,7 +30,7 @@ A chapter id is its file name without `.md` (`01-first-contact`). Every `chapter
 }
 ```
 
-`epigraph` is optional. `voices` names the two sides of the dialogue. `placeholder: true` shows a "Placeholder book" badge: remove it when the real text is in. `historyFrom` (optional ISO date) leaves older commits out of the history, e.g. the placeholder versions.
+`epigraph` is optional. `voices` names the two sides of the dialogue. `placeholder: true` shows a "Placeholder book" badge: remove it when the real text is in. `historyFrom` (optional ISO date) leaves older commits out of the history, e.g. the placeholder versions; a chapter created before that date and deleted after it is left out too.
 
 ## chapters/NN-slug.md
 
