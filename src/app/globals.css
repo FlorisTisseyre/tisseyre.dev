@@ -1,32 +1,668 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* ------------------------------------------------------------------
+   Tokens. Paper and ink; one signal colour (stamp vermilion) reserved
+   for receipts, stamps and focus. Receipts stay paper in dark mode,
+   like a slip on a desk.
+   ------------------------------------------------------------------ */
 :root {
-  --background: #ffffff;
-  --foreground: #1f1f1f;
-  --muted: #6b6b6b;
-  --accent: #407979;
+  color-scheme: light;
+  --paper: #f4f1ea;
+  --paper-2: #ece7dc;
+  --paper-3: #e2dccf;
+  --ink: #16150f;
+  --ink-2: #3a372e;
+  --muted: #6b665a;
+  --faint: #a19b8b;
+  --rule: #d6cfc0;
+  --accent: #b83c17;
+  --accent-soft: rgb(184 60 23 / 0.08);
+  --accent-inverse: #f0693f;
+  --slip: #fbfaf5;
+  --slip-ink: #1c1b16;
+  --slip-muted: #6f6a5e;
+  --slip-accent: #b83c17;
+  --shadow: rgb(40 30 10 / 0.18);
+  --bar: #16150f;
+  --bar-ink: #ece7db;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0d0f0f;
-    --foreground: #ececec;
-    --muted: #9a9a9a;
-    --accent: #6fb3b3;
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #121110;
+    --paper-2: #1a1916;
+    --paper-3: #24221e;
+    --ink: #ece7db;
+    --ink-2: #c8c2b3;
+    --muted: #979182;
+    --faint: #686356;
+    --rule: #2e2c26;
+    --accent: #f0693f;
+    --accent-soft: rgb(240 105 63 / 0.1);
+    --accent-inverse: #b83c17;
+    --slip: #ebe5d7;
+    --slip-ink: #1c1b16;
+    --slip-muted: #67625a;
+    --shadow: rgb(0 0 0 / 0.55);
   }
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #121110;
+  --paper-2: #1a1916;
+  --paper-3: #24221e;
+  --ink: #ece7db;
+  --ink-2: #c8c2b3;
+  --muted: #979182;
+  --faint: #686356;
+  --rule: #2e2c26;
+  --accent: #f0693f;
+  --accent-soft: rgb(240 105 63 / 0.1);
+  --accent-inverse: #b83c17;
+  --slip: #ebe5d7;
+  --slip-ink: #1c1b16;
+  --slip-muted: #67625a;
+  --shadow: rgb(0 0 0 / 0.55);
+}
+
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-paper-3: var(--paper-3);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
   --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-rule: var(--rule);
   --color-accent: var(--accent);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  --font-sans: var(--font-serif);
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+html {
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 88px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.55;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+@media (min-width: 768px) {
+  body {
+    font-size: 19px;
+  }
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Layout and type helpers
+   ------------------------------------------------------------------ */
+.wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4.5vw, 56px);
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.display {
+  font-family: var(--font-serif);
+  font-weight: 380;
+  letter-spacing: -0.028em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.lede {
+  font-size: 1.12em;
+  line-height: 1.5;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--faint);
+  transition: text-decoration-color 0.15s, color 0.15s;
+}
+
+.link:hover {
+  text-decoration-color: var(--accent);
+  color: var(--ink);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 44px;
+  padding: 0 18px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  color: var(--ink);
+  transition: background 0.15s, color 0.15s, transform 0.15s;
+}
+
+.btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn-solid {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn-solid:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
+}
+
+.btn .arrow {
+  transition: transform 0.2s;
+}
+
+.btn:hover .arrow {
+  transform: translateX(3px);
+}
+
+.section-head {
+  display: grid;
+  gap: 18px;
+  padding-top: 22px;
+  border-top: 1px solid var(--ink);
+}
+
+.num {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* ------------------------------------------------------------------
+   Receipts — the signature motif.
+   Chip: the small dashed mark next to a claim.
+   Slip: the popover that opens on click (torn bottom edge).
+   ------------------------------------------------------------------ */
+.rc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-left: 0.25em;
+  padding: 0.28em 0.55em 0.26em;
+  font-family: var(--font-mono);
+  font-size: max(10.5px, 0.58em);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: 0.18em;
+  white-space: nowrap;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px dashed color-mix(in srgb, var(--accent) 60%, transparent);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.rc-chip:hover,
+.rc-chip[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  border-style: solid;
+}
+
+.rc-chip svg {
+  width: 0.95em;
+  height: 0.95em;
+  flex: none;
+}
+
+.rc-inline {
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  background: none;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  text-decoration: underline dashed;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent);
+  text-underline-offset: 0.22em;
+}
+
+.rc-inline:hover {
+  text-decoration-style: solid;
+}
+
+.rc-inline .rc-mark {
+  display: inline-block;
+  width: 0.62em;
+  height: 0.62em;
+  margin-left: 0.12em;
+  vertical-align: 0.5em;
+  color: var(--accent);
+}
+
+.rc-bare {
+  display: block;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  background: none;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+.rc-slip {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  width: min(352px, calc(100vw - 24px));
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  color: var(--slip-ink);
+  filter: drop-shadow(0 14px 22px var(--shadow)) drop-shadow(0 2px 3px var(--shadow));
+  opacity: 1;
+  transform: none;
+  transform-origin: top center;
+  transition:
+    opacity 0.16s ease,
+    transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1),
+    display 0.24s allow-discrete,
+    overlay 0.24s allow-discrete;
+}
+
+.rc-slip:not(:popover-open) {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+@starting-style {
+  .rc-slip:popover-open {
+    opacity: 0;
+    transform: translateY(-10px) scaleY(0.94);
+  }
+}
+
+@media (max-width: 599px) {
+  .rc-slip {
+    inset: auto 12px 12px 12px;
+    width: auto;
+    transform-origin: bottom center;
+  }
+  .rc-slip:not(:popover-open) {
+    transform: translateY(12px);
+  }
+  @starting-style {
+    .rc-slip:popover-open {
+      transform: translateY(24px);
+    }
+  }
+}
+
+.rc-slip::backdrop {
+  background: transparent;
+}
+
+.torn {
+  --tooth: 9px;
+  mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(var(--tooth) * 2) 100%;
+  padding-bottom: calc(var(--tooth) + 14px);
+}
+
+.slip-paper {
+  background: var(--slip);
+  color: var(--slip-ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  /* faint thermal-paper grain */
+  background-image:
+    repeating-linear-gradient(0deg, rgb(0 0 0 / 0.012) 0 1px, transparent 1px 3px);
+}
+
+.slip-rule {
+  border: 0;
+  border-top: 1px dashed color-mix(in srgb, var(--slip-ink) 35%, transparent);
+  margin: 12px 0;
+}
+
+.stamp {
+  display: inline-block;
+  padding: 3px 9px 2px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--slip-accent);
+  border: 1.5px solid var(--slip-accent);
+  border-radius: 3px;
+  transform: rotate(-5deg);
+  opacity: 0.92;
+}
+
+.stamp-paper {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.stamp-paper[data-strength="declared"] {
+  color: var(--muted);
+  border-color: var(--muted);
+}
+
+.stamp[data-strength="declared"]:not(.stamp-paper) {
+  color: var(--slip-muted);
+  border-color: var(--slip-muted);
+}
+
+.barcode {
+  height: 34px;
+  background:
+    repeating-linear-gradient(90deg, var(--slip-ink) 0 2px, transparent 2px 4px, var(--slip-ink) 4px 5px, transparent 5px 9px),
+    repeating-linear-gradient(90deg, transparent 0 13px, var(--slip) 13px 15px);
+  opacity: 0.85;
+}
+
+/* Hero receipt */
+.tape {
+  position: relative;
+  transform: rotate(1.4deg);
+  filter: drop-shadow(0 26px 34px var(--shadow)) drop-shadow(0 2px 4px var(--shadow));
+}
+
+.tape-line {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 10px;
+  padding: 5px 6px;
+  margin-inline: -6px;
+  border-radius: 2px;
+  transition: background 0.12s;
+}
+
+.tape-line .lead {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.tape-line .lead::after {
+  content: " ........................................................................";
+  color: color-mix(in srgb, var(--slip-ink) 30%, transparent);
+}
+
+.rc-bare:hover .tape-line,
+.rc-bare[aria-expanded="true"] .tape-line {
+  background: color-mix(in srgb, var(--slip-accent) 10%, transparent);
+}
+
+.rc-bare:hover .tape-line .val,
+.rc-bare[aria-expanded="true"] .tape-line .val {
+  color: var(--slip-accent);
+}
+
+/* Demo posters: the image sits above a typographic fallback, so a
+   missing poster never shows a broken image. */
+.poster {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  isolation: isolate;
+}
+
+.poster-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 16%, transparent) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+
+.poster-img {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: top center;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.demo-card:hover .poster-img {
+  transform: scale(1.025);
+}
+
+/* ------------------------------------------------------------------
+   Motion. Fast, quiet, and off when the visitor asks for less.
+   ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 70ms + 60ms);
+  }
+
+  .print {
+    animation: print 1.1s cubic-bezier(0.3, 0.7, 0.2, 1) 0.35s both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rc-slip,
+  .poster-img {
+    transition: none;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes print {
+  from {
+    clip-path: inset(-80px -80px 100% -80px);
+    transform: rotate(1.4deg) translateY(-40px);
+  }
+  to {
+    clip-path: inset(-80px);
+    transform: rotate(1.4deg);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Long-form (MDX case studies and articles)
+   ------------------------------------------------------------------ */
+.prose {
+  --tw-prose-body: var(--ink-2);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-lead: var(--ink-2);
+  --tw-prose-links: var(--ink);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-bullets: var(--faint);
+  --tw-prose-hr: var(--rule);
+  --tw-prose-quotes: var(--ink);
+  --tw-prose-quote-borders: var(--accent);
+  --tw-prose-captions: var(--muted);
+  --tw-prose-kbd: var(--ink);
+  --tw-prose-code: var(--ink);
+  --tw-prose-pre-code: var(--ink);
+  --tw-prose-pre-bg: var(--paper-2);
+  --tw-prose-th-borders: var(--ink);
+  --tw-prose-td-borders: var(--rule);
+  font-size: 1em;
+  line-height: 1.62;
+  max-width: 68ch;
+}
+
+.prose :where(h2, h3, h4) {
+  font-weight: 420;
+  letter-spacing: -0.02em;
+}
+
+.prose :where(h2) {
+  font-size: 1.7em;
+  margin-top: 2.2em;
+}
+
+.prose :where(a) {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--faint);
+}
+
+.prose :where(a):hover {
+  text-decoration-color: var(--accent);
+}
+
+.prose :where(code) {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  font-weight: 500;
+}
+
+.prose :where(code)::before,
+.prose :where(code)::after {
+  content: none;
+}
+
+.prose :where(table) {
+  font-size: 0.88em;
+}
+
+.prose :where(th) {
+  font-family: var(--font-mono);
+  font-size: 0.78em;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.prose :where(img, video) {
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+
+.prose :where(.not-prose, .rc-chip) {
+  text-decoration: none;
+}
+
+/* ------------------------------------------------------------------
+   Demo frame (src/app/demos/layout.tsx)
+   ------------------------------------------------------------------ */
+.demo-bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 1000;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-inline: 14px;
+  background: var(--bar);
+  color: var(--bar-ink);
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.demo-stage {
+  position: relative;
+  margin-top: 44px;
+  height: calc(100dvh - 44px);
+  overflow: auto;
+}
+
+/* ------------------------------------------------------------------
+   Print: the CV page prints as a clean document.
+   ------------------------------------------------------------------ */
+@media print {
+  :root {
+    --paper: #fff;
+    --ink: #000;
+    --ink-2: #222;
+    --muted: #555;
+  }
+  .no-print {
+    display: none !important;
+  }
 }

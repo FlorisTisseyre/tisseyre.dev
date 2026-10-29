@@ -1,45 +1,30 @@
-import Link from "next/link";
+import type { Metadata } from "next";
+import { Shell } from "@/components/Shell";
+import { Career } from "@/components/home/Career";
+import { Contact } from "@/components/home/Contact";
+import { Hero } from "@/components/home/Hero";
+import { Ledger } from "@/components/home/Ledger";
+import { Method } from "@/components/home/Method";
+import { WalkIn } from "@/components/home/WalkIn";
+import { Writing } from "@/components/home/Writing";
+import { listArticles } from "@/lib/articles";
 import { listCases } from "@/lib/cases";
 
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
 export default async function Home() {
-  const cases = await listCases();
+  const [cases, articles] = await Promise.all([listCases(), listArticles()]);
   return (
-    <main className="mx-auto w-full max-w-2xl px-4 py-24">
-      <h1 className="text-4xl font-semibold tracking-tight">Floris Tisseyre</h1>
-      <p className="mt-2 text-lg text-accent">Software Craft Engineer</p>
-      <p className="mt-8 text-lg text-muted">
-        Engineering, augmented by AI, pushes boundaries to tackle tomorrow&apos;s
-        challenges.
-      </p>
-
-      <section className="mt-16">
-        <h2 className="text-sm font-medium uppercase tracking-widest text-muted">
-          Case studies
-        </h2>
-        {cases.length === 0 ? (
-          <p className="mt-4 text-muted">Coming soon.</p>
-        ) : (
-          <ul className="mt-4 space-y-6">
-            {cases.map((c) => (
-              <li key={c.slug}>
-                <Link href={`/cases/${c.slug}`} className="group block">
-                  <span className="font-medium group-hover:text-accent">
-                    {c.title}
-                  </span>
-                  {c.draft && <span className="ml-2 text-xs text-muted">draft</span>}
-                  <span className="mt-1 block text-muted">{c.summary}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
-      <footer className="mt-24 text-sm text-muted">
-        <a href="https://github.com/FlorisTisseyre" className="hover:text-accent">
-          GitHub
-        </a>
-      </footer>
-    </main>
+    <Shell>
+      <Hero />
+      <WalkIn caseSlugs={cases.map((c) => c.slug)} />
+      <Method />
+      <Ledger />
+      <Writing articles={articles} />
+      <Career />
+      <Contact />
+    </Shell>
   );
 }

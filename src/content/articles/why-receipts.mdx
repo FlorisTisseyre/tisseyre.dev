@@ -1,0 +1,26 @@
+export const metadata = {
+  title: "Why every claim on this site has a receipt",
+  summary: "Placeholder that proves the writing pipeline: one MDX file, one slug, drafts in dev only.",
+  date: "2026-10-29",
+  kicker: "Essay · Proof",
+  length: "2 min",
+  draft: true,
+};
+
+<Lead>Draft. This file exists to prove the pipeline; the real articles replace it.</Lead>
+
+An agent produces fast, but reading every diff costs more than writing it. So I stopped reading first. Each agent commit is judged by a second, independent model that does not ask me questions: it asks the agent for facts <Receipt id="revue-judged" />.
+
+This site applies the same rule to me. A number without a source is a promise; a number with its source is a receipt.
+
+## How a receipt reads
+
+- **Measured**: a number you can recount or replay.
+- **Artifact**: a file, a commit or a capture you can open.
+- **Declared**: my word, from the CV.
+
+## Adding an article
+
+1. Write `src/content/articles/<slug>.mdx` with `export const metadata`.
+2. Add the slug to `src/lib/articles.ts`.
+3. Use `<Receipt id="…" />` for any claim, from `src/lib/proofs.ts`.

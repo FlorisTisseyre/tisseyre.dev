@@ -1,0 +1,38 @@
+import Link from "next/link";
+import { ArrowRight } from "./icons";
+import { formatDate, type EntryMeta } from "@/lib/content";
+
+type Entry = EntryMeta & { slug: string };
+
+/** Editorial list of MDX entries (case studies or articles). */
+export function EntryList({ entries, base }: { entries: Entry[]; base: "/work" | "/writing" }) {
+  return (
+    <ul className="border-t border-ink">
+      {entries.map((e) => (
+        <li key={e.slug} className="reveal border-b border-rule">
+          <Link
+            href={`${base}/${e.slug}`}
+            className="group grid gap-3 py-7 md:grid-cols-12 md:gap-8 md:py-9"
+          >
+            <div className="label md:col-span-3 md:pt-2">
+              <time dateTime={e.date}>{formatDate(e.date)}</time>
+              {e.draft && <span className="ml-2 text-accent">· draft</span>}
+              {e.kicker && <div className="mt-1 hidden md:block">{e.kicker}</div>}
+            </div>
+            <div className="md:col-span-8">
+              <h3 className="font-serif text-[28px] leading-[1.1] tracking-[-0.02em] text-balance transition-colors group-hover:text-accent md:text-[34px]">
+                {e.title}
+              </h3>
+              <p className="mt-2 max-w-[60ch] text-[16.5px] leading-relaxed text-muted text-pretty">
+                {e.summary}
+              </p>
+            </div>
+            <div className="hidden items-start justify-end pt-3 text-[20px] text-faint transition-all group-hover:translate-x-1 group-hover:text-accent md:col-span-1 md:flex">
+              <ArrowRight />
+            </div>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}

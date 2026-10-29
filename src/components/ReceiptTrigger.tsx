@@ -1,0 +1,196 @@
+"use client";
+
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+import { formatChecked, strengthNote, type ResolvedProof } from "@/lib/proof-format";
+import { ReceiptGlyph } from "./icons";
+
+export type ReceiptVariant = "chip" | "inline" | "bare";
+
+type Props = {
+  proof: ResolvedProof;
+  variant: ReceiptVariant;
+  label?: string;
+  children?: ReactNode;
+  className?: string;
+};
+
+const SLIP_WIDTH = 352;
+const noop = () => () => {};
+const isClient = () => true;
+const isServer = () => false;
+const GAP = 10;
+
+/**
+ * The clickable mark and its slip. The slip is a native popover
+ * (light dismiss, Escape, top layer) portalled to <body> so it never
+ * inherits the typography of the claim it sits in.
+ */
+export function ReceiptTrigger({ proof, variant, label, children, className }: Props) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const slipId = `receipt-${proof.id}-${uid}`;
+  const trigger = useRef<HTMLButtonElement>(null);
+  const slip = useRef<HTMLDivElement>(null);
+  const mounted = useSyncExternalStore(noop, isClient, isServer);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const el = slip.current;
+    if (!mounted || !el) return;
+
+    const place = () => {
+      const btn = trigger.current;
+      if (!btn) return;
+      if (window.innerWidth < 600) {
+        el.style.top = "";
+        el.style.left = "";
+        return;
+      }
+      const r = btn.getBoundingClientRect();
+      const w = el.offsetWidth || SLIP_WIDTH;
+      const h = el.offsetHeight;
+      const left = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), window.innerWidth - w - 12);
+      let top = r.bottom + GAP;
+      if (h && top + h > window.innerHeight - 12 && r.top - h - GAP > 12) top = r.top - h - GAP;
+      el.style.left = `${Math.round(left)}px`;
+      el.style.top = `${Math.round(top)}px`;
+    };
+
+    const onBefore = (e: Event) => {
+      if ((e as Event & { newState: string }).newState === "open") place();
+    };
+    const onToggle = (e: Event) => {
+      const isOpen = (e as Event & { newState: string }).newState === "open";
+      setOpen(isOpen);
+      if (isOpen) place();
+    };
+    const onMove = () => {
+      if (el.matches(":popover-open")) place();
+    };
+
+    el.addEventListener("beforetoggle", onBefore);
+    el.addEventListener("toggle", onToggle);
+    window.addEventListener("scroll", onMove, { passive: true });
+    window.addEventListener("resize", onMove);
+    return () => {
+      el.removeEventListener("beforetoggle", onBefore);
+      el.removeEventListener("toggle", onToggle);
+      window.removeEventListener("scroll", onMove);
+      window.removeEventListener("resize", onMove);
+    };
+  }, [mounted]);
+
+  const common = {
+    ref: trigger,
+    type: "button" as const,
+    popoverTarget: slipId,
+    "aria-expanded": open,
+    "aria-haspopup": "dialog" as const,
+  };
+
+  let button: ReactNode;
+  if (variant === "chip") {
+    button = (
+      <button {...common} className={`rc-chip ${className ?? ""}`} aria-label={`Receipt: ${proof.claim}`}>
+        <ReceiptGlyph />
+        {label ?? proof.chip}
+      </button>
+    );
+  } else if (variant === "inline") {
+    button = (
+      <button {...common} className={`rc-inline ${className ?? ""}`}>
+        {children}
+        <ReceiptGlyph className="rc-mark" />
+        <span className="sr-only"> (open receipt)</span>
+      </button>
+    );
+  } else {
+    button = (
+      <button {...common} className={`rc-bare ${className ?? ""}`}>
+        {children}
+      </button>
+    );
+  }
+
+  return (
+    <>
+      {button}
+      {mounted &&
+        createPortal(
+          <div
+            id={slipId}
+            ref={slip}
+            popover="auto"
+            role="dialog"
+            aria-label={`Receipt No. ${proof.number}`}
+            className="rc-slip"
+          >
+            <Slip proof={proof} slipId={slipId} />
+          </div>,
+          document.body,
+        )}
+    </>
+  );
+}
+
+function Slip({ proof, slipId }: { proof: ResolvedProof; slipId: string }) {
+  return (
+    <div className="slip-paper torn relative px-[18px] pt-4">
+      <div className="flex items-baseline justify-between gap-4 pr-7 text-[11px] tracking-[0.12em] uppercase">
+        <span className="font-semibold">tisseyre.dev</span>
+        <span className="text-[var(--slip-muted)]">No. {proof.number}</span>
+      </div>
+      <div className="mt-0.5 text-[11px] tracking-[0.12em] text-[var(--slip-muted)] uppercase">
+        Proof receipt
+      </div>
+      <hr className="slip-rule" />
+      <p className="font-serif text-[16px] leading-[1.42] text-pretty">{proof.claim}</p>
+      <hr className="slip-rule" />
+      <dl className="grid grid-cols-[68px_1fr] gap-x-3 gap-y-1.5">
+        <Row k="Source" v={proof.source} />
+        {proof.method && <Row k="Method" v={proof.method} />}
+        {proof.ref && <Row k="Ref" v={proof.ref} />}
+        <Row k="Checked" v={formatChecked(proof.checked)} />
+        <Row
+          k="Evidence"
+          v={
+            proof.href ? (
+              <a href={proof.href} className="underline underline-offset-2">
+                Open it ↗
+              </a>
+            ) : (
+              (proof.access ?? "On request")
+            )
+          }
+        />
+      </dl>
+      <hr className="slip-rule" />
+      <div className="flex items-center justify-between gap-4">
+        <span className="stamp" data-strength={proof.strength}>
+          {proof.strength}
+        </span>
+        <span className="max-w-[62%] text-right text-[10.5px] leading-snug text-[var(--slip-muted)]">
+          {strengthNote[proof.strength]}
+        </span>
+      </div>
+      <button
+        type="button"
+        popoverTarget={slipId}
+        popoverTargetAction="hide"
+        aria-label="Close receipt"
+        className="absolute top-2 right-2 grid size-8 place-items-center rounded-full text-[18px] leading-none text-[var(--slip-muted)] hover:text-[var(--slip-ink)]"
+      >
+        ×
+      </button>
+    </div>
+  );
+}
+
+function Row({ k, v }: { k: string; v: ReactNode }) {
+  return (
+    <>
+      <dt className="text-[10.5px] tracking-[0.1em] text-[var(--slip-muted)] uppercase">{k}</dt>
+      <dd className="break-words">{v}</dd>
+    </>
+  );
+}

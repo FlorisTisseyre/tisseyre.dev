@@ -1,26 +1,15 @@
-export type CaseMeta = {
-  title: string;
-  summary: string;
-  date: string;
-  draft?: boolean;
-};
+import { listEntries, type EntryMeta, type EntryModule } from "./content";
 
-type CaseModule = { default: React.ComponentType; metadata: CaseMeta };
+export type CaseMeta = EntryMeta;
 
 // One entry per file in src/content/cases/<slug>.mdx.
-const slugs = ["template"];
+// Demo case studies use the demo's slug: jarvis, tanpi, atelier.
+const slugs = ["template"] as const;
 
-const showDrafts = process.env.NODE_ENV !== "production";
-
-export async function loadCase(slug: string): Promise<CaseModule> {
+export async function loadCase(slug: string): Promise<EntryModule<CaseMeta>> {
   return import(`@/content/cases/${slug}.mdx`);
 }
 
-export async function listCases() {
-  const all = await Promise.all(
-    slugs.map(async (slug) => ({ slug, ...(await loadCase(slug)).metadata })),
-  );
-  return all
-    .filter((c) => showDrafts || !c.draft)
-    .sort((a, b) => b.date.localeCompare(a.date));
+export function listCases() {
+  return listEntries(slugs, loadCase);
 }
