@@ -3,7 +3,7 @@
 Personal showroom of Floris Tisseyre. Next.js 16 (App Router, MDX), statically rendered, deployed on Vercel.
 
 ```sh
-yarn dev                                   # http://localhost:3000
+yarn dev                                   # http://localhost:4747
 yarn lint && yarn typecheck && yarn build  # before every commit
 ```
 
