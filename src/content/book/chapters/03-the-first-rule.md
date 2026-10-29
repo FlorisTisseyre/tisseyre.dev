@@ -83,7 +83,7 @@ It added a file called `.clinerules`. It holds four lines. As far as I can find,
 
 The rule implies the evening it came from: an agent changing the screen, then trying to check its own work by starting the project, when the project was already running in the background on port 5174. How many times that happened before I wrote it down, I don't know. Whatever the count, the correction went into a file the agent would read every time, instead of into a conversation that would scroll away.
 
-A rule like that is a strange thing to be proud of. It's not clever. It's not even about the product. But look at what it asks for. Don't touch what is already running. Go and look at the real thing. Check the visual result of your change where a person would see it.
+A rule like that looks like nothing. It's not clever. It's not even about the product. But look at what it asks for. Don't touch what is already running. Go and look at the real thing. Check the visual result of your change where a person would see it.
 
 Seventeen months later, the agents I work with have to bring screenshots of every screen they touch before anyone reads their code. I didn't know that in May 2025. The rule did.
 
