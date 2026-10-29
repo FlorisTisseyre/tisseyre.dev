@@ -63,6 +63,8 @@ const isChapter = (path) => path.startsWith(`${chapters}/`) && path.endsWith(".m
 
 const versions = [];
 const wanted = new Set();
+// With historyFrom, a chapter born before the window (e.g. a placeholder page) and deleted inside it never shows.
+const born = new Set();
 for (const chunk of log.split(RS).slice(1)) {
   const [sha, date, author, subject, body, dialogue, raw = ""] = chunk.split(US);
   if (from && new Date(date) < from) continue;
@@ -77,6 +79,8 @@ for (const chunk of log.split(RS).slice(1)) {
     const path = paths.at(-1);
     const previous = kind === "R" || kind === "C" ? paths[0] : undefined;
     if (!isChapter(path) && !(previous && isChapter(previous))) continue;
+    if (kind === "A") born.add(chapterId(path));
+    if (from && kind === "D" && !born.has(chapterId(path))) continue;
     if (before) wanted.add(before);
     if (after) wanted.add(after);
     files.push({

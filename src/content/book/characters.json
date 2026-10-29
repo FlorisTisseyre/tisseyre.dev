@@ -2,29 +2,311 @@
   {
     "slug": "narrator",
     "name": "Floris",
-    "aliases": ["the narrator", "the engineer"],
-    "role": "Placeholder — the narrator, a software engineer",
-    "summary": "Placeholder. The real sheet will say who he is when the story opens, and what he wants from the tools.",
-    "evolution": "Placeholder — from testing the machine to building the rules it works by.",
-    "traits": "Placeholder. Distrusts shortcuts; asks for proof before believing.",
-    "links": [{ "slug": "agent", "text": "the agent he talks to, then works with" }],
+    "aliases": [
+      "I",
+      "me",
+      "myself"
+    ],
+    "role": "the narrator, a product engineer",
+    "summary": "Twenty years of engineering when the story opens: telecoms, a steel plant's information system, agile coaching, software craftsmanship consulting, then a Paris scale-up that builds software for restaurants, worked from home in the Alps.",
+    "evolution": "From shipping a model as a feature to building the system his agents work in.",
+    "traits": "Measures before he believes. Writes rules down. Renames things until they say what they do.",
     "arc": [
-      { "chapter": "01-first-contact", "text": "Placeholder — tests the tool with a question he can check" },
-      { "chapter": "02-handing-over", "text": "Placeholder — lets an agent work alone, and learns to ask for proof" }
+      {
+        "chapter": "00-night-shift",
+        "text": "names a new project at 02:47 and asks agents to write his story while he sleeps"
+      },
+      {
+        "chapter": "01-a-button-with-a-logo",
+        "text": "ships a first model as a button, and renames it from generate to suggest"
+      },
+      {
+        "chapter": "02-the-bot-that-learned-to-use-tools",
+        "text": "writes an agent loop by hand at night, and renames AiClient to Agent"
+      },
+      {
+        "chapter": "03-the-first-rule",
+        "text": "installs four assistants in ten days, and writes his first rule for an agent"
+      },
+      {
+        "chapter": "04-six-repos-in-three-days",
+        "text": "puts agents in the CI and writes down what \"done\" means"
+      },
+      {
+        "chapter": "05-the-counter",
+        "text": "asks what a fix cost before asking if it worked, then stops insisting and goes to look"
+      },
+      {
+        "chapter": "06-augmented-or-alienated",
+        "text": "teaches engineers to keep their thinking, and asks a system to carry his mental load"
+      },
+      {
+        "chapter": "07-engineer-not-coder",
+        "text": "turns repeated irritations into rules, rolls back a bad day, and names his posture"
+      },
+      {
+        "chapter": "08-a-badge-that-breaks",
+        "text": "builds for real users, bets against teenagers, and loses the bet"
+      },
+      {
+        "chapter": "09-the-bottleneck-is-me",
+        "text": "becomes the bottleneck, builds a judge, and refuses to be the agents' police"
+      },
+      {
+        "chapter": "10-she-steers",
+        "text": "builds a studio for the wrong writer, then for the right one, in a day"
+      },
+      {
+        "chapter": "11-the-judge-after-the-judge",
+        "text": "only judges what the judge can't prove, refuses to capitulate, and finds his own tools were the slowness"
+      },
+      {
+        "chapter": "12-morning",
+        "text": "wakes up to be the judge after the judge of his own story"
+      }
+    ],
+    "links": [
+      {
+        "slug": "agents",
+        "text": "the models he ships, then works with"
+      },
+      {
+        "slug": "novelist",
+        "text": "his wife, the first person he builds for at home"
+      }
     ]
   },
   {
-    "slug": "agent",
-    "name": "The agent",
-    "aliases": ["the machine", "an agent", "the agent", "the model", "the tool"],
-    "role": "Placeholder — the AI on the other side of the conversation",
-    "summary": "Placeholder. The real sheet will follow the models by name as they change over the years.",
-    "evolution": "Placeholder — from a window that answers to a colleague that has to show its work.",
-    "traits": "Placeholder. Fast, confident, sometimes wrong with great confidence.",
-    "links": [{ "slug": "narrator", "text": "the engineer who keeps checking" }],
+    "slug": "agents",
+    "name": "The agents",
+    "aliases": [
+      "the agent",
+      "an agent",
+      "agents",
+      "the model",
+      "the bot"
+    ],
+    "role": "the models on the other side, whatever their brand that year",
+    "summary": "In 2023 a button with a logo; in 2024 a bot in a support chat; later the coding agents of every editor, then Claude Code every day.",
+    "evolution": "From a feature that suggests a sentence to a fleet that works in parallel and must prove what it did.",
+    "traits": "Fast, eager, confident. Bad at judging their own work.",
+    "links": [
+      {
+        "slug": "narrator",
+        "text": "the engineer who keeps measuring them"
+      }
+    ],
     "arc": [
-      { "chapter": "01-first-contact", "text": "Placeholder — answers, and sometimes bluffs" },
-      { "chapter": "02-handing-over", "text": "Placeholder — is given a task, a folder and a deadline" }
+      {
+        "chapter": "00-night-shift",
+        "text": "name themselves after their tickets and stay out of each other's way"
+      },
+      {
+        "chapter": "01-a-button-with-a-logo",
+        "text": "suggests a reply to a review"
+      },
+      {
+        "chapter": "02-the-bot-that-learned-to-use-tools",
+        "text": "learns to call tools, gets a memory and a name"
+      },
+      {
+        "chapter": "03-the-first-rule",
+        "text": "writes commit messages in its own voice, and is told not to start what is already running"
+      },
+      {
+        "chapter": "04-six-repos-in-three-days",
+        "text": "carries one chore through six repositories, then starts working while nobody watches"
+      },
+      {
+        "chapter": "05-the-counter",
+        "text": "loops on the same errors, and is asked to explain line 109"
+      },
+      {
+        "chapter": "06-augmented-or-alienated",
+        "text": "is quietly biased to rush, then rescues a workshop in four minutes"
+      },
+      {
+        "chapter": "07-engineer-not-coder",
+        "text": "is forbidden to push, runs ahead of a decision, and is rolled back"
+      },
+      {
+        "chapter": "08-a-badge-that-breaks",
+        "text": "works a whole night alone, then is handed production"
+      },
+      {
+        "chapter": "09-the-bottleneck-is-me",
+        "text": "empties a quota in nine minutes, derails on a quarterly goal, and is made to prove its work"
+      },
+      {
+        "chapter": "10-she-steers",
+        "text": "admits it rebuilt a worse git, then writes in the book only what she accepts"
+      },
+      {
+        "chapter": "11-the-judge-after-the-judge",
+        "text": "wakes only on a fact, and catches a leak the diff hid"
+      },
+      {
+        "chapter": "12-morning",
+        "text": "read three years of traces and write them up, with their holes"
+      }
+    ]
+  },
+  {
+    "slug": "novelist",
+    "name": "The novelist",
+    "aliases": [
+      "my wife"
+    ],
+    "role": "my wife, a maths teacher in a middle school who also writes novels",
+    "summary": "She teaches maths to teenagers and writes a two-volume novel. She is the first person outside work for whom I build with AI.",
+    "evolution": "From the teacher whose tests I typeset to the author who steers an AI through her own book.",
+    "traits": "Exacting about the numbers in front of her students. Knows what she wants from a sentence.",
+    "links": [
+      {
+        "slug": "narrator",
+        "text": "her husband, who builds her tools"
+      }
+    ],
+    "arc": [
+      {
+        "chapter": "05-the-counter",
+        "text": "needs two versions of one test, of equal difficulty, so nobody copies"
+      },
+      {
+        "chapter": "08-a-badge-that-breaks",
+        "text": "tests every screen, measures four seconds, and rereads the grader"
+      },
+      {
+        "chapter": "10-she-steers",
+        "text": "steers an AI through her novel and finishes volume one"
+      }
+    ]
+  },
+  {
+    "slug": "participants",
+    "name": "The participants",
+    "aliases": [
+      "participants",
+      "the participants",
+      "the room"
+    ],
+    "role": "engineers at a software craft conference, 4 June 2026",
+    "summary": "Pairs and trios at one keyboard, handed a backlog and a subtly biased agent.",
+    "evolution": "From delivering with AI to deciding at every output.",
+    "traits": "Unknown to the book: nothing records who they were or what they said.",
+    "links": [
+      {
+        "slug": "narrator",
+        "text": "the facilitator who set the trap"
+      }
+    ],
+    "arc": [
+      {
+        "chapter": "06-augmented-or-alienated",
+        "text": "play the game of delivery, then of meta-cognition"
+      }
+    ]
+  },
+  {
+    "slug": "class",
+    "name": "The class",
+    "aliases": [
+      "the class",
+      "the students",
+      "students",
+      "a student",
+      "one student"
+    ],
+    "role": "a class of thirteen-year-olds who use the maths site every day",
+    "summary": "Never named, never quoted one by one: their reports, their clicks and one piece of feedback change the rules of the site.",
+    "evolution": "From users the site protects to users who correct its design.",
+    "traits": "Honest about what motivates them. Use the report button a lot.",
+    "links": [
+      {
+        "slug": "novelist",
+        "text": "their maths teacher"
+      },
+      {
+        "slug": "narrator",
+        "text": "the engineer who bet against them"
+      }
+    ],
+    "arc": [
+      {
+        "chapter": "08-a-badge-that-breaks",
+        "text": "say a badge that breaks without consequence means nothing"
+      }
+    ]
+  },
+  {
+    "slug": "judge",
+    "name": "The judge",
+    "aliases": [
+      "the judge",
+      "a judge",
+      "judge"
+    ],
+    "role": "an independent model that reviews every agent commit, without the author's context",
+    "summary": "Born on 5 October 2026 because the commits were piling up waiting for me. It does not ask me questions; it asks the agents for evidence.",
+    "evolution": "From a first replay that agreed with me three times out of ten to the judge before the judge.",
+    "traits": "Cautious, then demanding. Holds commits it cannot verify, including the deletion of a rival.",
+    "links": [
+      {
+        "slug": "agents",
+        "text": "the agents it makes prove their work"
+      },
+      {
+        "slug": "narrator",
+        "text": "the engineer who only judges after it"
+      }
+    ],
+    "arc": [
+      {
+        "chapter": "09-the-bottleneck-is-me",
+        "text": "is built in five hours, calibrated against my own blind ratings"
+      },
+      {
+        "chapter": "11-the-judge-after-the-judge",
+        "text": "harasses agents for proof until only choices are left for me"
+      },
+      {
+        "chapter": "12-morning",
+        "text": "is, this morning, me"
+      }
+    ]
+  },
+  {
+    "slug": "jarvis",
+    "name": "Jarvis",
+    "aliases": [
+      "Jarvis",
+      "the system",
+      "my tooling",
+      "the repository"
+    ],
+    "role": "the system I built above my agents, first a repository of scripts",
+    "summary": "A personal tooling repository created on 15 September 2026, renamed Jarvis a month later: command lines, mods, a daemon, a view of every agent.",
+    "evolution": "From a folder of frugal scripts to a layer above the agents whose only goal is my mental load.",
+    "traits": "Deterministic first. Measures states instead of remembering them.",
+    "links": [
+      {
+        "slug": "narrator",
+        "text": "its only user, and its designer"
+      },
+      {
+        "slug": "judge",
+        "text": "its most important part"
+      }
+    ],
+    "arc": [
+      {
+        "chapter": "09-the-bottleneck-is-me",
+        "text": "is born as a repository because \"it's a bit of a mess\""
+      },
+      {
+        "chapter": "11-the-judge-after-the-judge",
+        "text": "gets its name, a deterministic gate, and one purpose: the mental load"
+      }
     ]
   }
 ]

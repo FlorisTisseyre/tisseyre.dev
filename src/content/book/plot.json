@@ -1,10 +1,299 @@
 {
-  "summary": "Placeholder. One engineer, three years, and a conversation that turns into a way of working: from the first suspicious question to agents that work alone and have to prove what they did.",
+  "summary": "An engineer's three years with AI, told from the traces they left: a button with a logo in 2023, a bot that learned to use tools, the first rules written for agents, a maths site for a real class, a writing studio for one novelist, and a system of agents that must prove what they did.",
   "events": [
-    { "date": "2023", "title": "Placeholder — the first question", "text": "A question he already knew the answer to.", "chapter": "01-first-contact", "intensity": 2 },
-    { "date": "2023", "title": "Placeholder — wrong with confidence", "text": "The first answers that bluff.", "chapter": "01-first-contact", "intensity": 1 },
-    { "date": "2023", "title": "Placeholder — the first useful answer", "text": "An answer that saves real work.", "chapter": "01-first-contact", "intensity": 3 },
-    { "date": "2025", "title": "Placeholder — a task, a folder, a deadline", "text": "An agent is left alone with work.", "chapter": "02-handing-over", "intensity": 2 },
-    { "date": "2025", "title": "Placeholder — done means proven", "text": "Tests, screenshots and an independent review replace trust.", "chapter": "02-handing-over", "intensity": 3 }
+    {
+      "date": "2026-10-29",
+      "title": "Night shift",
+      "text": "A name at 02:51, a domain at 04:00, a brief at 05:08.",
+      "chapter": "00-night-shift",
+      "intensity": 2
+    },
+    {
+      "date": "2023-03-25",
+      "title": "99.91 percent",
+      "text": "Three nights hand-tuning a rule that cleans names, measured on a dataset.",
+      "chapter": "01-a-button-with-a-logo",
+      "intensity": 1
+    },
+    {
+      "date": "2023-03-30",
+      "title": "The logo",
+      "text": "A first model in production: a button that suggests a reply to a review.",
+      "chapter": "01-a-button-with-a-logo",
+      "intensity": 3
+    },
+    {
+      "date": "2023-04-05",
+      "title": "Visible by everyone",
+      "text": "An analysis meant for one team is rolled back fourteen minutes after release.",
+      "chapter": "01-a-button-with-a-logo",
+      "intensity": 2
+    },
+    {
+      "date": "2024-11-21",
+      "title": "Sixty seconds",
+      "text": "The bot's first call to a model, an evening fighting timeouts, then answers in the customer's language.",
+      "chapter": "02-the-bot-that-learned-to-use-tools",
+      "intensity": 2
+    },
+    {
+      "date": "2025-01-27",
+      "title": "The tools loop",
+      "text": "Handlers become tools; the past messages become Memory.",
+      "chapter": "02-the-bot-that-learned-to-use-tools",
+      "intensity": 3
+    },
+    {
+      "date": "2025-02-03",
+      "title": "AiClient becomes Agent",
+      "text": "A rename at 22:52, after the vendor moved behind an interface.",
+      "chapter": "02-the-bot-that-learned-to-use-tools",
+      "intensity": 2
+    },
+    {
+      "date": "2025-01-30",
+      "title": "A different voice",
+      "text": "Five commit messages that don't sound like his, the day Cline arrives.",
+      "chapter": "03-the-first-rule",
+      "intensity": 2
+    },
+    {
+      "date": "2025-05-14",
+      "title": "The first rule",
+      "text": "Four lines in a .clinerules file: don't run the project, go and look at it.",
+      "chapter": "03-the-first-rule",
+      "intensity": 3
+    },
+    {
+      "date": "2025-07-28",
+      "title": "Six repositories",
+      "text": "The same migration, signed by the agent in each commit title, in three days.",
+      "chapter": "04-six-repos-in-three-days",
+      "intensity": 2
+    },
+    {
+      "date": "2025-09-26",
+      "title": "Agents in the CI",
+      "text": "Seventeen commits in a day, from 00:50: agents fix, format and answer on demand.",
+      "chapter": "04-six-repos-in-three-days",
+      "intensity": 2
+    },
+    {
+      "date": "2025-10-15",
+      "title": "Done means green",
+      "text": "A first written definition of done for an agent: build, tests, coding rules.",
+      "chapter": "04-six-repos-in-three-days",
+      "intensity": 3
+    },
+    {
+      "date": "2026-03-02",
+      "title": "How much did that cost?",
+      "text": "First day of Claude Code: the first question is the price of a fix.",
+      "chapter": "05-the-counter",
+      "intensity": 3
+    },
+    {
+      "date": "2026-03-02",
+      "title": "Still the same errors",
+      "text": "Three identical complaints in 47 seconds, then: how do I see the report?",
+      "chapter": "05-the-counter",
+      "intensity": 2
+    },
+    {
+      "date": "2026-04-07",
+      "title": "Two versions of one test",
+      "text": "A and B of equal difficulty; the answer key computed from the same variables.",
+      "chapter": "05-the-counter",
+      "intensity": 2
+    },
+    {
+      "date": "2026-06-03",
+      "title": "666 bytes",
+      "text": "An AGENTS.md that defines done without ever mentioning checks.",
+      "chapter": "06-augmented-or-alienated",
+      "intensity": 2
+    },
+    {
+      "date": "2026-06-04",
+      "title": "Augmented or alienated",
+      "text": "A workshop on posture: delivery against meta-cognition.",
+      "chapter": "06-augmented-or-alienated",
+      "intensity": 3
+    },
+    {
+      "date": "2026-06-10",
+      "title": "Absorb the mental load",
+      "text": "At 22:52, the question the whole system will answer.",
+      "chapter": "06-augmented-or-alienated",
+      "intensity": 3
+    },
+    {
+      "date": "2026-06-12",
+      "title": "Very disappointing",
+      "text": "7,700 tokens against 7,400, until the measurement itself turns out to be wrong.",
+      "chapter": "07-engineer-not-coder",
+      "intensity": 1
+    },
+    {
+      "date": "2026-06-25",
+      "title": "You commit on main, I push",
+      "text": "A rule said three times becomes a mechanism the agent can't get around.",
+      "chapter": "07-engineer-not-coder",
+      "intensity": 2
+    },
+    {
+      "date": "2026-08-12",
+      "title": "Roll back everything",
+      "text": "A partner integration restarted one step at a time, together.",
+      "chapter": "07-engineer-not-coder",
+      "intensity": 2
+    },
+    {
+      "date": "2026-08-24",
+      "title": "Engineer, not coder",
+      "text": "The posture, then rewritten in the positive the next day.",
+      "chapter": "07-engineer-not-coder",
+      "intensity": 3
+    },
+    {
+      "date": "2026-09-12",
+      "title": "A site for one class",
+      "text": "A Saturday-morning prompt, and the family testing it by the afternoon.",
+      "chapter": "08-a-badge-that-breaks",
+      "intensity": 2
+    },
+    {
+      "date": "2026-09-16",
+      "title": "The first planned night",
+      "text": "Nine batches by sub-agents while he sleeps; review at 05:28.",
+      "chapter": "08-a-badge-that-breaks",
+      "intensity": 2
+    },
+    {
+      "date": "2026-09-17",
+      "title": "$7.79",
+      "text": "One diligent student and live generation: an alert replaces restocking.",
+      "chapter": "08-a-badge-that-breaks",
+      "intensity": 2
+    },
+    {
+      "date": "2026-09-18",
+      "title": "All green, nothing saved",
+      "text": "A day of students' answers lost with every test green; production handed to the agent.",
+      "chapter": "08-a-badge-that-breaks",
+      "intensity": 3
+    },
+    {
+      "date": "2026-09-20",
+      "title": "A badge that breaks",
+      "text": "The class changes the rule: a forgotten badge loses a level.",
+      "chapter": "08-a-badge-that-breaks",
+      "intensity": 3
+    },
+    {
+      "date": "2026-09-15",
+      "title": "A repository of one's own",
+      "text": "Frugal command lines, meant to be read by an agent.",
+      "chapter": "09-the-bottleneck-is-me",
+      "intensity": 2
+    },
+    {
+      "date": "2026-09-27",
+      "title": "2 min 15, not 4",
+      "text": "A board built by a fresh agent, and my own number corrected.",
+      "chapter": "09-the-bottleneck-is-me",
+      "intensity": 1
+    },
+    {
+      "date": "2026-10-05",
+      "title": "The bottleneck",
+      "text": "Commits pile up waiting for me; agents must prove what they did.",
+      "chapter": "09-the-bottleneck-is-me",
+      "intensity": 3
+    },
+    {
+      "date": "2026-10-08",
+      "title": "The first derailment",
+      "text": "I can't be the agents' police.",
+      "chapter": "09-the-bottleneck-is-me",
+      "intensity": 3
+    },
+    {
+      "date": "2026-10-10",
+      "title": "Delete Popper",
+      "text": "A rigorous reviewer deleted 24 hours and 40 minutes after it was built.",
+      "chapter": "09-the-bottleneck-is-me",
+      "intensity": 2
+    },
+    {
+      "date": "2026-10-16",
+      "title": "Gunpowder",
+      "text": "A panorama of the state of the art, read on waking.",
+      "chapter": "10-she-steers",
+      "intensity": 1
+    },
+    {
+      "date": "2026-10-18",
+      "title": "She steers, the AI writes",
+      "text": "The first studio was built for a writer who types; she directs.",
+      "chapter": "10-she-steers",
+      "intensity": 3
+    },
+    {
+      "date": "2026-10-22",
+      "title": "The first version archived",
+      "text": "It lived four days.",
+      "chapter": "10-she-steers",
+      "intensity": 1
+    },
+    {
+      "date": "2026-10-24",
+      "title": "Volume one finished",
+      "text": "191 messages, 1,250 versions of the manuscript, every one undoable.",
+      "chapter": "10-she-steers",
+      "intensity": 2
+    },
+    {
+      "date": "2026-10-18",
+      "title": "The world has changed",
+      "text": "Spaces, and one name for the system: Jarvis.",
+      "chapter": "11-the-judge-after-the-judge",
+      "intensity": 2
+    },
+    {
+      "date": "2026-10-21",
+      "title": "Wake only on a fact",
+      "text": "2,686 checks in a week, 2,143 closed without a model.",
+      "chapter": "11-the-judge-after-the-judge",
+      "intensity": 2
+    },
+    {
+      "date": "2026-10-25",
+      "title": "The judge after the judge",
+      "text": "Everything verifiable is demanded from the agent; only choices reach me.",
+      "chapter": "11-the-judge-after-the-judge",
+      "intensity": 3
+    },
+    {
+      "date": "2026-10-26",
+      "title": "The PIN",
+      "text": "A proof request catches a leak in the logs that the diff did not show.",
+      "chapter": "11-the-judge-after-the-judge",
+      "intensity": 3
+    },
+    {
+      "date": "2026-10-28",
+      "title": "255 ms, then 2",
+      "text": "My own tooling was saturating the laptop's launch queue.",
+      "chapter": "11-the-judge-after-the-judge",
+      "intensity": 2
+    },
+    {
+      "date": "2026-10-29",
+      "title": "Twenty-seven questions",
+      "text": "What the agents could not answer alone, left open for me.",
+      "chapter": "12-morning",
+      "intensity": 2
+    }
   ]
 }
