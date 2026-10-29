@@ -1,16 +1,16 @@
 ---
 title: Night shift
 period: "Prologue · 29 October 2026"
-summary: Between 02:47 and 05:08 I name a new project, buy a domain, test agents like canaries, and ask other agents to write the story of how I got here while I sleep.
+summary: Between 02:47 and 05:08 I name a new project, buy a domain, test agents like smoke alarms, and ask other agents to write the story of how I got here while I sleep.
 ---
 
 <!-- scene: A name | 29 October 2026, 02:47–02:56 | Home office, the Alps -->
 
-It is 02:47 on 29 October 2026, and I am opening a new subject.
+It is 02:47 on 29 October 2026, and I need a name.
 
-A subject, in the system I have built over the last six weeks, is a folder with a short file at the top that says where things stand. Agents read it before they do anything. I read it when I want to remember what I was doing. Tonight the folder is empty, and I am typing into it the longest description I have written in a while: an online showroom of what I do, with my agent system shown on sample data, the maths site I built for my wife's class, the writing studio I built for her novel, and the way I approach a new problem. A deep survey of what the leaders of a market already do. The points none of them have solved. A new approach that AI makes possible. Prioritising by impact; a system of proofs; independent review. "In short, it watches what I do every day and draws out what's worth showing."
+I am opening a new subject. A subject, in the system I have built over the last six weeks, is a folder with a short file at the top that says where things stand. Agents read it before they do anything. I read it when I want to remember what I was doing. Tonight the folder is empty, and I am typing into it the longest description I have written in a while: an online showroom of what I do, with my agent system shown on sample data, the maths site I built for my wife's class, the writing studio I built for her novel, and the way I approach a new problem. A deep survey of what the leaders of a market already do. The points none of them have solved. A new approach that AI makes possible. Prioritising by impact; a system of proofs; independent review. "In short, it watches what I do every day and draws out what's worth showing."
 
-It needs a name. At 02:48 the agent offers five. At 02:51:
+At 02:48 the agent offers five names. At 02:51:
 
 > I need an international word, so English. Halo sounds good, though. Any variations?
 
