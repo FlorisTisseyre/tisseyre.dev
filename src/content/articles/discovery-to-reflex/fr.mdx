@@ -1,0 +1,138 @@
+import { Chain } from "@/components/figures/discovery-to-reflex/Chain";
+import { Passages } from "@/components/figures/discovery-to-reflex/Passages";
+
+export const metadata = {
+  title: "Une découverte ne compte qu'une fois devenue réflexe",
+  summary:
+    "Un outil, un skill, une vidéo, la pratique d'un autre ingénieur : les bonnes idées ne manquent pas. Ce qui manque, c'est le chemin qui les fait entrer dans le travail de tous les jours, ou les en fait sortir. Ma chaîne en six gestes, avec onze exemples datés.",
+  date: "2026-10-29",
+  kicker: "Essai · Méthode",
+  length: "8 min",
+  clearance: ["employer-contract"],
+};
+
+<Lead>Chaque semaine, je croise une bonne idée : un outil qui compresse ce que lisent les agents, un skill publié par un autre ingénieur, une vidéo, une fonction chez un concurrent. En trouver n'est pas le problème. Le problème, c'est qu'une idée lue un soir est oubliée le lendemain, ou empilée avec les autres jusqu'à ce que plus personne ne sache ce qui sert. Depuis juin, chaque découverte passe chez moi par la même chaîne. Au bout, elle est devenue un réflexe de mon système, ou elle en est sortie.</Lead>
+
+<Chain
+  steps={[
+    { title: "Repérer", body: "une gêne d'abord, puis : qui fait mieux ?", example: "Handoff d'Amp, 18 oct." },
+    { title: "Essayer", body: "sur un vrai cas, le jour même", example: "grill-me : 23 questions" },
+    { title: "Filtrer", body: "une preuve à la mesure de la promesse", example: "ast-grep : l'étude d'abord" },
+    { title: "Choisir la forme", body: "ligne, script, skill, mod, critère", example: "RTK : hook, puis mod" },
+    { title: "Mesurer", body: "l'usage, l'effet, et le compteur lui-même", example: "grill-me : 0 appel, vraiment ?" },
+    { title: "Garder ou retirer", body: "sans deuil, résidus compris", example: "Popper : 25 heures" },
+  ]}
+  loop="Ce qui sort rend sa question : elle repart au début."
+  caption="La chaîne. Chaque case porte un exemple raconté plus bas. Ce qui sort ne disparaît pas : la gêne de départ reste, et la question repart au début."
+/>
+
+## 1. Repérer : une question avant une source
+
+Je ne fais pas de veille au sens d'un flux à lire. Je pars d'une gêne, et je pose toujours la même question. Le 18 octobre, passer la main d'un agent à l'autre m'agaçait. J'ai tapé : <Receipt id="intake-routine">« Qu'est-ce qui se fait de mieux aujourd'hui ? Je dois pas être le seul à être dans ce cas quand même. »</Receipt>
+
+Les sources ont toutes les formes : un site, une autre CLI, une vidéo, le dépôt de skills d'un ingénieur, une fonction chez un concurrent, des articles de recherche. La question passe avant la source : elle dit ce que la découverte doit changer, donc comment la juger.
+
+Pour un gros chantier, la question devient un état de l'art complet, lu dans le code et vérifié par un second agent : je l'ai raconté dans [un autre article](/writing/combine-the-best). Ici, c'est le flux de tous les jours.
+
+## 2. Essayer sur un vrai cas, le jour même
+
+Une découverte qui attend le week-end ne sera jamais essayée. Je l'essaie dans l'heure, sur le travail en cours.
+
+Le 14 juin à 23 heures, j'ai demandé à des sous-agents d'installer RTK, un proxy qui compresse la sortie des commandes avant que l'agent ne la lise, pour mes deux CLI d'agents à la fois. <Receipt id="intake-rtk-adopt">Seize minutes plus tard, je tapais « commit »</Receipt>.
+
+Le 12 octobre, je découpais une fonctionnalité au travail. J'ai demandé le skill grill-me de Matt Pocock par son nom. <Receipt id="intake-grill-adopt">L'agent l'a récupéré dans son dépôt et installé dans la minute, puis m'a posé 23 questions numérotées dans la journée, chacune avec la réponse qu'il recommandait</Receipt>. Je répondais en lignes courtes : « Q10. oui ».
+
+Le 18 octobre, ma question sur les passations a trouvé Handoff, chez Amp : <Receipt id="ext-amp-handoff">ils ont retiré la compaction de leur agent et l'ont remplacée par une passation guidée par un but</Receipt>. <Receipt id="intake-handoff">Mon mod `handoff` était commité 50 minutes après ma question. Je l'ai essayé 14 minutes plus tard, je l'ai trouvé « très rugueux », et j'ai déroulé l'essai en huit points</Receipt>. Le vrai cas montre les frictions dans l'heure ; l'exemple jouet ne les montre jamais.
+
+## 3. Filtrer : une preuve à la mesure de la promesse
+
+Tout ne mérite pas un essai. Quand la promesse est un chiffre, je demande le chiffre d'abord.
+
+Le 18 juin, je cherchais à réduire ce que mes agents lisent pour parcourir du code. L'agent m'a proposé ast-grep. Ma réponse : <Receipt id="intake-evidence-first">« avant d'y aller, je voudrais que tu me trouves des articles ou des parutions scientifiques sérieuses qui montrent un impact réel sur la consommation de tokens »</Receipt>.
+
+La recherche a fait le tri. <Receipt id="ext-token-research">Elle a écarté la compression de prompt (LLMLingua et ses suites) : il faut un petit modèle local qui note chaque token, une pièce que mon agent n'avait pas. Elle a gardé la carte du code faite côté outil, sans modèle, l'idée de la repo map d'Aider.</Receipt> J'en ai fait un script le soir même, `smap`, qui donne la forme d'un fichier. Le lendemain, une idée à moi a donné `fmap` : nos backends ont tous la même structure, autant cartographier le chemin d'une requête. <Receipt id="det-maps">Environ 3 000 tokens au lieu de 89 000 pour lire les sources, 29 fois moins</Receipt>.
+
+Filtrer, c'est aussi ne garder qu'une partie d'une idée. Le même 14 juin, je compactais la sortie des tests Gradle pour les agents. J'avais vu que pup, la CLI de Datadog, reconnaît un agent à ses variables d'environnement. J'ai proposé d'en faire autant, pour adapter la sortie à qui lance la commande. <Receipt id="intake-pup-idea">35 minutes plus tard, j'ai retiré la moitié de l'idée : même sortie pour moi et pour l'agent, pour voir exactement ce qu'il voit</Receipt>. <Receipt id="tokens-gradle">Les tests d'un backend Kotlin sont passés de 138 000 à 4 600 tokens de sortie</Receipt>.
+
+## 4. Choisir la forme
+
+Une idée adoptée doit vivre quelque part, et cet endroit décide si elle tiendra. Ma règle : la forme dépend de ce qui doit se passer le jour où l'agent oublie.
+
+| Forme | Quand | Exemple |
+|---|---|---|
+| Une ligne dans mes instructions | une préférence valable partout | « interviewe avant de coder », tirée d'une vidéo |
+| Un script ou une CLI | un geste sans jugement | `smap`, `fmap`, la sortie Gradle compacte |
+| Un outil tiers, branché | un outil mûr fait déjà le travail | RTK |
+| Un skill | une méthode validée sur du vrai travail | grill-me |
+| Un mod ou un hook | une règle qui doit tenir sans l'agent | `quota`, né d'un incident |
+| Un critère | une étape qui conditionne la suivante | « grill » dans un ticket : pas prêt pour un agent |
+
+La vidéo, c'était Austin Marchese, *Paste This Into Claude, It'll Make You Build 10x Faster*. <Receipt id="intake-video-rule">Quatre minutes après l'avoir donnée à l'agent, je choisissais ce que j'en gardais : deux de ses idées, et une phrase pour qu'il passe en mode interview dès qu'une tâche démarre</Receipt>. Une règle de ce sens figure toujours dans mes instructions : si la tâche est ambiguë, « interviewe AVANT de coder ».
+
+Le mod `quota` est né le jour où <Receipt id="det-quota">335 exécutions lancées en parallèle ont vidé ma fenêtre de 5 heures en 9 minutes</Receipt>. Une ligne de prose n'aurait rien empêché : il fallait qu'une machine bloque.
+
+Le grilling est resté un skill, et il est devenu un critère. <Receipt id="intake-grill-gate">Dans ma définition d'un ticket prêt pour un agent, un ticket qui dit encore « grill » n'est pas prêt</Receipt>.
+
+Je me méfie de la prose. <Receipt id="intake-retro-routing">Mon skill de rétrospective le dit en une ligne : la doc est le support le plus faible, et quand une leçon peut devenir un contrôle mécanique, on propose le contrôle</Receipt>. Le 18 juin, j'avais tranché dans ce sens : <Receipt id="intake-form-scripts">« je ne veux plus de skills mais tu peux installer des scripts et y faire référence dans […] mon CLAUDE.md »</Receipt>.
+
+La forme change aussi avec le temps. RTK passait par un hook de réglages, appelé à chaque commande. <Receipt id="exec-storm">Le 28 octobre, j'ai mesuré que mes propres outils saturaient l'agent de sécurité du portable</Receipt>. <Receipt id="intake-rtk-form">Le soir même, RTK est passé dans mon mod de garde : un seul programme par commande au lieu de trois, à environ 0,25 seconde chacun</Receipt>. Et la commande `/handoff` a disparu le 25 octobre : <Receipt id="jarvis-state-file">le fichier d'état de chaque sujet, réécrit à chaque étape close, est devenu la passation</Receipt>. L'idée d'Amp est restée. Sa forme a changé en une semaine.
+
+## 5. Mesurer, et vérifier le compteur
+
+Une découverte adoptée se mesure deux fois : est-ce qu'elle sert, et est-ce qu'elle tient sa promesse.
+
+RTK tient son propre compteur. <Receipt id="intake-rtk-gain">Il affiche 80 950 commandes et 738 millions de tokens économisés, 84 %</Receipt>. Je le lis comme un ordre de grandeur : il estime les tokens à un quart des octets, et 670 de ces millions viennent de la seule recherche dans les fichiers. La mesure a aussi trouvé une faille. <Receipt id="intake-rtk-gotcha">Sur deux fichiers d'une seule ligne, le diff réécrit par RTK a affiché « Files are identical » alors qu'ils différaient à l'octet 474</Receipt>. La règle est écrite à côté de l'outil : ne jamais le croire sur une absence de différence.
+
+Une règle se mesure à son application. <Receipt id="convention-adoption">La forme que j'impose aux options proposées par mes agents est passée de 1 % à 72 % la semaine où elle est entrée dans mes instructions</Receipt>.
+
+Un skill se mesure à son usage. <Receipt id="intake-grill-usage">Avant le 12 octobre, aucun de mes prompts ne parlait de grilling. Dans les 17 jours suivants, 11 sessions y font appel ou s'y réfèrent, au travail comme en perso</Receipt>.
+
+Et le compteur lui-même se vérifie. Le 27 octobre au matin, j'ai ajouté un compteur d'usage de mes outils, skills et mods. <Receipt id="intake-counter-miss">L'agent qui l'a lu m'a proposé de supprimer grill-me avec les skills morts : zéro appel. J'avais l'impression de m'en servir. Mon historique de prompts en montre au moins trois appels explicites avant ce jour-là</Receipt>. Sans ce doute, j'aurais jeté un outil qui servait. Un compteur neuf se recoupe avec une autre source avant toute décision.
+
+## 6. Garder ou retirer
+
+Ajouter coûte une heure. Garder coûte tous les jours : de l'attention, du contexte, parfois des lancements de processus. Alors je retire.
+
+<Receipt id="popper-killed">Popper a vécu environ 25 heures</Receipt>. <Receipt id="popper-origin">L'idée venait du philosophe de la réfutation ; le mod s'affichait « Popper the Refuter »</Receipt>. Avant chaque pas, l'agent annonçait son plan et comment on saurait que c'était fait ; un relecteur jugeait. La forme était mauvaise : active sur des tâches qui n'en avaient pas besoin, bloquante, bavarde. Et surtout, <Receipt id="popper-plan-mode">elle marchait sur les pieds du mode plan que Claude Code propose déjà</Receipt>. Depuis, avant de construire une couche, je regarde ce que l'outil fait nativement ([d'autres leçons de Popper ici](/writing/learning-is-the-cost)).
+
+Le 27 octobre, j'ai tapé : <Receipt id="intake-cleanup">« Je n'avais pas conscience du nombre impressionnant de mods, de tools et de skills. » Le compteur d'usage était en place depuis 8 h 39. À 10 h 19, deux commits faisaient passer mes skills de 20 à 15 et mes mods de 13 à 11</Receipt>. Deux skills supprimés, trois fondus dans le README de leur outil ; git garde le reste. Et <Receipt id="jarvis-mods">j'ai de nouveau 15 mods aujourd'hui</Receipt> : la chaîne en fait entrer autant qu'elle en fait sortir.
+
+Retirer laisse des résidus. <Receipt id="combine-orca-trial">J'ai écarté Orca, un cockpit d'agents, le 26 octobre, après quatre jours d'essai</Receipt>. <Receipt id="intake-orca-residue">Deux jours plus tard, ses 13 hooks étaient encore installés sur chacun de mes quatre comptes</Receipt>. Un retrait n'est fini qu'une fois qu'on a cherché ce qu'il a laissé.
+
+Parfois, la décision est d'attendre. Le 27 octobre, une vidéo m'a fait essayer EGM, des skills de conception publiés par Google, qui recoupent en partie le grilling : <Receipt id="ext-egm">« Design with an elephant. Review with a goldfish. »</Receipt> <Receipt id="intake-egm-trial">Je l'ai mis à l'essai sur un vrai chantier ; le verdict, garder l'un ou l'autre, attend dans un ticket</Receipt>. Le 29 octobre, j'ai vu des passionnés de dev et d'IA se payer un serveur pour joindre leurs agents jour et nuit. <Receipt id="intake-vps-deferred">Réponse écrite : pas maintenant, le jour où un de mes agents devra vraiment tourner en continu</Receipt>. Une idée différée avec sa condition ne pèse plus rien.
+
+<Passages
+  title="Onze passages dans la chaîne, de juin à octobre 2026"
+  legend={{ adopted: "adoption", changed: "adoption, forme changée", removed: "retrait", pending: "essai ou attente" }}
+  items={[
+    { date: "14 juin", kind: "changed", title: "RTK, un proxy qui compresse les sorties", note: "installé le soir même ; passé d'un hook à un mod le 28 oct." },
+    { date: "14 juin", kind: "changed", title: "L'idée de pup, la CLI de Datadog", note: "gardée à moitié : même sortie pour moi et pour l'agent" },
+    { date: "15 juin", kind: "adopted", title: "Une vidéo de conseils pour Claude", note: "une ligne dans mes instructions : interviewer avant de coder" },
+    { date: "18 juin", kind: "adopted", title: "ast-grep", note: "une étude d'abord ; une technique retenue → smap, fmap" },
+    { gap: "juillet à septembre : pas détaillé ici" },
+    { date: "9 oct.", kind: "removed", title: "Popper, un relecteur qui réfute", note: "mod supprimé environ 25 heures plus tard" },
+    { date: "12 oct.", kind: "adopted", title: "grill-me, de Matt Pocock", note: "un skill, puis un critère « prêt pour un agent »" },
+    { date: "18 oct.", kind: "changed", title: "Handoff, chez Amp", note: "mod en 50 min ; la commande cède au fichier d'état le 25 oct." },
+    { date: "22 oct.", kind: "removed", title: "Orca", note: "essayé, écarté le 26 oct. ; 13 hooks restés sur 4 comptes" },
+    { date: "27 oct.", kind: "removed", title: "Ménage guidé par l'usage", note: "20 → 15 skills, 13 → 11 mods" },
+    { date: "27 oct.", kind: "pending", title: "EGM, de Google", note: "en essai sur un vrai chantier ; verdict dans un ticket" },
+    { date: "29 oct.", kind: "pending", title: "Un serveur pour agents 24 h/24", note: "différé, avec sa condition écrite" },
+  ]}
+  caption="Onze passages dans la chaîne. Trois adoptions telles quelles, trois dont la forme a changé en route, trois retraits, deux en attente."
+/>
+
+## Une découverte adoptée devient une pièce
+
+Le grilling n'a pas fini sa route. Le 29 octobre, j'ai écrit : <Receipt id="grill-brick">« le grilling de Matt Pocock est une partie interview inversée intéressante mais ce n'est qu'une brique dans le raffinage d'une idée »</Receipt>. Le brouillon du skill qui en est né, pour faire mûrir une idée sur plusieurs jours, reprend son arbre de décisions. Une découverte est vraiment entrée quand elle sert à construire la suivante.
+
+## Comment l'appliquer
+
+1. **Écrire la gêne en une phrase avant de chercher.** Puis demander ce qui se fait de mieux, à un agent qui lira à votre place.
+2. **Essayer le jour même, sur le travail en cours.** Les frictions de la première heure sont la vraie spécification.
+3. **Proportionner la preuve à la promesse.** Un outil qui promet des économies : une étude, ou une mesure sur vos propres exécutions.
+4. **Choisir la forme d'après le jour où l'agent oubliera.** Une ligne pour une préférence, un script pour un geste, un skill pour une méthode validée, un hook pour ce qui doit tenir. La prose en dernier.
+5. **Mesurer l'usage et l'effet.** Puis recouper le compteur avec une seconde source avant de décider.
+6. **Faire le ménage à date fixe.** Lister ce qui dort, supprimer ou fondre, chercher les résidus.
+7. **Garder le lien vers la source** dans le README de ce qui est adopté. Le jour où l'original évolue, on sait quoi relire.
+
+Je ne collectionne pas les bonnes idées. Je les fais passer par une chaîne, et la chaîne en jette presque autant qu'elle en garde. C'est elle, plus que la veille, qui fait que mon système apprend.

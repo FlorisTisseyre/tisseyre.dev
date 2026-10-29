@@ -1,0 +1,138 @@
+import { Chain } from "@/components/figures/discovery-to-reflex/Chain";
+import { Passages } from "@/components/figures/discovery-to-reflex/Passages";
+
+export const metadata = {
+  title: "A discovery only counts once it becomes a reflex",
+  summary:
+    "A tool, a skill, a video, another engineer's practice: good ideas are never in short supply. What's missing is the path that brings them into everyday work, or takes them back out. My chain in six moves, with eleven dated examples.",
+  date: "2026-10-29",
+  kicker: "Essay · Method",
+  length: "8 min",
+  clearance: ["employer-contract"],
+};
+
+<Lead>Every week I come across a good idea: a tool that compresses what agents read, a skill published by another engineer, a video, a feature at a competitor. Finding them isn't the problem. The problem is that an idea read one evening is forgotten the next day, or piled up with the others until nobody knows what's actually useful. Since June, every discovery goes through the same chain for me. At the end, it has become a reflex of my system, or it has left it.</Lead>
+
+<Chain
+  steps={[
+    { title: "Spot", body: "a pain point first, then: who does it better?", example: "Amp's Handoff, 18 Oct" },
+    { title: "Try", body: "on a real case, the same day", example: "grill-me: 23 questions" },
+    { title: "Filter", body: "proof in proportion to the promise", example: "ast-grep: the study first" },
+    { title: "Choose the form", body: "a line, a script, a skill, a mod, a criterion", example: "RTK: a hook, then a mod" },
+    { title: "Measure", body: "the use, the effect, and the counter itself", example: "grill-me: 0 calls, really?" },
+    { title: "Keep or drop", body: "no regrets, leftovers included", example: "Popper: 25 hours" },
+  ]}
+  loop="What leaves gives its question back: it starts again at the top."
+  caption="The chain. Each box carries an example told below. What leaves doesn't vanish: the original pain point remains, and the question starts again at the top."
+/>
+
+## 1. Spot: a question before a source
+
+I don't follow a feed to keep up. I start from a pain point, and I always ask the same question. On 18 October, handing work from one agent to another was annoying me. I typed: <Receipt id="intake-routine">“What's the best out there today? I can't be the only one in this situation.”</Receipt>
+
+Sources come in every shape: a website, another CLI, a video, an engineer's skills repository, a feature at a competitor, research papers. The question comes before the source: it says what the discovery has to change, and so how to judge it.
+
+For a big piece of work, the question becomes a full state of the art, read in the code and checked by a second agent: I told that story in [another essay](/writing/combine-the-best). This is the everyday flow.
+
+## 2. Try it on a real case, the same day
+
+A discovery that waits for the weekend will never be tried. I try it within the hour, on the work in progress.
+
+On 14 June at 11 p.m., I asked sub-agents to install RTK, a proxy that compresses command output before the agent reads it, for both my agent CLIs at once. <Receipt id="intake-rtk-adopt">Sixteen minutes later, I was typing “commit”</Receipt>.
+
+On 12 October I was splitting a feature at work. I asked for Matt Pocock's grill-me skill by name. <Receipt id="intake-grill-adopt">The agent fetched it from his repository and installed it within the minute, then asked me 23 numbered questions over the day, each with the answer it recommended</Receipt>. I answered in short lines: “Q10. yes”.
+
+On 18 October, my question about handovers turned up Handoff, at Amp: <Receipt id="ext-amp-handoff">they removed compaction from their agent and replaced it with a goal-driven handover</Receipt>. <Receipt id="intake-handoff">My `handoff` mod was committed 50 minutes after my question. I tried it 14 minutes later, found it “very rough”, and wrote up the trial in eight points</Receipt>. A real case shows the friction within the hour; a toy example never does.
+
+## 3. Filter: proof in proportion to the promise
+
+Not everything deserves a trial. When the promise is a number, I ask for the number first.
+
+On 18 June I was looking to cut what my agents read to navigate code. The agent suggested ast-grep. My answer: <Receipt id="intake-evidence-first">“before we go there, find me serious articles or scientific publications showing a real impact on token consumption”</Receipt>.
+
+The research did the sorting. <Receipt id="ext-token-research">It ruled out prompt compression (LLMLingua and its successors): it needs a small local model that scores each token, a piece my agent didn't have. It kept a code map built on the tool side, without a model: the idea behind Aider's repo map.</Receipt> I turned it into a script that same evening, `smap`, which gives the shape of a file. The next day, an idea of my own produced `fmap`: our backends all share the same structure, so we might as well map the path of a request. <Receipt id="det-maps">About 3,000 tokens instead of 89,000 to read the sources, 29 times fewer</Receipt>.
+
+Filtering also means keeping only part of an idea. That same 14 June, I was compacting Gradle test output for agents. I had seen that pup, Datadog's CLI, recognises an agent by its environment variables. I proposed doing the same, to adapt the output to whoever runs the command. <Receipt id="intake-pup-idea">35 minutes later, I dropped half the idea: the same output for me and for the agent, so I see exactly what it sees</Receipt>. <Receipt id="tokens-gradle">A Kotlin backend's tests went from 138,000 to 4,600 tokens of output</Receipt>.
+
+## 4. Choose the form
+
+An adopted idea has to live somewhere, and that place decides whether it lasts. My rule: the form depends on what must happen on the day the agent forgets.
+
+| Form | When | Example |
+|---|---|---|
+| A line in my instructions | a preference that holds everywhere | “interview before coding”, taken from a video |
+| A script or a CLI | a move that needs no judgement | `smap`, `fmap`, the compact Gradle output |
+| A third-party tool, plugged in | a mature tool already does the job | RTK |
+| A skill | a method validated on real work | grill-me |
+| A mod or a hook | a rule that must hold without the agent | `quota`, born from an incident |
+| A criterion | a step that gates the next one | “grill” in a ticket: not ready for an agent |
+
+The video was Austin Marchese's *Paste This Into Claude, It'll Make You Build 10x Faster*. <Receipt id="intake-video-rule">Four minutes after giving it to the agent, I was choosing what to keep: two of its ideas, and a sentence so it switches to interview mode as soon as a task starts</Receipt>. A rule in that sense is still in my instructions: if the task is ambiguous, “interview BEFORE coding”.
+
+The `quota` mod was born the day <Receipt id="det-quota">335 runs launched in parallel emptied my 5-hour window in 9 minutes</Receipt>. A line of prose wouldn't have stopped anything: a machine had to block it.
+
+Grilling stayed a skill, and it became a criterion too. <Receipt id="intake-grill-gate">In my definition of a ticket that's ready for an agent, a ticket that still says “grill” isn't ready</Receipt>.
+
+I don't trust prose. <Receipt id="intake-retro-routing">My retrospective skill says it in one line: docs are the weakest support, and when a lesson can become a mechanical check, propose the check</Receipt>. On 18 June I had already decided along those lines: <Receipt id="intake-form-scripts">“I don't want skills any more, but you can install scripts and reference them in […] my CLAUDE.md”</Receipt>.
+
+The form also changes over time. RTK went through a settings hook, called on every command. <Receipt id="exec-storm">On 28 October, I measured that my own tools were saturating the laptop's security agent</Receipt>. <Receipt id="intake-rtk-form">That same evening, RTK moved into my guard mod: one program per command instead of three, at about 0.25 seconds each</Receipt>. And the `/handoff` command disappeared on 25 October: <Receipt id="jarvis-state-file">each subject's state file, rewritten whenever a step closes, became the handover</Receipt>. Amp's idea stayed. Its form changed within a week.
+
+## 5. Measure, and check the counter
+
+An adopted discovery gets measured twice: is it used, and does it keep its promise?
+
+RTK keeps its own counter. <Receipt id="intake-rtk-gain">It shows 80,950 commands and 738 million tokens saved, 84%</Receipt>. I read it as an order of magnitude: it estimates tokens as a quarter of the bytes, and 670 of those millions come from file search alone. The measurement found a flaw too. <Receipt id="intake-rtk-gotcha">On two one-line files, the diff rewritten by RTK printed “Files are identical” when they differed at byte 474</Receipt>. The rule is written next to the tool: never trust it when it says there's no difference.
+
+A rule is measured by whether it's applied. <Receipt id="convention-adoption">The shape I impose on the options my agents offer went from 1% to 72% the week it entered my instructions</Receipt>.
+
+A skill is measured by its use. <Receipt id="intake-grill-usage">Before 12 October, none of my prompts mentioned grilling. In the 17 days that followed, 11 sessions call on it or refer to it, at work and on personal projects alike</Receipt>.
+
+And the counter itself gets checked. On the morning of 27 October, I added a usage counter for my tools, skills and mods. <Receipt id="intake-counter-miss">The agent reading it proposed deleting grill-me along with the dead skills: zero calls. I had the impression I used it. My prompt history shows at least three explicit calls before that day</Receipt>. Without that doubt, I would have thrown away a tool that was in use. A new counter gets cross-checked against another source before any decision.
+
+## 6. Keep or drop
+
+Adding costs an hour. Keeping costs every day: attention, context, sometimes process launches. So I drop things.
+
+<Receipt id="popper-killed">Popper lived for about 25 hours</Receipt>. <Receipt id="popper-origin">The idea came from the philosopher of falsification; the mod's pane read “Popper the Refuter”</Receipt>. Before every step, the agent stated its plan and how we'd know it was done; a reviewer judged. The form was wrong: active on tasks that didn't need it, blocking, verbose. Above all, <Receipt id="popper-plan-mode">it trod on the toes of the plan mode Claude Code already offers</Receipt>. Since then, before building a layer, I look at what the tool does natively ([more lessons from Popper here](/writing/learning-is-the-cost)).
+
+On 27 October I typed: <Receipt id="intake-cleanup">“I hadn't realised how many mods, tools and skills there were.” The usage counter had been in place since 8:39. At 10:19, two commits took my skills from 20 to 15 and my mods from 13 to 11</Receipt>. Two skills deleted, three folded into their tool's README; git keeps the rest. And <Receipt id="jarvis-mods">I'm back to 15 mods today</Receipt>: the chain lets in about as many as it lets out.
+
+Dropping leaves leftovers. <Receipt id="combine-orca-trial">I set Orca, an agent cockpit, aside on 26 October, after four days of trial</Receipt>. <Receipt id="intake-orca-residue">Two days later, its 13 hooks were still installed on each of my four accounts</Receipt>. A removal is only finished once you've looked for what it left behind.
+
+Sometimes the decision is to wait. On 27 October, a video got me to try EGM, design skills published by Google that partly overlap with grilling: <Receipt id="ext-egm">“Design with an elephant. Review with a goldfish.”</Receipt> <Receipt id="intake-egm-trial">I put it on trial on a real workstream; the verdict, keep one or the other, waits in a ticket</Receipt>. On 29 October, I saw dev and AI enthusiasts rent a server to reach their agents day and night. <Receipt id="intake-vps-deferred">Written answer: not now; the day one of my agents really has to run around the clock</Receipt>. An idea deferred with its condition weighs nothing any more.
+
+<Passages
+  title="Eleven passes through the chain, June to October 2026"
+  legend={{ adopted: "adopted", changed: "adopted, form changed", removed: "dropped", pending: "on trial or waiting" }}
+  items={[
+    { date: "14 Jun", kind: "changed", title: "RTK, a proxy that compresses output", note: "installed the same evening; moved from a hook to a mod on 28 Oct" },
+    { date: "14 Jun", kind: "changed", title: "The idea from pup, Datadog's CLI", note: "half kept: the same output for me and for the agent" },
+    { date: "15 Jun", kind: "adopted", title: "A video of Claude tips", note: "a line in my instructions: interview before coding" },
+    { date: "18 Jun", kind: "adopted", title: "ast-grep", note: "a study first; one technique kept → smap, fmap" },
+    { gap: "July to September: not detailed here" },
+    { date: "9 Oct", kind: "removed", title: "Popper, a reviewer that refutes", note: "mod deleted about 25 hours later" },
+    { date: "12 Oct", kind: "adopted", title: "grill-me, by Matt Pocock", note: "a skill, then a “ready for an agent” criterion" },
+    { date: "18 Oct", kind: "changed", title: "Handoff, at Amp", note: "a mod in 50 min; the command gives way to the state file on 25 Oct" },
+    { date: "22 Oct", kind: "removed", title: "Orca", note: "tried, set aside on 26 Oct; 13 hooks left on 4 accounts" },
+    { date: "27 Oct", kind: "removed", title: "A clean-up driven by usage", note: "20 → 15 skills, 13 → 11 mods" },
+    { date: "27 Oct", kind: "pending", title: "EGM, by Google", note: "on trial on a real workstream; verdict in a ticket" },
+    { date: "29 Oct", kind: "pending", title: "A server for round-the-clock agents", note: "deferred, with its condition written down" },
+  ]}
+  caption="Eleven passes through the chain. Three adopted as they were, three whose form changed along the way, three dropped, two waiting."
+/>
+
+## An adopted discovery becomes a building block
+
+Grilling hasn't finished its journey. On 29 October I wrote: <Receipt id="grill-brick">“Matt Pocock's grilling is an interesting inverted-interview part, but it's only one brick in refining an idea”</Receipt>. The draft of the skill that came out of it, for ripening an idea over several days, reuses its decision tree. A discovery has truly come in when it helps build the next one.
+
+## How to apply it
+
+1. **Write the pain point in one sentence before searching.** Then ask what the best is out there, to an agent that will do the reading for you.
+2. **Try it the same day, on the work in progress.** The friction of the first hour is the real specification.
+3. **Match the proof to the promise.** A tool that promises savings: a study, or a measurement on your own runs.
+4. **Choose the form for the day the agent will forget.** A line for a preference, a script for a move, a skill for a validated method, a hook for what must hold. Prose last.
+5. **Measure the use and the effect.** Then cross-check the counter against a second source before deciding.
+6. **Clean up on a fixed date.** List what lies dormant, delete or fold, look for leftovers.
+7. **Keep the link to the source** in the README of whatever you adopt. The day the original changes, you know what to reread.
+
+I don't collect good ideas. I put them through a chain, and the chain throws out almost as many as it keeps. That chain, more than any amount of keeping up, is what makes my system learn.

@@ -40,6 +40,9 @@ import { fr as triangleFr } from "@/content/receipts/triangle/fr";
 import { facts as literature } from "@/content/receipts/literature/facts";
 import { en as literatureEn } from "@/content/receipts/literature/en";
 import { fr as literatureFr } from "@/content/receipts/literature/fr";
+import { facts as intake } from "@/content/receipts/intake/facts";
+import { en as intakeEn } from "@/content/receipts/intake/en";
+import { fr as intakeFr } from "@/content/receipts/intake/fr";
 import { dict } from "@/i18n";
 import { formatShortDate, localize, otherLang, type Lang } from "@/i18n/config";
 import type { ProofFacts, ProofText, ResolvedProof } from "./proof-format";
@@ -59,13 +62,14 @@ export const facts = {
   ...craft,
   ...triangle,
   ...literature,
+  ...intake,
 };
 
 export type ProofId = keyof typeof facts;
 
 const texts: Record<Lang, Partial<Record<ProofId, ProofText>>> = {
-  en: { ...jarvisEn, ...reviewEn, ...interfacesEn, ...combineEn, ...deterministicEn, ...tanpiEn, ...atelierEn, ...careerEn, ...siteEn, ...craftEn, ...triangleEn, ...literatureEn },
-  fr: { ...jarvisFr, ...reviewFr, ...interfacesFr, ...combineFr, ...deterministicFr, ...tanpiFr, ...atelierFr, ...careerFr, ...siteFr, ...craftFr, ...triangleFr, ...literatureFr },
+  en: { ...jarvisEn, ...reviewEn, ...interfacesEn, ...combineEn, ...deterministicEn, ...tanpiEn, ...atelierEn, ...careerEn, ...siteEn, ...craftEn, ...triangleEn, ...literatureEn, ...intakeEn },
+  fr: { ...jarvisFr, ...reviewFr, ...interfacesFr, ...combineFr, ...deterministicFr, ...tanpiFr, ...atelierFr, ...careerFr, ...siteFr, ...craftFr, ...triangleFr, ...literatureFr, ...intakeFr },
 };
 
 const ids = Object.keys(facts) as ProofId[];

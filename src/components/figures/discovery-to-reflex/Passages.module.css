@@ -1,0 +1,126 @@
+.title {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 10px 0 18px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mark {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  overflow: visible;
+}
+
+.fill {
+  fill: var(--ink);
+}
+
+.ring {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.dashed {
+  stroke-dasharray: 2.6 2.4;
+}
+
+.items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item,
+.gap {
+  position: relative;
+  display: grid;
+  grid-template-columns: 62px 26px 1fr;
+  align-items: baseline;
+  padding-bottom: 14px;
+}
+
+/* The thread through the marks; dotted across the months not shown. */
+.item::before,
+.gap::before {
+  content: "";
+  position: absolute;
+  left: calc(62px + 13px);
+  top: 0;
+  bottom: 0;
+  border-left: 1.5px solid var(--faint);
+}
+
+.item:first-child::before {
+  top: 0.7em;
+}
+
+.item:last-child::before {
+  bottom: auto;
+  height: 0.7em;
+}
+
+.gap {
+  display: block;
+  padding: 2px 0 16px calc(62px + 26px);
+  font-size: 14px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.gap::before {
+  border-left-style: dotted;
+  border-left-width: 2px;
+}
+
+.date {
+  font-size: 12.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.dot {
+  position: relative;
+  z-index: 1;
+  justify-self: center;
+  align-self: start;
+  margin-top: 3px;
+  line-height: 0;
+  background: var(--paper-2);
+  border-radius: 50%;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+}
+
+.name {
+  font-size: 16.5px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.note {
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--ink-2);
+}
