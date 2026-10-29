@@ -46,5 +46,12 @@
     "date": "2026-10-29T06:08:38+01:00",
     "durationMs": 1020000,
     "text": "Chapter six is the workshop of 4 June and the night of 10 June. Your prompts give the workshop almost minute by minute, from the 666-byte `AGENTS.md` you made deliberately subtle to the quiz saved at 10:28:05 and the PDF at 11:47:22, after \"I don't have my bank card\".\n\nThe one thing I couldn't write is the room. Nothing you typed after that morning mentions it: how many people came, what they found, who answered \"There's GraphQL?!\". The chapter says so plainly, and it's the first question for this chapter.\n\nI placed the founding idea of your system here, on 10 June at 22:52, rather than in the next chapter, so that the workshop and the system sit side by side. One is about keeping your thinking while delegating; the other is about delegating the load and not the thinking. The chapter closes on your line of 11 June: \"Why consume tokens if we can write a predictable script?\""
+  },
+  {
+    "id": "t8",
+    "who": "agent",
+    "date": "2026-10-29T06:10:28+01:00",
+    "durationMs": 960000,
+    "text": "Chapter seven gives the book its title. I kept both versions of your posture because the record has both: \"I'm an engineer, not a coder\" on 24 August, and on 25 August your own rejection of it as too negative, then the positive sentence that stayed. The chapter ends by saying the first is how you said it and the second is what you do.\n\nI left out what the posture document was being written for that evening. Your brief says the book stays clear of anything to do with job hunting, and the scene works without it: the file is described as yours, written to say how you work.\n\nThe middle of the chapter is the clearest pattern in your summer: a rule said once in a chat, twice in a file, a third time turned into a mechanism. I show it with the four prompts about pull requests and branches, 22 June to 8 July, rather than explaining it."
   }
 ]

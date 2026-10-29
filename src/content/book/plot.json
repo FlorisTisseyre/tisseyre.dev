@@ -119,6 +119,34 @@
       "text": "At 22:52, the question the whole system will answer.",
       "chapter": "06-augmented-or-alienated",
       "intensity": 3
+    },
+    {
+      "date": "2026-06-12",
+      "title": "Very disappointing",
+      "text": "7,700 tokens against 7,400, until the measurement itself turns out to be wrong.",
+      "chapter": "07-engineer-not-coder",
+      "intensity": 1
+    },
+    {
+      "date": "2026-06-25",
+      "title": "You commit on main, I push",
+      "text": "A rule said three times becomes a mechanism the agent can't get around.",
+      "chapter": "07-engineer-not-coder",
+      "intensity": 2
+    },
+    {
+      "date": "2026-08-12",
+      "title": "Roll back everything",
+      "text": "A partner integration restarted one step at a time, together.",
+      "chapter": "07-engineer-not-coder",
+      "intensity": 2
+    },
+    {
+      "date": "2026-08-24",
+      "title": "Engineer, not coder",
+      "text": "The posture, then rewritten in the positive the next day.",
+      "chapter": "07-engineer-not-coder",
+      "intensity": 3
     }
   ]
 }
