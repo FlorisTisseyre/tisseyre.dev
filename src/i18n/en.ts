@@ -208,6 +208,7 @@ export const en = {
       title: "What I hold to, *working with agents.*",
       aside: "Lines I typed to my agents in 2026, translated from French, and what each one changed in how I work.",
       toAgent: "to an agent",
+      quoted: "“{quote}”",
       items: {
         learning: {
           quote: "Building is nearly free now. Learning is what costs.",
