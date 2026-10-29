@@ -77,7 +77,7 @@ export const en = {
     meta: "Not found",
     code: "404",
     title: "No receipt *for this one.*",
-    text: "This page doesn't exist, or isn't public yet.",
+    text: "This page doesn’t exist, or it isn’t public yet.",
     back: "Back to the start",
     cv: "Read the CV",
   },
