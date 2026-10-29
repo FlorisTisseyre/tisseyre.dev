@@ -245,6 +245,41 @@
       "text": "199 messages, 1,250 accepted versions, every one undoable.",
       "chapter": "10-she-steers",
       "intensity": 2
+    },
+    {
+      "date": "2026-10-18",
+      "title": "The world has changed",
+      "text": "Spaces, and one name for the system: Jarvis.",
+      "chapter": "11-the-judge-after-the-judge",
+      "intensity": 2
+    },
+    {
+      "date": "2026-10-21",
+      "title": "Wake only on a fact",
+      "text": "2,686 checks in a week, 2,143 closed without a model.",
+      "chapter": "11-the-judge-after-the-judge",
+      "intensity": 2
+    },
+    {
+      "date": "2026-10-25",
+      "title": "The judge after the judge",
+      "text": "Everything verifiable is demanded from the agent; only choices reach me.",
+      "chapter": "11-the-judge-after-the-judge",
+      "intensity": 3
+    },
+    {
+      "date": "2026-10-26",
+      "title": "The PIN",
+      "text": "A proof request catches a leak in the logs that the diff did not show.",
+      "chapter": "11-the-judge-after-the-judge",
+      "intensity": 3
+    },
+    {
+      "date": "2026-10-28",
+      "title": "255 ms, then 2",
+      "text": "My own tooling was saturating the laptop's launch queue.",
+      "chapter": "11-the-judge-after-the-judge",
+      "intensity": 2
     }
   ]
 }

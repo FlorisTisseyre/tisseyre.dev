@@ -51,6 +51,10 @@
       {
         "chapter": "10-she-steers",
         "text": "builds a studio for the wrong writer, then for the right one, in a day"
+      },
+      {
+        "chapter": "11-the-judge-after-the-judge",
+        "text": "only judges what the judge can't prove, refuses to capitulate, and finds his own tools were the slowness"
       }
     ],
     "links": [
@@ -124,6 +128,10 @@
       {
         "chapter": "10-she-steers",
         "text": "admits it rebuilt a worse git, then writes in the book only what she accepts"
+      },
+      {
+        "chapter": "11-the-judge-after-the-judge",
+        "text": "wakes only on a fact, and catches a leak the diff hid"
       }
     ]
   },
@@ -240,6 +248,10 @@
       {
         "chapter": "09-the-bottleneck-is-me",
         "text": "is built in five hours, calibrated against my own blind ratings"
+      },
+      {
+        "chapter": "11-the-judge-after-the-judge",
+        "text": "harasses agents for proof until only choices are left for me"
       }
     ]
   },
@@ -270,6 +282,10 @@
       {
         "chapter": "09-the-bottleneck-is-me",
         "text": "is born as a repository because \"it's a bit of a mess\""
+      },
+      {
+        "chapter": "11-the-judge-after-the-judge",
+        "text": "gets its name, a deterministic gate, and one purpose: the mental load"
       }
     ]
   }
