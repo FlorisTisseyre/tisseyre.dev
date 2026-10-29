@@ -9,6 +9,8 @@ const plural = (lang: Lang) => (n: number, one: string, many = `${one}s`) =>
   `${n.toLocaleString(lang === "fr" ? "fr-FR" : "en-US")} ${(lang === "fr" ? n < 2 : n === 1) ? one : many}`;
 const pe = plural("en");
 const pf = plural("fr");
+/** « title », or “title” when the title already holds guillemets (French quotes inside quotes). */
+const q = (title: string) => (title.includes("«") ? `“${title}”` : `« ${title} »`);
 
 const en = {
   locale: "en-US",
@@ -315,7 +317,7 @@ const fr: Strings = {
   goBackEffect: (chapters: number, changes: number) =>
     `${chapters > 1 ? `${chapters} chapitres reviennent à leur` : "1 chapitre revient à son"} texte d’avant (${pf(changes, "modification")}). Les changements plus récents sont gardés. Tout se passe ici, dans votre navigateur.`,
   keep: "Garder",
-  goesBackOn: (title: string) => `Revient sur « ${title} ».`,
+  goesBackOn: (title: string) => `Revient sur ${q(title)}.`,
   madeInConversation: "Fait dans la conversation",
   seeExchange: "voir l’échange",
   chaptersTouched: "Chapitres touchés",
@@ -367,12 +369,12 @@ const fr: Strings = {
   chaptersChanged: (n: number) => pf(n, "chapitre modifié", "chapitres modifiés"),
   acceptedByYou: "acceptée par vous",
   undone: "Changement annulé",
-  quoted: (title: string) => `« ${title} »`,
-  ctxReview: (title: string) => `les modifications de « ${title} »`,
-  ctxScene: (scene: string) => `, scène « ${scene} »`,
+  quoted: (title: string) => `${q(title)}`,
+  ctxReview: (title: string) => `les modifications de ${q(title)}`,
+  ctxScene: (scene: string) => `, scène ${q(scene)}`,
   ctxSheet: (name: string) => `la fiche de ${name}`,
-  ctxPlot: (title: string) => `l’intrigue de « ${title} »`,
-  ctxVersion: (title: string) => `la version « ${title} »`,
+  ctxPlot: (title: string) => `l’intrigue de ${q(title)}`,
+  ctxVersion: (title: string) => `la version ${q(title)}`,
   echo: (agent: string, deep: boolean, context: string) =>
     `Ceci est un replay : dans la vitrine, l’agent n’est pas branché. Dans le vrai atelier, ${agent} ${deep ? "prendrait le temps de réfléchir, puis " : ""}répondrait ici, en sachant que vous regardez ${context}, et chaque changement du livre apparaîtrait dans les pages, à accepter ou à refuser.`,
   tabReview: "À relire",
@@ -396,7 +398,7 @@ const fr: Strings = {
   you: "Vous",
   acceptedVersion: (n: number, agent: string, edited: boolean) =>
     `${n > 1 ? `${n} modifications acceptées, proposées` : "Une modification acceptée, proposée"} par ${agent}${edited ? ", réécrite avant d’être acceptée" : ""} : `,
-  revertTitle: (title: string) => `Annuler « ${title} »`,
+  revertTitle: (title: string) => `Annuler ${q(title)}`,
 
   findCharacter: "Chercher un personnage",
   noOne: "Personne de ce nom.",

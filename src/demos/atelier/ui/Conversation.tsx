@@ -93,7 +93,16 @@ function AgentTurn({ t, words, flash }: { t: Turn; words?: number; flash: boolea
           {accepted || refused ? <span className="text-xs text-(--faint)"> · {[accepted ? tr.acceptedN(accepted) : "", refused ? tr.rejectedN(refused) : ""].filter(Boolean).join(", ")}</span> : null}
         </div>
       ) : null}
-      {!typing
+      {!typing && made.length > 3 ? (
+        // One turn that made many versions (a chapter each, e.g. a translation): one card, not a column of them.
+        <div className="mt-2.5 rounded-lg border border-(--line) px-3 py-2">
+          <button type="button" onClick={() => s.openVersion(made[0].id)} className="text-[13px] font-medium text-(--accent) hover:underline">
+            {made.every((v) => v.files.every((f) => !f.before)) ? tr.chaptersWritten(made.reduce((n, v) => n + v.files.length, 0)) : tr.chaptersChanged(new Set(made.flatMap((v) => v.files.map((f) => f.chapter))).size)}
+          </button>
+          <span className="text-xs text-(--faint)"> · {tr.versionCount(made.length)}</span>
+        </div>
+      ) : null}
+      {!typing && made.length <= 3
         ? made.map((v) => {
             const c = counts.get(v.id) ?? {};
             const n = Object.values(c).reduce((a, b) => a + b, 0);
