@@ -1,0 +1,96 @@
+export const metadata = {
+  title: "Un atelier d’écriture construit pour une romancière et un livre",
+  summary:
+    "Une autrice non technique révise son roman en parlant à un agent ; chaque modification s’affiche dans la page, à accepter, refuser ou annuler. En 11 jours, 191 de ses messages sont devenus 1 250 versions du manuscrit. Le livre vit hors de l’application, donc l’application peut être jetée.",
+  date: "2026-10-29",
+  kicker: "Étude de cas · Atelier d’écriture",
+  length: "6 min",
+  demo: "/demos/atelier",
+  clearance: ["user-consent"],
+};
+
+<Lead>Ce n’est pas un produit. C’est une interface pour une personne et une tâche : une romancière qui révise son livre en deux tomes avec une IA. Je l’ai construite en quelques jours, je me suis trompé sur la première version, et je l’ai corrigée le jour même en regardant comment elle travaille vraiment. Le manuscrit vit hors de l’application, dans de simples fichiers texte sous git. L’application peut disparaître demain sans perdre un mot.</Lead>
+
+## Le besoin
+
+L’autrice révisait déjà son roman en parlant à ChatGPT, et ça marchait. Deux manques, écrits dans le brief <Receipt id="atelier-brief" /> :
+
+1. le chat régénérait tout le livre à chaque échange ;
+2. elle ne voyait pas ce qui avait changé.
+
+Les outils d’écriture génériques résolvent un autre problème : un manuscrit qu’on tape soi-même. Elle ne tape pas son texte. Elle en discute, et laisse l’IA réécrire. La règle du projet tenait en une ligne : on n’est pas en train d’écrire le nouveau NovelCrafter. Garder la conversation qu’elle aime déjà, et rendre chaque modification visible, relisible et réversible.
+
+## L’approche
+
+### Une première intuition, puis la correction
+
+Ma première intuition, la version qui tournait le 18 octobre, était un outil de relecture classique : une base de données, des fiches de scène, des passes de relecture structurées pour la structure, la continuité et le style. Le jour même, j’ai réécrit le brief autour de la conversation <Receipt id="atelier-pivot" />. Les passes de relecture sont parties. La conversation est devenue le centre.
+
+Se tromper n’a presque rien coûté. Persister aurait coûté le projet. La réalisation ne coûte presque plus rien ; c’est l’apprentissage qui coûte, et ici il est venu de ce que je la voyais faire, pas de ce que j’avais imaginé. Cette première version a été archivée quatre jours plus tard <Receipt id="atelier-v1-archived" />.
+
+### Reprendre le modèle qui résout déjà « qu’est-ce qui a changé ? »
+
+Le manque ne portait pas sur la génération de prose. N’importe quel modèle sait faire. Le manque, c’était la confiance : voir chaque modification, trancher, revenir à avant. Les ingénieurs logiciels ont résolu ce problème il y a des décennies, avec les diffs, la revue et le revert. L’atelier ressemble donc à un IDE pendant qu’un agent travaille, en trois colonnes :
+
+- la table des matières à gauche ;
+- le livre au milieu, en pages de 14 × 21 cm ;
+- la conversation à droite.
+
+Quand l’agent écrit, le chapitre s’ouvre tout seul et le diff apparaît dans la page au fur et à mesure : l’avant barré, l’après surligné.
+
+<Figure src="/images/cases/atelier/01-change-to-review.webp" alt="L’atelier en trois colonnes : la table des matières, une page de chapitre avec une modification proposée surlignée, et la conversation avec l’agent" caption="Elle demande dans la conversation (à droite). L’agent modifie le chapitre, et la modification s’affiche dans la page (au milieu) avant que quoi que ce soit ne soit gardé : accepter, refuser ou retoucher, une touche chacun. Livre de démo synthétique." />
+
+### Changer de moteur quand la réalité le demande
+
+Le 19 octobre, le quota de ChatGPT Plus s’est épuisé juste après la première vraie réécriture. L’agent est passé à Claude via l’Agent SDK, sur un abonnement plutôt qu’une clé d’API. Ses permissions sont étroites : outils de fichiers seulement, pas de shell, pas de web, écritures limitées au livre <Receipt id="atelier-engine" />.
+
+## Comment ça marche
+
+- **Rien n’entre dans le livre sans elle.** À la fin d’un tour, chaque groupe de paragraphes réécrits devient une modification à trier. Une modification acceptée devient un commit git sur le dépôt du livre, avec son message à elle pour titre. Au tour suivant, l’agent repart de son brouillon et apprend ce qu’elle a refusé <Receipt id="atelier-mechanics" />.
+- **Annuler, c’est un `git revert`.** L’historique liste chaque modification avec son diff et un bouton « Revenir avant ». Un conflit avec une modification plus récente est montré, jamais résolu en silence <Receipt id="atelier-build" />.
+- **L’agent voit ce qu’elle voit.** L’atelier dit à l’agent quel chapitre, quelle scène ou quelle fiche de personnage est à l’écran : « ce passage » veut dire quelque chose.
+- **La mémoire du livre est tenue par l’agent et vérifiée par le code.** Résumés de chapitres, fiches de personnages, intrigue et relations vivent en Markdown à côté des chapitres. Les citations doivent être exactes. La présence d’un personnage est calculée à partir de marqueurs de scène invisibles, sans IA. Une note plus ancienne que la dernière modification de son chapitre est signalée « à revoir », d’après les dates git.
+- **Le tome I est verrouillé.** L’agent peut le lire et le citer pour rester cohérent, pas le modifier, sauf si elle ouvre le verrou le temps d’un message.
+- **L’écran est le livre imprimé.** Les pages à l’écran correspondent au PDF, et un script le vérifie.
+
+<Figure src="/images/cases/atelier/02-history-revert.webp" alt="La vue de l’historique : une modification acceptée, son diff dans la page et un bouton Revenir avant" caption="L’historique : chaque modification acceptée, son diff dans la page, et « Revenir avant ». Annuler est un git revert : rien ne se perd, rien ne se fait en silence." />
+
+<Figure src="/images/cases/atelier/03-character.webp" alt="Une fiche de personnage avec ses relations, un signal à revoir et un graphique de présence par chapitre" caption="Une fiche de personnage écrite par l’agent. Le graphique de présence, en bas, est calculé à partir des marqueurs de scène, pas par l’IA. « À revoir » veut dire qu’un chapitre couvert par la fiche a changé depuis." />
+
+## Le résultat
+
+<Receipt id="atelier-usage">En 11 jours, 191 messages de l’autrice sont devenus 1 250 versions du manuscrit</Receipt>, chacune un commit sur le dépôt du livre. Le jour le plus chargé, le 21 octobre, il y en a eu 568 <Receipt id="atelier-peak" />.
+
+Seules 2 sessions ont été tapées directement dans les pages. Ce chiffre est le vrai verdict sur ma première version : elle travaille par la conversation, et l’atelier a eu raison de se construire autour.
+
+## Construit au fil du besoin
+
+L’atelier, c’est 86 commits en 11 jours, environ 14 000 lignes de TypeScript et 32 fichiers de tests <Receipt id="atelier-build" />. Chaque fonctionnalité répond à quelque chose qui s’est passé dans une session <Receipt id="atelier-log" /> :
+
+| Date | Observé | Changement |
+|---|---|---|
+| 19 oct. | Quota épuisé après une réécriture | Claude via l’Agent SDK |
+| 20 oct. | Elle travaille l’histoire, pas seulement le texte | Pages des personnages, de l’intrigue et des relations |
+| 21 oct. | De longues sessions sur tout un roman | Compaction du contexte entre les tours au-delà de 300 k tokens |
+| 25 oct. | Le tome II arrive en PDF | Deux tomes, le tome I verrouillé |
+| 27 oct. | Une modification impossible à situer dans le texte | Modifications ancrées par position ; une modification impossible à placer est montrée en clair |
+| 28 oct. | Le portable s’est mis en veille au milieu d’un message | Brouillon gardé à chaque frappe, bandeau « connexion perdue » |
+
+Aucune n’était sur une feuille de route. Chacune vient de ce que je l’ai vue faire, parfois dans l’heure : le 21 octobre, la question arrive à 21 h 21, le correctif tourne à 21 h 46.
+
+## Ce qui est temporaire, et ce qui ne l’est pas
+
+- **Jetable : l’application.** Elle connaît un livre, une utilisatrice, un réseau domestique. Sa première version a vécu quatre jours.
+- **Durable : le livre.** Un fichier Markdown par chapitre, la bible du livre, les illustrations et les notes, le tout dans son propre dépôt git, lisible sans l’application. Chaque modification acceptée est un commit dont le message porte l’intention de l’autrice.
+- **Des rôles séparés.** Claude modifie le texte dans l’atelier. Les changements du logiciel lui-même se font dans des sessions d’agents de code à part.
+
+L’interface sert une personne réelle, et elle peut être jetée. C’est le document qui doit durer. J’ai écrit sur cette idée à part, dans [Les interfaces temporaires](/writing/temporary-interfaces).
+
+## Les limites, sans détour
+
+- Changer l’interface passe encore par moi et par un agent de code. Demander un changement d’interface depuis l’interface elle-même est une direction, pas une fonctionnalité.
+- Elle tourne sur un portable, sur le réseau de la maison. Pas d’hébergement, pas d’autres utilisateurs.
+- Elle dépend des quotas d’abonnement, et le dit quand l’un est atteint au lieu de basculer sur des appels d’API payants.
+- Les chiffres ici sont des comptes de commits. Ils ne mesurent aucun gain de vitesse ou de qualité d’écriture. C’est elle qui en juge.
+
+[Entrer dans la démo →](/demos/atelier)

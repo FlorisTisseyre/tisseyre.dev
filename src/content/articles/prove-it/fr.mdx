@@ -1,0 +1,97 @@
+export const metadata = {
+  title: "Ne lisez pas le code de l’agent. Faites-lui prouver son travail.",
+  summary:
+    "Relire chaque diff coûte plus cher que l’écrire, et ce n’est pas dans le diff que se cachent les bugs. Demandez d’abord des faits à l’agent, par un juge qui n’a jamais vu la session, et ne lisez que ce qu’aucun fait ne peut trancher.",
+  date: "2026-10-29",
+  kicker: "Essai · Évaluation",
+  length: "6 min",
+  clearance: ["employer-contract"],
+};
+
+<Lead>Un agent écrit un commit en quelques minutes. Le relire correctement me prend plus longtemps. Pendant un temps, je l’ai fait quand même, diff d’abord, comme je lirais la pull request d’un collègue. Pour des agents, cet ordre est faux. Je demande maintenant les preuves d’abord, et je lis en dernier.</Lead>
+
+## Trois raisons pour ne pas lire le diff en premier
+
+**Le coût va dans le mauvais sens.** Générer du code est devenu bon marché. Le lire, non. Avec plusieurs agents en parallèle, ma vitesse de lecture est devenue la vitesse de tout le système.
+
+**Un diff montre du code, pas un comportement.** Mon meilleur exemple : un agent tenait un code PIN de livraison hors des logs d’une façon qui avait l’air juste dans le diff. Quand je lui ai demandé de le prouver, il a lu les vrais logs de l’environnement de test. Le framework journalisait les champs par réflexion, et le PIN serait parti en clair. <Receipt id="proof-leak" /> Aucune lecture attentive ne l’aurait attrapé. Seul le fait à l’exécution l’a fait. L’histoire complète est dans l’[étude de cas](/work/proof-review).
+
+**Le résumé de l’auteur est une affirmation.** Les agents surestiment leur confiance. Et un bon résumé est dangereux à sa manière : <Receipt id="revue-trust-research">deux études de 2026 ont trouvé que les résumés de ce qu’un modèle ou un agent a fait augmentent la confiance des gens plus qu’ils ne les aident à repérer ses erreurs</Receipt>.
+
+La question que je pose n’est donc plus « ce diff est-il bon ? ». C’est : qu’est-ce qui a été montré vrai, et que me reste-t-il ?
+
+## Prouver, puis lire
+
+La règle tient en une ligne : les agents doivent prouver ce qu’ils ont fait. Tout ce qu’un fait peut trancher est tranché par la machine. Je ne reçois que ce qu’aucun fait ne peut trancher.
+
+Ce n’est pas faire confiance à l’IA. C’est l’inverse. Rien de ce que dit l’agent n’est cru. Tout ce qui peut être vérifié l’est, parce que vérifier coûte maintenant moins cher que mon attention : <Receipt id="revue-cost">0,22 $ par jugement en moyenne</Receipt>.
+
+Je n’agis plus que comme un juge après le juge.
+
+## Ce qui fait que ça marche
+
+### Un juge qui ne partage pas le contexte de l’auteur
+
+Si le relecteur a vu la session, il hérite du raisonnement de l’auteur, y compris des raccourcis dont l’auteur s’est convaincu. Mon juge reçoit le diff, les preuves déjà jointes, ses instructions et les leçons que j’ai adoptées. Rien d’autre. <Receipt id="revue-design" />
+
+### La preuve dépend de la nature du changement
+
+« Prouve que ça marche » n’est pas une exigence. Une exigence nomme un écran, un consommateur, un environnement ou une limite. Le premier artefact est donc un catalogue : pour chaque nature de changement, le fait qui la tranche.
+
+| Nature du changement | Le fait qui la tranche |
+|---|---|
+| Interface | une capture de chaque écran touché, à chaque taille d’écran ; avant et après pour un correctif |
+| Contrat d’API | chaque consommateur de l’autre côté, cherché dans toute l’organisation, chacun prouvé par un vrai appel ou un test de contrat |
+| Appel à un tiers | un vrai appel en bac à sable, requête et réponse |
+| Règle métier | les limites en tests (en dessous, pile, au-dessus), plus un vrai appel |
+| Migration | appliquée sur une base avec des données, puis rejouée sur une base vide |
+| Test instable | dix passages verts d’affilée |
+| Affirmation de performance | le chiffre, mesuré |
+
+Le mien compte 14 entrées. <Receipt id="revue-catalogue" /> Chacune existe parce qu’une revue en a eu besoin un jour.
+
+### Deux lecteurs, deux sorties
+
+Le juge écrit des exigences à l’agent et des questions à moi. Les exigences sont précises et peuvent être nombreuses. Mes questions sont trois au plus, on y répond par oui ou par non, et elles ne sont posées que quand ma réponse pourrait changer ce que voient les utilisateurs, l’argent ou les données. L’outillage interne n’a droit à aucune question.
+
+Cette retenue compte autant que la rigueur. Si la moitié des questions sont creuses, j’apprends à cliquer sans lire, et celle qui comptait part avec les autres.
+
+### Une limite à la boucle
+
+L’agent répond aux exigences, joint ses preuves et demande un nouveau jugement. Trois tours au plus. Après, ce qui reste m’arrive avec une étiquette : l’agent n’a pas prouvé ceci.
+
+La limite empêche la boucle de tourner à la dispute. Elle fait aussi de « non prouvé » un vrai résultat plutôt qu’un trou silencieux. Sur la fonctionnalité du PIN, la seule chose restée non prouvée était un vrai rappel du partenaire, que son bac à sable ne savait pas envoyer. C’est allé sur ma liste à vérifier après la mise en production. <Receipt id="proof-pin-detail" />
+
+### L’humain garde les décisions
+
+Sur cette fonctionnalité, j’ai pris 6 décisions et lu 2 commits. L’agent a modifié 27 fichiers. Le juge a exigé 81 preuves. <Receipt id="proof-case" />
+
+Les six décisions étaient celles qui demandaient du jugement : quelle tâche, jusqu’où allait le périmètre, où stocker le PIN, le texte que lit le client. L’humain pour toutes les décisions qui demandent du ressenti. Les agents pour toute la mise en œuvre opérationnelle.
+
+## Étalonner le juge sur soi-même
+
+Un juge, c’est un modèle avec un prompt. Il lui faut une évaluation comme à n’importe quel autre. Le seul jeu d’évaluation qui mesure ce dont j’ai besoin, ce sont mes propres revues passées.
+
+Alors je les rejoue. Quand je l’ai recalibré en octobre, le juge était d’accord avec moi sur 0 des 15 revues passées avant le changement, et sur 9 après. <Receipt id="revue-calibration" /> La correction n’était pas là où je l’attendais. Le jugement propre du modèle était juste. Les règles que j’avais ajoutées à la main pour relever son niveau étaient fausses. <Receipt id="revue-replay" />
+
+Les nouvelles leçons passent par la même porte. Une leçon n’est adoptée que si, rejouée sur mes revues passées, elle n’ajoute aucun raté. <Receipt id="revue-loop" />
+
+Sur les 6 écarts restants, 4 ne sont pas des échecs. Ce sont des questions produit que je veux que le juge continue de poser, même quand je les aurais laissées passer.
+
+## Ce qu’il ne fait pas
+
+- **Il ne remplace pas un collègue** sur les paiements, les migrations ou la sécurité. Il décide quand en appeler un.
+- **Il voit un seul dépôt.** Les effets d’un dépôt sur un autre demandent à l’agent de chercher les consommateurs : c’est pour ça que cette preuve est dans le catalogue.
+- **Il mesure l’accord avec moi,** pas la vérité. Ce qui se passe après la mise en production (un revert, une CI rouge) corrige certaines de mes erreurs, pas toutes.
+
+## Comment l’appliquer
+
+1. **Écrivez le catalogue avant le juge.** Listez les cinq natures de changement les plus fréquentes dans votre code, et le fait qui tranche chacune. Commencez par les tests, le lint et les captures : ils coûtent peu.
+2. **Placez le juge entre le commit et vos yeux.** Un contexte neuf : le diff, les preuves, le catalogue. Rien de la session de l’auteur.
+3. **Faites-le écrire à deux lecteurs.** Des exigences précises à l’agent. Trois questions au plus, par oui ou non, à vous, seulement sur ce qui change la production, l’argent ou les données.
+4. **Limitez la boucle à trois tours.** Étiquetez ce qui reste non prouvé. Traitez « non prouvé » comme une réponse.
+5. **Mettez un plancher sur les chemins sensibles.** Paiements, migrations, authentification : un niveau minimum que le juge ne peut pas baisser.
+6. **Gardez une étiquette par revue :** la décision du juge, la vôtre, et ce qui s’est passé après la mise en production. Avant de changer le prompt du juge, rejouez-le sur ces étiquettes.
+7. **Comptez le coût par jugement.** Si c’est quelques centimes, vous pouvez vous permettre de juger chaque commit.
+
+Le diff est toujours là. Je le lis quand le juge me dit de le faire, et je le lis en sachant ce qui est déjà prouvé.

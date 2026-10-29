@@ -1,0 +1,125 @@
+export const metadata = {
+  title: "Un juge qui fait prouver leur travail à mes agents",
+  summary:
+    "Chaque commit de mes agents part chez un second modèle qui n’a jamais vu la session. C’est à l’agent qu’il demande des faits, pas à moi. Sur une fonctionnalité, il a exigé 81 preuves et attrapé une fuite que le diff ne montrait pas.",
+  date: "2026-10-29",
+  kicker: "Étude de cas · Évaluation",
+  length: "7 min",
+  clearance: ["employer-contract"],
+};
+
+<Lead>Je fais tourner plusieurs agents de code en parallèle. Relire chaque diff qu’ils écrivent me coûte plus cher qu’il ne leur a coûté de l’écrire. Alors j’ai arrêté de lire en premier. Chaque commit d’agent part désormais chez un juge indépendant, qui demande des preuves à l’agent. Je ne vois le commit qu’une fois les preuves jointes, avec un niveau d’attention et au plus trois questions fermées.</Lead>
+
+## Le besoin
+
+Début octobre, mes agents écrivaient du code plus vite que je ne pouvais le relire. J’étais devenu le goulot de mon propre système. La réponse habituelle, lire le diff, avait deux défauts.
+
+- **Elle ne passe pas à l’échelle.** Générer un commit ne coûte presque plus rien. En lire un, si. Chaque agent ajouté allongeait la file.
+- **Elle lit la mauvaise chose.** Un diff montre du code. Il ne montre pas ce que fait ce code : les vrais logs, la vraie réponse d’un partenaire, un consommateur dans un autre dépôt.
+
+Demander à l’agent n’aidait pas non plus. Un agent est assez mauvais pour s’auto-évaluer : son résumé est une affirmation, pas une preuve. Les instructions du juge s’ouvrent aujourd’hui sur cette phrase : « Les agents de code surestiment leur confiance ; leurs déclarations sont des affirmations, pas des preuves. » <Receipt id="revue-design" />
+
+## Ce qui existe, et ce qui reste ouvert
+
+| Approche | Ce qu’elle apporte | Ce qu’elle laisse ouvert |
+|---|---|---|
+| Un humain lit le diff | le jugement | le coût grandit à chaque ligne ; aveugle à l’exécution |
+| Le résumé de l’agent lui-même | la vitesse | augmente la confiance plus qu’il ne trouve d’erreurs |
+| Des modèles correcteurs dans les evals | l’échelle | hors ligne, tâches figées, pas mes commits |
+
+J’ai lu dans son code comment le meilleur IDE d’agents open source traite la question. Dans Orca, la confiance vient des modes de permission, d’une revue humaine ligne à ligne du diff dont les notes repartent à l’agent, et des checks de PR hébergés. Pas de relecteur modèle, pas d’exigence de preuve, pas de verrou avant le push. <Receipt id="revue-orca" />
+
+La recherche dit pourquoi les résumés seuls sont un piège : <Receipt id="revue-trust-research">deux études de 2026 ont trouvé que les résumés de ce qu’a fait un modèle ou un agent augmentent la confiance plus qu’ils n’aident à repérer ses erreurs</Receipt>.
+
+Le trou, pour mon travail quotidien : personne ne demande à l’auteur les preuves qu’un diff ne peut pas contenir. Personne ne sépare ce qu’un fait peut trancher de ce que seul le responsable peut décider. Et personne ne calibre le relecteur sur la seule personne qu’il sert.
+
+## L’approche
+
+### Un juge indépendant
+
+Pour chaque commit d’agent dans mes dépôts, un Sonnet sans le contexte de la session reçoit le diff, les preuves déjà jointes, ses instructions et les leçons que j’ai adoptées. Il n’a pas écrit le code et ne lui doit rien.
+
+### Deux lecteurs
+
+Le juge écrit à deux personnes.
+
+- **À l’agent : des exigences.** Tout ce qu’un fait peut trancher. Un test manquant, une capture manquante, une question dont la réponse est un fait (« le front lit-il encore ce champ ? »).
+- **À moi : des questions.** Trois au plus, fermées, en mots simples, et seulement quand ma réponse pourrait changer ce que les utilisateurs voient en production, l’argent ou les données. La plupart des commits n’en ont aucune.
+
+Une question vide m’apprend à ignorer le juge. Ses instructions le disent : « Gaspillez son attention, et le système échoue aussi sûrement qu’en ratant un risque. »
+
+### Des preuves selon la nature du changement
+
+« Prouve que ça marche » n’est pas une exigence. Une exigence nomme l’écran, le consommateur, l’environnement, la limite. Le catalogue compte 14 sortes de preuves. <Receipt id="revue-catalogue" /> Quelques-unes :
+
+| Changement | Preuve que l’agent doit apporter |
+|---|---|
+| Interface visible | une capture de chaque écran touché, à chaque taille d’écran, avant et après pour un correctif |
+| API backend | chaque consommateur de l’autre côté, cherché dans toute l’organisation, prouvé par un vrai appel ou un test de contrat |
+| Appel à un tiers | un vrai appel en bac à sable, requête et réponse |
+| Règle métier | les cas limites en tests (en dessous, pile, au-dessus), plus un vrai appel |
+| Migration | appliquée sur une base avec des données, rejouée sur une base vide |
+| Correctif d’un test instable | dix exécutions vertes d’affilée |
+
+### Trois tours, puis la vérité
+
+L’agent joint ses preuves et demande un nouveau jugement. Trois tours au plus. Ce qui reste non prouvé m’arrive marqué comme tel, à un niveau d’au moins « survol ».
+
+### Des niveaux d’attention, et un verrou
+
+Quatre niveaux : rien à voir, survol, lecture attentive, revue par un collègue. Paiements, migrations, authentification et sécurité valent au moins une lecture attentive, quoi qu’en pense le juge ; il demande lui-même un collègue quand il le faut. <Receipt id="revue-design" />
+
+Un agent ne pousse jamais. Le push se fait sur mon clic, et seulement une fois relus tous les commits d’agent plus anciens du même dépôt. <Receipt id="revue-push-gate" />
+
+Là où une règle suffit, aucun modèle ne tourne. Un commit qui ne fait que monter des dépendances dans la même version majeure, sans paquet de paiement ni d’accès, passe en « rien à voir » sans appel de modèle. <Receipt id="revue-deps" />
+
+### Il apprend de mes revues
+
+Chaque verdict devient une étiquette : l’avis du juge, ma décision, mon clic, puis ce qui s’est passé après le push. Un revert, un correctif qui réécrit les mêmes lignes dans les sept jours, ou une CI rouge marquent l’issue comme mauvaise. Une fois par semaine, un modèle propose au plus trois leçons. Chacune est rejouée sur mes revues passées et n’est proposée que si elle n’ajoute aucun raté. Je l’adopte, ou non.
+
+La confiance se compte par dépôt. Après vingt « rien à voir » sans raté et avec une issue connue, le board propose de pousser sans moi les commits de ce dépôt. Rien ne s’active tout seul. <Receipt id="revue-loop" />
+
+## Le résultat
+
+- **210 commits d’agent jugés** depuis le 6 octobre, sur 19 dépôts. <Receipt id="revue-judged" />
+- **0,22 $ par jugement** en moyenne, 0,75 $ au 90e centile. <Receipt id="revue-cost" />
+- **Calibrage.** Le 25 octobre, j’ai rejoué le juge sur 15 de mes revues passées. L’accord est passé de 0 à 9 sur 15. Sur les 6 écarts restants, 4 sont des questions produit que je veux qu’il continue de poser. <Receipt id="revue-calibration" /> La surprise, c’était où se logeait l’erreur : le niveau donné par le modèle était juste. Mes règles écrites à la main qui le relevaient étaient fausses, et je les ai retirées. Les 23 rejeux ont coûté 1,56 $. <Receipt id="revue-replay" />
+- **Une leçon a un prix, et le rejeu le montre.** La seule leçon adoptée à ce jour a supprimé l’unique raté de son jeu de rejeu, au prix d’un avis trop prudent de plus. <Receipt id="revue-lesson" />
+
+### Une fonctionnalité, de bout en bout
+
+Une fonctionnalité de livraison, dans mon travail salarié : quand le livreur du partenaire a besoin d’un code PIN à la remise, le client doit le voir sur la page de sa commande. Deux dépôts, un backend Kotlin et un front React. Une journée.
+
+| Qui | Quoi |
+|---|---|
+| Moi | 6 décisions : la tâche, le périmètre, le stockage, la branche, le libellé, la fusion des commits. 2 commits lus. |
+| L’agent | 27 fichiers, une migration de base de données, un vrai appel au bac à sable du partenaire, le libellé en 7 langues, des captures sur l’environnement de test |
+| Le juge | 81 preuves exigées, 17 côté backend et 64 côté front, en trois tours au plus par commit |
+
+<Receipt id="proof-case" /> <Receipt id="proof-pin-detail" />
+
+Parmi les exigences : la migration rejouée sur une base vide, les consommateurs de l’API cherchés dans toute l’organisation, des captures avec et sans PIN sur mobile et sur ordinateur, et le PIN absent de tous les logs.
+
+Cette dernière a attrapé un bug. L’agent avait sorti le PIN des logs en surchargeant la façon dont l’objet s’affiche. Dans le diff, ça avait l’air juste. Pour le prouver, l’agent a lu les vrais logs de l’environnement de test : le bus de commandes du framework journalise les champs par réflexion et n’appelle jamais cette méthode. Le PIN serait parti en clair. Le correctif marque le champ comme donnée personnelle. Le test envoie une commande à travers le vrai middleware de logs : rouge sans le correctif, avec le PIN en clair ; vert avec, masqué. <Receipt id="proof-leak" />
+
+Aucun relecteur du diff ne l’aurait vu. Moi non plus.
+
+Ce qui est resté non prouvé : un vrai rappel du partenaire avec un PIN. Son bac à sable n’en émet pas. Le juge me l’a transmis comme non prouvé, et c’est parti sur la liste à vérifier après la mise en production.
+
+La session a aussi changé l’outil. J’ai demandé : « pourquoi autant de commits pour un seul sujet ? » Le soir même, c’était une règle : un commit par fonctionnalité et par dépôt, les correctifs fondus dedans. Sept commits backend sont devenus un seul. <Receipt id="proof-one-commit" />
+
+## Limites
+
+<Receipt id="revue-limits" />
+
+- **Un dépôt à la fois.** Le juge ne voit pas comment un autre dépôt consomme une configuration. J’ai vérifié un faux positif exactement de ce genre.
+- **De l’accord, pas de la justesse.** La vérité de référence, ce sont mes clics. Un seul relecteur, 15 revues rejouées, 9 accords.
+- **Un échec encore silencieux.** Au 28 octobre, un jugement qui échoue retombe sur « survol » sans le dire. C’est le prochain sur la liste.
+- **Pas encore de mesure du temps gagné.** Je sais ce que ça coûte par commit. Je n’ai pas mesuré ce que ça me fait gagner.
+- **Un collègue relit toujours les commits dangereux.** Le juge décide quand en appeler un, il ne le remplace pas.
+
+## Ce que ça change
+
+Mon rôle est passé de lire du code à décider, et à juger un résumé déjà prouvé. Je n’agis plus que comme un juge après le juge.
+
+La recette, si vous voulez construire le vôtre : [Ne lisez pas le code de l’agent. Faites-lui prouver son travail.](/writing/prove-it)
