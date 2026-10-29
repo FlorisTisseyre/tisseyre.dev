@@ -8,9 +8,11 @@ summary: Placeholder. Where the story will begin — the first conversations wit
 
 *Placeholder — the real chapter is being written.*
 
-This page holds the place of the opening chapter. It will tell how an engineer who had spent years distrusting shortcuts opened a chat window for the first time, typed a question he already knew the answer to, and waited to see whether the machine would bluff. The chapter will stay close to that moment, because everything after it grows out of the same small test: ask, read, check, and only then believe.
+This page holds the place of the opening chapter. It will tell how an engineer who distrusted shortcuts opened a chat window for the first time, typed a question he already knew the answer to, and waited to see whether the machine would bluff.
 
-The chapter will follow the first weeks: the questions asked to test the tool, the answers that were wrong with great confidence, and the slow realisation that the interesting part was not the answer but the conversation around it.
+The chapter will stay close to that moment. Everything after it grows out of the same small test: ask, read, check, and only then believe.
+
+The chapter will follow the first weeks: the questions asked to test the tool, the answers that were wrong with great confidence, and the slow discovery that the interesting part was not the answer but the conversation around it.
 
 * * *
 
