@@ -27,12 +27,20 @@
       {
         "chapter": "04-six-repos-in-three-days",
         "text": "puts agents in the CI and writes down what \"done\" means"
+      },
+      {
+        "chapter": "05-the-counter",
+        "text": "asks what a fix cost before asking if it worked, then stops insisting and goes to look"
       }
     ],
     "links": [
       {
         "slug": "agents",
         "text": "the models he ships, then works with"
+      },
+      {
+        "slug": "novelist",
+        "text": "his wife, the first person he builds for at home"
       }
     ]
   },
@@ -72,6 +80,33 @@
       {
         "chapter": "04-six-repos-in-three-days",
         "text": "carries one chore through six repositories, then starts working while nobody watches"
+      },
+      {
+        "chapter": "05-the-counter",
+        "text": "loops on the same errors, and is asked to explain line 109"
+      }
+    ]
+  },
+  {
+    "slug": "novelist",
+    "name": "The novelist",
+    "aliases": [
+      "my wife"
+    ],
+    "role": "my wife, a maths teacher in a middle school who also writes novels",
+    "summary": "She teaches maths to teenagers and writes a two-volume novel. She is the first person outside work for whom I build with AI.",
+    "evolution": "From the teacher whose tests I typeset to the author who steers an AI through her own book.",
+    "traits": "Exacting about the numbers in front of her students. Knows what she wants from a sentence.",
+    "links": [
+      {
+        "slug": "narrator",
+        "text": "her husband, who builds her tools"
+      }
+    ],
+    "arc": [
+      {
+        "chapter": "05-the-counter",
+        "text": "needs two versions of one test, of equal difficulty, so nobody copies"
       }
     ]
   }

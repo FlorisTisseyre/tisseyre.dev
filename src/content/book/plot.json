@@ -77,6 +77,27 @@
       "text": "A first written definition of done for an agent: build, tests, coding rules.",
       "chapter": "04-six-repos-in-three-days",
       "intensity": 3
+    },
+    {
+      "date": "2026-03-02",
+      "title": "How much did that cost?",
+      "text": "First day of Claude Code: the first question is the price of a fix.",
+      "chapter": "05-the-counter",
+      "intensity": 3
+    },
+    {
+      "date": "2026-03-02",
+      "title": "Still the same errors",
+      "text": "Three identical complaints in 47 seconds, then: how do I see the report?",
+      "chapter": "05-the-counter",
+      "intensity": 2
+    },
+    {
+      "date": "2026-04-07",
+      "title": "Two versions of one test",
+      "text": "A and B of equal difficulty; the answer key computed from the same variables.",
+      "chapter": "05-the-counter",
+      "intensity": 2
     }
   ]
 }
