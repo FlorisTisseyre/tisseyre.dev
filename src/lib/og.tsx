@@ -38,7 +38,7 @@ type OgInput = {
 // The default receipt, minus what this build holds back (src/lib/clearance.ts).
 const measured = [
   { label: "Commits on Jarvis", value: "801", proof: "jarvis-commits" },
-  { label: "Agent commits judged", value: "229", proof: "revue-judged" },
+  { label: "Agent commits judged", value: "210", proof: "revue-judged" },
   { label: "Proofs on one feature", value: "81", proof: "proof-case" },
   { label: "Commits I read", value: "2", proof: "proof-case" },
 ];

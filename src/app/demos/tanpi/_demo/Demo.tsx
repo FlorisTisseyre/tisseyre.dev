@@ -88,9 +88,9 @@ function steps(): Step[] {
 
 function Welcome({ onTour, onExplore }: { onTour: () => void; onExplore: () => void }) {
   const facts: [string, string][] = [
-    [t("Un tuteur IA qui ne donne pas la réponse", "An AI tutor that won't give the answer"), t("18 cas adverses, 0 fuite", "18 adversarial cases, 0 leaks")],
-    [t("Un correcteur à quatre crans, pas juste/faux", "A four-level grader, not right/wrong"), t("étalonné sur 80 copies, 0 écart de deux crans", "calibrated on 80 answers, 0 off by two levels")],
-    [t("10 957 exercices générés hors ligne", "10,957 exercises generated offline"), t("relus à l'aveugle, ≈ 45 $ pour trois niveaux", "reviewed blind, ≈ $45 for three grade levels")],
+    [t("Un tuteur IA qui ne donne pas la réponse", "An AI tutor that won't give the answer"), t("0 fuite sur ses 18 cas de test", "0 leaks across its 18 test cases")],
+    [t("Un correcteur à quatre crans, pas juste/faux", "A four-level grader, not right/wrong"), t("étalonné sur 80 copies types, 0 écart de deux crans", "calibrated on 80 sample answers, 0 off by two levels")],
+    [t("Des exercices générés hors ligne", "Exercises generated offline"), t("trois niveaux, relus à l'aveugle, pour ≈ 45 $", "three grade levels, blind-reviewed, for ≈ $45")],
   ];
   return (
     <div className="absolute inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#1a1a1f]/50 p-4">
@@ -128,10 +128,10 @@ function Welcome({ onTour, onExplore }: { onTour: () => void; onExplore: () => v
           )}
         </p>
         <div className="flex flex-col gap-3 sm:flex-row">
-          <button type="button" onClick={onTour} className="control font-display inline-flex h-12 flex-1 items-center justify-center bg-[#6b4eff] px-5 text-white pressable">
-            {t("Visite en 2 minutes", "Take the 2-minute tour")}
+          <button type="button" onClick={onTour} className="control font-display inline-flex h-12 flex-1 items-center justify-center bg-[#6b4eff] px-5 whitespace-nowrap text-white pressable">
+            {t("Visite en 2 min", "The 2-minute tour")}
           </button>
-          <button type="button" onClick={onExplore} className="control font-display inline-flex h-12 flex-1 items-center justify-center bg-white px-5 pressable">
+          <button type="button" onClick={onExplore} className="control font-display inline-flex h-12 flex-1 items-center justify-center bg-white px-5 whitespace-nowrap pressable">
             {t("Explorer seul", "Explore on my own")}
           </button>
         </div>

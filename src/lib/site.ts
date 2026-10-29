@@ -53,7 +53,7 @@ export const demos: Demo[] = [
     pitch:
       "Students practise in ten-minute sessions; the teacher sees who is stuck on what. The tutor guides with questions and never gives the answer. Every AI part has an eval harness and a cost ceiling.",
     facts: [
-      { figure: "0", text: "answer leaks under 18 adversarial prompts", proof: "tanpi-tutor" },
+      { figure: "0", text: "answer leaks across the tutor’s 18 test cases", proof: "tanpi-tutor" },
       { figure: "0/40", text: "good answers refused by the calibrated grader", proof: "tanpi-grader" },
       { figure: "≈$45", text: "to generate and blind-review three grade levels", proof: "tanpi-content" },
     ],
@@ -68,8 +68,8 @@ export const demos: Demo[] = [
     pitch:
       "A non-technical author revises her novel by talking to an agent; every change shows in the page, to accept, refuse or undo. Here it holds a book that tells my own AI journey, 2023 to now.",
     facts: [
-      { figure: "199", text: "messages from the author, in 11 days", proof: "atelier-usage" },
-      { figure: "1,250", text: "accepted changes, each one undoable", proof: "atelier-usage" },
+      { figure: "191", text: "messages from the author, in 11 days", proof: "atelier-usage" },
+      { figure: "1,250", text: "versions of the manuscript, each one undoable", proof: "atelier-usage" },
       { figure: "86", text: "commits to build the studio along the need", proof: "atelier-build" },
     ],
   },

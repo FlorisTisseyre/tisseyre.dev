@@ -8,7 +8,7 @@ import { useAtelier } from "./store";
  * The intro. Wording about the real atelier lives here, in one place.
  * REAL_USE quotes the novelist's own usage: it needs her consent before publication (see the report).
  */
-export const REAL_USE = "In her hands, 199 of her messages became 1,250 versions of the manuscript, in 11 days.";
+export const REAL_USE = "In her hands, 191 of her messages became 1,250 versions of the manuscript, in 11 days.";
 
 type Step = { target?: string[]; title: string; body: string; place?: "left" | "right" | "below" | "above" };
 const STEPS: Step[] = [

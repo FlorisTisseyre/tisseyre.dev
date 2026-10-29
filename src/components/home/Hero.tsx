@@ -12,7 +12,7 @@ const tape: TapeBlock[] = [
     lines: [
       { label: "Commits on Jarvis", value: "801", proof: "jarvis-commits" },
       { label: "Claude Code mods", value: "15", proof: "jarvis-mods" },
-      { label: "Agent commits judged", value: "229", proof: "revue-judged" },
+      { label: "Agent commits judged", value: "210", proof: "revue-judged" },
       { label: "Process launch", value: "255 → 2 ms", proof: "exec-storm" },
     ],
   },

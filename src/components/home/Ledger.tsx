@@ -6,7 +6,7 @@ export type Entry = { figure: string; unit?: string; text: string; proof: string
 
 const entries: Entry[] = [
   { figure: "801", text: "commits on Jarvis in six weeks", proof: "jarvis-commits" },
-  { figure: "229", text: "agent commits judged by a model before I read them", proof: "revue-judged" },
+  { figure: "210", text: "agent commits judged by a model before I read them", proof: "revue-judged" },
   { figure: "81", text: "proofs demanded from an agent on a single feature", proof: "proof-case" },
   { figure: "0 → 9", text: "agreement with my verdicts after recalibrating the judge on 15 replays", proof: "revue-calibration" },
   { figure: "$0.22", text: "average cost of one judgment, over 203", proof: "revue-cost" },

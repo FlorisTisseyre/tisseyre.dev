@@ -8,7 +8,7 @@ import { demoCleared } from "@/lib/clearance";
 export const metadata: Metadata = {
   title: "Jarvis — live demo",
   description:
-    "Walk through Jarvis, the system Floris Tisseyre built on top of Claude Code to run ten agents and more in parallel: the brain, a subject, the proof-based review of agent commits. Real interface, fictional data.",
+    "Walk through Jarvis, the system Floris Tisseyre built on top of Claude Code to run many agents in parallel: the brain, a subject, the proof-based review of agent commits. Real interface, fictional data.",
   openGraph: {
     title: "Jarvis — an IDE above agents (live demo)",
     images: [{ url: "/demos/jarvis/media/poster.png", width: 1600, height: 1000 }],

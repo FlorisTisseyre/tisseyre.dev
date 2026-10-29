@@ -40,7 +40,7 @@ const STEPS = [
   {
     title: 'Jarvis: an IDE above agents',
     body: [
-      'Floris built Jarvis in six weeks on top of Claude Code, to run ten agents and more in parallel without losing track: 15 mods on the plugin API, a daemon (jarvisd), about 37 frugal CLIs, and this brain.',
+      'Floris built Jarvis in six weeks on top of Claude Code, to run many agents in parallel without losing track: 15 mods on the plugin API, a daemon (jarvisd), about 37 frugal CLIs, and this brain.',
       'What you see is the real interface — the same page code — on a fictional world: a made-up grocery shop (northwind), side projects (studio), a garden. The agents are scripted, so nothing here costs a token.',
     ],
     target: null, tab: 'graph', go: home,
@@ -73,7 +73,7 @@ const STEPS = [
     title: 'Proof before code',
     body: [
       'Floris does not read an agent\'s code first. An independent judge — a model with no context — reads every agent commit, sets the attention it deserves (nothing to see, skim, careful read) and asks the agent for proofs: tests, real calls, edge cases, measures. Then it asks Floris only what the proofs cannot settle.',
-      'Real figures: 229 agent commits judged across 22 repos since October 6; the judge recalibrated on 15 replayed reviews. Validate pushes the commit; Send back returns it to the agent.',
+      'Real figures: 210 agent commits judged by the model across 20 repos since October 6; the judge recalibrated on 15 replayed reviews. Validate pushes the commit; Send back returns it to the agent.',
     ],
     target: '.cv-side.r', tab: 'card', go: () => { select(`agent:${SID.typo}`); setTimeout(() => { if (!mobile()) send({ cv: 'zoom' }) }, 350); setTimeout(openDiff, 1300) },
   },
