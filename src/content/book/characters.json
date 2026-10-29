@@ -23,6 +23,10 @@
       {
         "chapter": "03-the-first-rule",
         "text": "installs four assistants in ten days, and writes his first rule for an agent"
+      },
+      {
+        "chapter": "04-six-repos-in-three-days",
+        "text": "puts agents in the CI and writes down what \"done\" means"
       }
     ],
     "links": [
@@ -64,6 +68,10 @@
       {
         "chapter": "03-the-first-rule",
         "text": "writes commit messages in its own voice, and is told not to start what is already running"
+      },
+      {
+        "chapter": "04-six-repos-in-three-days",
+        "text": "carries one chore through six repositories, then starts working while nobody watches"
       }
     ]
   }

@@ -56,6 +56,27 @@
       "text": "Four lines in a .clinerules file: don't run the project, go and look at it.",
       "chapter": "03-the-first-rule",
       "intensity": 3
+    },
+    {
+      "date": "2025-07-28",
+      "title": "Six repositories",
+      "text": "The same migration, signed by the agent in each commit title, in three days.",
+      "chapter": "04-six-repos-in-three-days",
+      "intensity": 2
+    },
+    {
+      "date": "2025-09-26",
+      "title": "Agents in the CI",
+      "text": "Seventeen commits in a day, from 00:50: agents fix, format and answer on demand.",
+      "chapter": "04-six-repos-in-three-days",
+      "intensity": 2
+    },
+    {
+      "date": "2025-10-15",
+      "title": "Done means green",
+      "text": "A first written definition of done for an agent: build, tests, coding rules.",
+      "chapter": "04-six-repos-in-three-days",
+      "intensity": 3
     }
   ]
 }
