@@ -1,0 +1,125 @@
+import { Loop } from "@/components/figures/supervised-improvement/Loop";
+
+export const metadata = {
+  title: "Mes produits n'apprennent pas seuls. Ils ont une boucle.",
+  summary:
+    "Aucun modèle réentraîné, aucun poids qui bouge. Pourtant un tuteur de maths, un moteur de réconciliation, un atelier d'écriture, la couche au-dessus de mes agents et ma dictée s'améliorent tour après tour, par la même boucle : observer, ajouter le cas au jeu, changer, tout rejouer, comparer. Et c'est un humain qui garde ou qui revient.",
+  date: "2026-10-29",
+  kicker: "Essai · Méthode",
+  length: "9 min",
+  clearance: ["employer-contract", "user-consent"],
+};
+
+<Lead>Le 8 octobre, j'ai écrit à un agent que notre système « se doit d'être auto-apprenant » <Receipt id="loop-self-learning" />. Le mot était faux. Rien de ce que je construis n'apprend seul : aucun modèle réentraîné, aucun poids qui bouge. Rien n'est figé non plus. Ces systèmes s'améliorent tour après tour, par la même boucle, et c'est un humain qui la ferme. J'appelle ça de l'amélioration continue supervisée.</Lead>
+
+## La boucle
+
+Sept étapes, toujours les mêmes :
+
+1. **Observer** l'usage réel : métriques, transcripts, signalements.
+2. **Détecter** un cas qui pourrait aller mieux.
+3. **L'ajouter au jeu de cas.** Il devient un test, et il y reste.
+4. **Changer** le prompt, le code ou la règle.
+5. **Tout rejouer** : le jeu entier, pas seulement le cas qui a déclenché le changement.
+6. **Comparer** avant et après, en chiffres.
+7. **Garder ou revenir.** Un humain décide.
+
+<Loop
+  steps={[
+    { title: "Observer", sub: "usage, métriques, signalements" },
+    { title: "Détecter", sub: "un cas pourrait mieux aller" },
+    { title: "Ajouter au jeu", sub: "le cas devient un test" },
+    { title: "Changer", sub: "prompt, code ou règle" },
+    { title: "Tout rejouer", sub: "le jeu entier, pas le seul cas" },
+    { title: "Comparer", sub: "avant / après, en chiffres" },
+    { title: "Garder ou revenir", sub: "l'humain décide" },
+  ]}
+  set={{ title: "Le jeu de cas", lines: ["ne fait que grandir", "rejoué en entier"] }}
+  add="on ajoute"
+  replay="on rejoue tout"
+  loop="puis on observe à nouveau"
+  caption="La même boucle dans les cinq exemples. Le jeu de cas est au centre : on y ajoute, on ne le vide pas, on le rejoue en entier. La dernière étape est une décision humaine."
+/>
+
+Rien de neuf dans le principe. C'est le cycle de Shewhart (1939), porté au Japon par Deming en 1950, qu'il appelait en 1993 un cycle « d'apprentissage et d'amélioration » : l'étape d'étude compare ce qu'on observe à ce qu'on avait prédit <Receipt id="ref-pdsa" />. Les équipes qui construisent avec des modèles ont retrouvé la même chose : des tests rejoués à chaque changement, et un jeu enrichi à chaque nouvel échec observé <Receipt id="ref-evals" />.
+
+Ce qui change avec les agents, c'est le prix d'un tour. Quand j'ai recalibré le juge qui relit les commits de mes agents, rejouer 23 de mes revues passées a coûté 1,56 $ <Receipt id="revue-replay" />. À ce prix-là, la boucle peut tourner tous les jours. Voici cinq boucles réelles.
+
+## tanpi : l'élève signale, le jeu rejoue
+
+tanpi est le site d'entraînement aux maths que j'ai construit pour une professeure et sa classe ([l'étude de cas](/work/tanpi)). Jusqu'au 20 septembre, un signalement d'élève arrivait toujours avec le même texte : on savait qu'un exercice dérangeait, jamais pourquoi. Ce jour-là, le circuit a été refait. L'élève choisit parmi cinq catégories écrites dans sa langue (« J'avais juste et ça m'a compté faux »), et le signalement emporte l'écran qu'il avait sous les yeux. Chaque signalement retire 20 points de confiance à l'exercice ; sous 50, il part en relecture. Une fois traité, la réponse s'affiche sur l'accueil de l'élève jusqu'à ce qu'il clique « Vu » <Receipt id="tanpi-flag-circuit" />. La boucle revient à celui qui l'a ouverte.
+
+Le même jour, deux signalements (un retour du correcteur mal affiché, une formule restée en code brut) ont été corrigés, chacun avec un test qui rejoue son symptôme. Après les quatre corrections du jour, on a rejoué l'étalonnage du correcteur, ses 80 copies : 61 exactes, aucun écart de deux crans, exactement comme avant. On a gardé. La doc du correcteur le dit mieux que moi : une retouche de prompt qui déplace le jugement sans qu'on le sache, c'est précisément ce que cette mesure existe pour attraper <Receipt id="tanpi-flag-day" />.
+
+« Revenir » arrive aussi. Sur le harnais qui mesure le prompt de génération d'exercices, les erreurs de style sont passées de 19 à 2. En route, une consigne ajoutée pour un incident isolé rendait illisible une correction sur quatre. La mesure l'a montré, la consigne a été retirée <Receipt id="tanpi-gen-harness" />.
+
+Et l'expert du métier entre dans la boucle. La professeure a relu 40 exercices générés : 24 commentés, 19 modifiés. Cinq minutes plus tard, ses remarques étaient devenues un guide de style, puis des règles vérifiées par script. Au tour suivant, sur 20 exercices passés par ces règles, elle n'a laissé qu'un commentaire <Receipt id="tanpi-review-rules" />.
+
+## La réconciliation : rejouer toute une journée
+
+Au printemps, dans une scale-up parisienne, j'ai travaillé sur un moteur de réconciliation : il apparie, ligne à ligne, les opérations de deux systèmes qui décrivent la même réalité. Les cas à creuser venaient de trois sources : des signalements humains, le rejeu quotidien trié par pire score, et une analyse écrite par un agent pour chaque périmètre de la journée <Receipt id="recon-replay" />.
+
+Deux jeux de cas : douze journées réelles figées, et un jeu de non-régression de 21 opérations, chacune avec son résultat attendu et le pourquoi. Un script extrayait une opération d'une journée pour l'ajouter au jeu <Receipt id="recon-cases" />. À chaque changement, on rejouait tout ; une seule ligne qui diverge de l'attendu, et le rejeu échoue.
+
+L'itération qui m'a convaincu tient en moins d'une journée. Un cas réel entre dans le jeu, en échec. Quatre minutes plus tard, un correctif : une garde. Le lendemain matin, un second cas, venu d'une autre journée, montre que la garde est trop large : elle bloquait six appariements légitimes. Une demi-heure plus tard, elle est resserrée et les deux cas passent <Receipt id="recon-ab" />. Corriger A avait cassé B. Seul le rejeu du jeu entier pouvait le voir.
+
+La leçon la plus utile est venue d'un défaut de la boucle. La journée de référence était relue depuis le système vivant, et son périmètre bougeait : le rapport d'une même journée couvrait 16, puis 19, 23 et 27 périmètres selon le moment <Receipt id="recon-moving-day" />. Un avant/après sur une cible qui bouge ne prouve rien. Seuls les cas figés donnaient une comparaison honnête. Le rythme, lui, a tenu : 47 versions en moins d'un mois <Receipt id="recon-cadence" />.
+
+## L'atelier : un agent qui relit un agent
+
+Une romancière révise son roman en conversation avec un agent intégré à l'atelier que je lui ai construit ([l'étude de cas](/work/atelier)). Cet agent est un Claude. Pour l'améliorer, je fais lire à un autre Claude, mon agent de développement, ce que le premier a vécu : les transcripts bruts de ses sessions, l'état des conversations, et l'historique du livre, où chaque version porte le message qui l'a demandée <Receipt id="atelier-observe-sources" />.
+
+Le 21 octobre au soir, je demande à mon agent de développement à quel point le contexte est plein : elle n'a pas changé de conversation de l'après-midi. Le transcript répond : une compaction automatique subie à 18 h 21, à près de 967 000 tokens. Premier essai, compacter dès 400 000 : la compaction tombait en plein tour. J'ai dit « pas bon », retour arrière sept minutes plus tard. Second essai : l'atelier compacte lui-même, entre deux tours, au-delà de 300 000. Sur ses 19 sessions jusqu'au 28 octobre : plus aucune compaction subie, six déclenchées par l'atelier, et un contexte qui plafonne à 493 000 tokens contre 962 000 <Receipt id="atelier-compaction" />.
+
+La même nuit, son agent dit à la romancière qu'il est « incapable » de supprimer un chapitre. C'était vrai : il n'avait pas d'outil pour ça. Neuf minutes après, il en a un. L'essai réel a révélé un second défaut, un chapitre qui disparaissait puis réapparaissait ; il a maintenant son test, rouge sans le correctif <Receipt id="atelier-delete" />.
+
+Parfois, c'est ma demande que la boucle corrige. Je voulais une consigne : ne plus écrire dans le premier tome sauf mention explicite. L'agent de développement a recommandé un verrou dans le code, parce qu'une consigne, son agent « la suivrait presque toujours, mais rien ne l'empêcherait d'écrire ». La mention est devenue un geste : un cadenas qu'elle ouvre pour un seul message <Receipt id="atelier-lock" />.
+
+C'est la boucle la plus fragile des cinq. Les tests vérifient la mécanique autour du modèle avec un faux agent, un test par incident ; aucun jeu de conversations n'est rejoué pour juger le modèle lui-même <Receipt id="atelier-no-eval" />. C'est la prochaine marche.
+
+## Jarvis se regarde travailler
+
+Jarvis, la couche que j'ai construite au-dessus de mes agents ([l'étude de cas](/work/jarvis)), est son propre premier sujet d'observation.
+
+En fin de session, le skill `retro` relit ce qui s'est passé et ne garde que des événements réels : une casse, une correction de ma part, une friction répétée. Trois leçons au plus, chacune envoyée là où elle sera lue : d'abord un contrôle mécanique, la doc en dernier recours. Sa consigne le dit : une rétro qui produit trois lignes de doc a échoué <Receipt id="jarvis-retro" />. Quand c'est l'outillage qui coince, `/harness` note le constat dans une boîte que traite une session dédiée <Receipt id="jarvis-harness-inbox" />.
+
+Le juge qui relit les commits de mes agents ([l'étude de cas](/work/proof-review)) apprend de mes revues. Chaque verdict devient une étiquette, complétée par ce qui s'est passé après le push. Une leçon candidate est rejouée sur mes revues passées et n'est proposée que si elle n'ajoute aucun raté ; je l'adopte, ou non <Receipt id="revue-loop" />. La seule adoptée à ce jour a fait passer les ratés de 1 à 0 sur son rejeu, au prix d'un excès de prudence de plus <Receipt id="revue-lesson" />. Je le calibre sur mes propres revues plutôt que sur une grille fixe, et la recherche dit pourquoi : il faut des critères pour noter, mais noter fait bouger les critères <Receipt id="ref-judges" />.
+
+## Le plus récent : ma dictée
+
+Je dicte une partie de mes prompts. Depuis le 26 octobre, une tâche quotidienne règle la dictée. Chaque prise est gardée avec son audio. Un agent écrit le texte de référence en prenant pour vérité mes propres corrections dans le prompt envoyé juste après : mes retouches sont des étiquettes gratuites. Il propose un vocabulaire et des corrections, rejoue toutes les prises, et ne garde le changement que s'il fait moins d'erreurs au total et qu'aucune prise n'empire. Ici, l'humain n'intervient pas à chaque tour : la règle, c'est moi qui l'ai écrite, et chaque réglage est un commit que je peux annuler <Receipt id="dictation-loop" />.
+
+| Jour | Prises de référence | Mots faux, avant → après | Décision |
+|---|---|---|---|
+| 26 oct. | 1 | 14,0 % → 9,6 % | gardé |
+| 27 oct. | 52 | 3,0 % → 2,6 % | corrections gardées, vocabulaire écarté : 2 prises empiraient |
+| 28 oct. | 93 | 3,4 % → 3,1 % | corrections gardées, vocabulaire écarté |
+
+<Receipt id="dictation-scores" />
+
+Le score passe de 2,6 % à 3,4 % d'un jour à l'autre, et ce n'est pas une régression : le jeu a grandi de 41 prises. Un avant/après ne se compare que sur le même jeu.
+
+## Ce que ces boucles ont en commun
+
+**Le jeu de cas ne rétrécit pas.** Un cas y entre parce qu'on l'a vu échouer. Il y reste pour qu'on ne le revoie jamais échouer.
+
+**On rejoue tout.** Le cas qui a déclenché le changement passe presque toujours. Ce qu'on cherche, c'est le cas B que la correction de A a cassé.
+
+**La base est figée.** Une journée relue en direct, un jeu qui a grandi entre deux mesures : comparer sur une base qui bouge, c'est mesurer la base.
+
+**Le dernier mot est humain.** Un modèle peut proposer, juger, rejouer. Garder ou revenir, c'est moi, la professeure ou la romancière, ou une règle que j'ai écrite avant de mesurer. Et revenir doit coûter un retour arrière, pas une négociation.
+
+## Ce que ce n'est pas
+
+Ce n'est pas de l'apprentissage automatique : aucun modèle n'apprend. Ce qui change, c'est un prompt, du code ou une règle, et chaque changement est un commit qu'un humain peut lire et annuler. Le jeu ne connaît que ce qu'on a observé, donc un défaut que personne ne signale reste invisible. Et une boucle peut s'arrêter sans bruit. Dans tanpi, personne ne surveille encore le compteur de signalements, et les jeux d'évaluation n'ont pas bougé depuis le 20 septembre <Receipt id="tanpi-loop-gaps" />. Une boucle qui n'a pas tourné depuis un mois est une intention, pas une boucle.
+
+## Comment l'appliquer
+
+1. **Commencez par le jeu, pas par le modèle.** Dix cas réels avec leur résultat attendu et le pourquoi valent mieux qu'un score général.
+2. **Rendez l'ajout d'un cas trivial.** Un script qui extrait le cas de la prod, du transcript ou du signalement. Si ajouter un cas prend une heure, personne ne le fera.
+3. **Faites des corrections de vos utilisateurs vos étiquettes.** Un signalement catégorisé, une retouche, un refus : c'est de la vérité terrain qui ne coûte rien.
+4. **Rejouez tout à chaque changement, sur une base figée.**
+5. **Écrivez la règle qui décide avant de mesurer.** « Moins d'erreurs et aucune prise qui empire », « aucun raté ajouté ». Sans elle, on trouve toujours une raison de garder.
+6. **Datez le dernier cas ajouté.** S'il a un mois, la boucle est arrêtée.
+
+Ces systèmes ne deviennent pas intelligents tout seuls. Ils deviennent meilleurs parce que chaque défaut observé laisse une trace qui ne s'efface pas, et parce qu'à chaque tour, quelqu'un décide de ce qui reste.

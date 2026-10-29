@@ -1,0 +1,261 @@
+/* Two renderings: the ring from 560px of figure width, a single column below. */
+.wide {
+  display: none;
+}
+
+
+.ring {
+  display: grid;
+  grid-template-columns: 1fr 26px 1fr 26px 1fr;
+  grid-template-rows: auto minmax(30px, 1fr) auto minmax(30px, 1fr) auto;
+  grid-template-areas:
+    "s1 a12 s2 a23 s3"
+    "a71 c c c a34"
+    "s7 c c c a34"
+    "a67 c c c a34"
+    "s6 a56 s5 a45 s4";
+  align-items: stretch;
+}
+
+.mid {
+  align-self: center;
+}
+
+.a12 { grid-area: a12; }
+.a23 { grid-area: a23; }
+.a34 { grid-area: a34; }
+.a45 { grid-area: a45; }
+.a56 { grid-area: a56; }
+.a67 { grid-area: a67; }
+.a71 { grid-area: a71; }
+
+.box {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 7px;
+  height: 100%;
+  align-content: start;
+  padding: 10px 12px 11px;
+  border: 1px solid var(--faint);
+  border-radius: 6px;
+  background: var(--paper);
+}
+
+.human {
+  border: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--paper));
+}
+
+.n {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.human .n,
+.human .title {
+  color: var(--accent);
+}
+
+.title {
+  font-size: 17px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.sub {
+  grid-column: 2;
+  margin-top: 1px;
+  font-size: 14.5px;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+
+/* Arrows drawn in CSS: a line and a head, centred in their track. */
+.arrow {
+  position: relative;
+  align-self: center;
+  justify-self: center;
+}
+
+.arrow::before {
+  content: "";
+  position: absolute;
+  background: var(--ink-2);
+}
+
+.arrow::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid var(--ink-2);
+  border-bottom: 1.5px solid var(--ink-2);
+}
+
+.right,
+.left {
+  width: 20px;
+  height: 10px;
+}
+
+.right::before,
+.left::before {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1.5px;
+}
+
+.right::after {
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+.left::after {
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%) rotate(135deg);
+}
+
+.down,
+.up {
+  width: 10px;
+  height: calc(100% - 8px);
+  min-height: 20px;
+}
+
+.down::before,
+.up::before {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1.5px;
+}
+
+.down::after {
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.up::after {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%) rotate(-135deg);
+}
+
+.centre {
+  grid-area: c;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 6px;
+}
+
+.centre .link:first-child {
+  align-self: flex-end;
+}
+
+.link {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--ink-2);
+}
+
+.set {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 18px;
+  border: 1.5px dashed var(--ink-2);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.db {
+  width: 30px;
+  height: 34px;
+  margin-bottom: 6px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.setTitle {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.setLine {
+  font-size: 14.5px;
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+
+/* The single column */
+.narrow {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.narrow > li {
+  position: relative;
+}
+
+.narrow > li:not(:last-child):not(:nth-last-child(2))::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -17px;
+  width: 9px;
+  height: 9px;
+  border-right: 1.5px solid var(--ink-2);
+  border-bottom: 1.5px solid var(--ink-2);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.setItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-inline: 18px;
+}
+
+.back {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--ink-2);
+}
+
+.backIcon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@container fig (min-width: 560px) {
+  .wide {
+    display: block;
+  }
+  .narrow {
+    display: none;
+  }
+}
