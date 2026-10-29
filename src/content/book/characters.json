@@ -2,11 +2,61 @@
   {
     "slug": "narrator",
     "name": "Floris",
-    "aliases": ["I ", "my "],
+    "aliases": [
+      "I",
+      "me",
+      "myself"
+    ],
     "role": "the narrator, a product engineer",
     "summary": "Twenty years of engineering when the story opens: telecoms, a steel plant's information system, agile coaching, software craftsmanship consulting, then a Paris scale-up that builds software for restaurants, worked from home in the Alps.",
     "evolution": "From shipping a model as a feature to building the system his agents work in.",
     "traits": "Measures before he believes. Writes rules down. Renames things until they say what they do.",
-    "arc": [{ "chapter": "01-a-button-with-a-logo", "text": "ships a first model as a button, and renames it from generate to suggest" }]
+    "arc": [
+      {
+        "chapter": "01-a-button-with-a-logo",
+        "text": "ships a first model as a button, and renames it from generate to suggest"
+      },
+      {
+        "chapter": "02-the-bot-that-learned-to-use-tools",
+        "text": "writes an agent loop by hand at night, and renames AiClient to Agent"
+      }
+    ],
+    "links": [
+      {
+        "slug": "agents",
+        "text": "the models he ships, then works with"
+      }
+    ]
+  },
+  {
+    "slug": "agents",
+    "name": "The agents",
+    "aliases": [
+      "the agent",
+      "an agent",
+      "agents",
+      "the model",
+      "the bot"
+    ],
+    "role": "the models on the other side, whatever their brand that year",
+    "summary": "In 2023 a button with a logo; in 2024 a bot in a support chat; later the coding agents of every editor, then Claude Code every day.",
+    "evolution": "From a feature that suggests a sentence to a fleet that works in parallel and must prove what it did.",
+    "traits": "Fast, eager, confident. Bad at judging their own work.",
+    "links": [
+      {
+        "slug": "narrator",
+        "text": "the engineer who keeps measuring them"
+      }
+    ],
+    "arc": [
+      {
+        "chapter": "01-a-button-with-a-logo",
+        "text": "suggests a reply to a review"
+      },
+      {
+        "chapter": "02-the-bot-that-learned-to-use-tools",
+        "text": "learns to call tools, gets a memory and a name"
+      }
+    ]
   }
 ]

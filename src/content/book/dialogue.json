@@ -11,5 +11,12 @@
     "date": "2026-10-29T05:59:00+01:00",
     "durationMs": 2940000,
     "text": "I read the plan, the dated timeline, your convictions and the notes on your 4,600 prompts, and I sent four readers through your sessions to bring back exact words and times.\n\nThe book is called **Engineer, Not Coder**, your own sentence from August. A prologue on tonight, eleven chapters from March 2023 to yesterday, an epilogue on the morning after. First person, past tense, the prologue and epilogue in the present. Each chapter opens on a real timestamp and closes on what the system kept: a commit message, a rule, a tool.\n\nThree rules I hold myself to. Every scene rests on a dated trace. An agent's line is copied from a transcript or not written. Where nobody recorded something, the page says so instead of inventing it; those holes become questions for you.\n\nI'm starting with 2023. Before 2026 your story lives only in git and in the creation dates of folders on your laptop, and that is enough for a first chapter: the week you hand-tuned a rule to 99.91 percent, then shipped a button with the OpenAI logo and renamed it from *generate* to *suggest*."
+  },
+  {
+    "id": "t3",
+    "who": "agent",
+    "date": "2026-10-29T06:02:18+01:00",
+    "durationMs": 900000,
+    "text": "Chapter two is the bot, told almost entirely through commit times. The evening of 21 November 2024 reads like a log kept by someone holding his breath, so I let the log speak and only wrote around it.\n\nTwo things I chose not to write. The internal notes give a monthly amount for the cases the bot handled: it is a business figure, so it stays out. And nothing records how often the bot was right; I say so on the page rather than guess.\n\nI called the cases \"reimbursement requests\", the wording already used on your CV page, and kept every name of the company's tools out. The one line from 2026 in this chapter is yours, from 18 October: a system \"not tied to Claude Code or opencode or Anthropic\". It rhymes with the interface you wrote on 30 January 2025 \"to decouple from OpenAI\", so it closes the chapter's middle."
   }
 ]
