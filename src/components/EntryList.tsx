@@ -8,8 +8,8 @@ type Entry = EntryMeta & { slug: string; heldBy?: string[] };
 /** Review builds only: the entry is not public until these flags are true (src/lib/clearance.ts). */
 export function HeldBy({ flags }: { flags: string[] }) {
   return (
-    <span className="ml-2 text-accent" title="Shown in dev and review builds only">
-      · held: {flags.join(", ")}
+    <span className="mt-1 block text-accent" title="Shown in dev and review builds only (src/lib/clearance.ts)">
+      Not public · waits for {flags.map((f) => f.replace("-", " ")).join(" + ")}
     </span>
   );
 }
