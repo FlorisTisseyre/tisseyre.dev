@@ -1,0 +1,166 @@
+/* The atelier's look, ported from the real one ("Pupitre": one indigo accent, neutral greys, dark by default).
+   Everything is scoped under .atl so nothing leaks into the rest of the site. */
+
+.atl {
+  --bg: #111113;
+  --surface: #19191c;
+  --raised: #1f1f23;
+  --ink: #ececef;
+  --muted: #9a9aa1;
+  --faint: #6c6c73;
+  --line: #2a2a2f;
+  --accent: #8b97ff;
+  --accent-ink: #0f1030;
+  --accent-soft: #23264a;
+  --add: #a3acff;
+  --add-soft: #262a52;
+  --del: #ff8a93;
+  --del-soft: #3b1f23;
+  --warn: #f0b45b;
+  --warn-soft: #3a2c16;
+  --done: #6cc98a;
+  --done-ink: #0d2416;
+  --paper: var(--surface);
+  --shade: rgb(0 0 0 / 0.55);
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-geist-sans), "Inter", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: dark;
+  height: calc(100dvh - var(--demo-bar, 44px));
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+.atl[data-theme="light"] {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --raised: #f2f2f3;
+  --ink: #1d1d1f;
+  --muted: #6e6e73;
+  --faint: #9d9da2;
+  --line: #e6e6e9;
+  --accent: #4b5bdc;
+  --accent-ink: #ffffff;
+  --accent-soft: #eceefc;
+  --add: #3e4fd6;
+  --add-soft: #e3e7fb;
+  --del: #b4232f;
+  --del-soft: #fbe9ea;
+  --warn: #9a5b00;
+  --warn-soft: #fdf1dc;
+  --done: #23864a;
+  --done-ink: #ffffff;
+  --shade: rgb(20 20 30 / 0.4);
+  color-scheme: light;
+}
+.atl *,
+.atl *::before,
+.atl *::after {
+  transition-property: color, background-color, border-color, opacity, box-shadow;
+  transition-duration: 120ms;
+}
+.atl ::selection { background: var(--accent-soft); color: var(--ink); }
+.atl kbd { font: 11px var(--font-ui); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; color: var(--faint); }
+.atl .scroll { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.atl .font-book { font-family: var(--font-book), Georgia, serif; }
+.atl .ui { font-family: var(--font-ui); }
+.atl button:focus-visible, .atl a:focus-visible, .atl [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.atl textarea:disabled { cursor: default; }
+
+/* Reading progress: a hairline at the top of the book. */
+.atl .progress { position: sticky; top: 0; z-index: 15; height: 2px; background: transparent; }
+.atl .progress > span { display: block; height: 100%; background: var(--accent); transform-origin: left; }
+
+/* ——— The book. Page proportions of the printed book (14 × 21 cm), scaled to the column (--u = one point). ——— */
+.atl .book-col { container-type: inline-size; }
+.atl .book {
+  --u: min(1.5pt, calc((100cqw - 48px) / 396.85));
+  font-family: var(--font-book), Georgia, serif;
+  font-size: calc(9.4 * var(--u));
+  line-height: calc(14.4 * var(--u));
+  font-optical-sizing: auto;
+  color: var(--ink);
+}
+.atl .sheet {
+  position: relative;
+  width: calc(396.85 * var(--u));
+  margin-inline: auto;
+  padding: calc(46 * var(--u)) calc(48 * var(--u)) calc(52 * var(--u));
+  background: var(--paper);
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 12px 32px -16px rgb(0 0 0 / 0.35);
+}
+.atl[data-theme="light"] .sheet { box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -12px rgb(0 0 0 / 0.14); }
+.atl .book .period { font: 600 11px/1 var(--font-ui); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); text-align: center; margin: 0 0 calc(9 * var(--u)); }
+.atl .book h2 { font-size: calc(16 * var(--u)); line-height: 1.2; text-align: center; margin: 0 0 calc(18 * var(--u)); font-weight: 600; letter-spacing: -0.005em; text-wrap: balance; }
+.atl .book h3 { font-size: calc(10.6 * var(--u)); line-height: 1.3; margin: calc(12 * var(--u)) 0 calc(6 * var(--u)); font-weight: 600; }
+.atl .book p { margin: 0; text-indent: calc(11 * var(--u)); text-align: justify; hyphens: auto; text-wrap: pretty; }
+.atl .book p.first, .atl .book .sep + p, .atl .book .scene-mark + p, .atl .book h3 + p, .atl .book blockquote + p { text-indent: 0; }
+.atl .book p.dialog { text-indent: 0; text-align: left; }
+.atl .book .sep { text-indent: 0; text-align: center; margin: calc(10 * var(--u)) 0; letter-spacing: 0.5em; color: var(--muted); }
+.atl .book blockquote { margin: calc(8 * var(--u)) 0 calc(8 * var(--u)) calc(11 * var(--u)); padding-left: calc(8 * var(--u)); border-left: 2px solid var(--line); color: var(--muted); font-style: italic; white-space: pre-line; text-indent: 0; }
+.atl .book figure { margin: calc(12 * var(--u)) 0; text-align: center; }
+.atl .book figure img { max-width: 100%; margin: 0 auto; border-radius: 2px; }
+.atl .book figcaption { font: 12px var(--font-ui); color: var(--muted); margin-top: 6px; }
+.atl .book code { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 0.86em; background: var(--raised); border-radius: 3px; padding: 0 0.2em; }
+.atl .book em { font-style: italic; }
+.atl .book strong { font-weight: 650; }
+.atl .book .end { margin-top: calc(22 * var(--u)); text-align: center; color: var(--faint); font: 12px var(--font-ui); letter-spacing: 0.3em; }
+
+/* Scene marker: invisible in the text, its title in the left margin (like the real atelier). */
+.atl .book .scene-mark { display: block; position: relative; height: 0; }
+.atl .book .scene-label { position: absolute; top: 4px; right: 100%; width: calc(48 * var(--u) - 6px); margin-right: 6px; padding-right: 6px; border-right: 2px solid var(--accent-soft); font: 11px/1.25 var(--font-ui); color: var(--accent); text-align: right; text-indent: 0; max-height: 5em; overflow: hidden; user-select: none; }
+
+/* Band between two chapters: readable while scrolling fast. */
+.atl .chap-gap { height: 170px; margin: 56px 0 36px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: var(--raised); border-block: 1px solid var(--line); user-select: none; }
+.atl .chap-gap .gap-num { font: 400 60px/1 var(--font-book), Georgia, serif; color: var(--accent); }
+.atl .chap-gap .gap-name { font: 600 12.5px var(--font-ui); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); max-width: 90%; text-align: center; }
+.atl .chap-gap .gap-period { font: 12px var(--font-ui); color: var(--faint); }
+
+/* Title page. */
+.atl .front { text-align: center; padding-top: calc(92 * var(--u)); padding-bottom: calc(80 * var(--u)); }
+.atl .front p { text-align: center; text-indent: 0; hyphens: manual; }
+.atl .front h1 { font-size: calc(22 * var(--u)); line-height: 1.15; margin: 0 0 calc(12 * var(--u)); font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+.atl .front .sub { font-size: calc(10.5 * var(--u)); line-height: 1.4; color: var(--muted); font-style: italic; text-wrap: balance; }
+.atl .front .by { margin-top: calc(26 * var(--u)); font: 600 12px var(--font-ui); letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+.atl .front .epigraph { margin: calc(48 * var(--u)) auto 0; max-width: 76%; font-size: calc(9 * var(--u)); line-height: 1.5; font-style: italic; color: var(--muted); }
+.atl .front .epigraph cite { display: block; margin-top: 6px; font: normal 12px var(--font-ui); color: var(--faint); }
+
+/* Changes in the page: before struck through, after highlighted; the current one outlined. */
+.atl .book ins, .atl .book del { border-radius: 2px; padding: 0 1px; text-decoration: none; scroll-margin: 40vh; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.atl .book del { background: var(--del-soft); color: var(--del); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--del) 60%, transparent); user-select: none; }
+.atl .book ins { background: var(--add-soft); color: var(--add); }
+.atl .book [data-current] { outline: 2px solid var(--accent); outline-offset: 1px; }
+.atl .book ins[data-current] { background: var(--accent); color: var(--accent-ink); }
+.atl .book p[data-flash] { background: var(--accent-soft); box-shadow: 0 0 0 6px var(--accent-soft); border-radius: 2px; transition: background-color 1.4s, box-shadow 1.4s; }
+.atl .book mark { background: color-mix(in srgb, var(--warn) 35%, transparent); color: inherit; border-radius: 2px; }
+
+/* Phones and narrow columns: the page goes edge to edge, the text stays large. */
+@container (max-width: 620px) {
+  .atl .book { font-size: 17.5px; line-height: 1.62; }
+  .atl .sheet { width: auto; padding: 34px 22px 40px; border-radius: 0; box-shadow: none; }
+  .atl .book p { text-indent: 1.3em; text-align: left; }
+  .atl .book h2 { font-size: 26px; margin-bottom: 22px; }
+  .atl .book .period { margin-bottom: 12px; }
+  .atl .book .scene-label { display: none; }
+  .atl .book .sep { margin: 18px 0; }
+  .atl .chap-gap { height: 130px; margin: 0; }
+  .atl .chap-gap .gap-num { font-size: 46px; }
+  .atl .front { padding: 72px 22px; }
+  .atl .front p { text-align: center; text-indent: 0; hyphens: manual; }
+.atl .front h1 { font-size: 32px; }
+  .atl .front .sub { font-size: 18px; }
+  .atl .front .epigraph { font-size: 16px; margin-top: 48px; }
+}
+
+/* Guided intro: a spotlight cut out of a shade, and a card beside it. */
+.atl .tour-hole { position: fixed; z-index: 80; border-radius: 10px; box-shadow: 0 0 0 9999px var(--shade), 0 0 0 2px var(--accent); pointer-events: none; transition: all 260ms cubic-bezier(.2, .8, .2, 1); }
+.atl .tour-card { position: fixed; z-index: 81; width: min(360px, calc(100vw - 32px)); transition: top 260ms cubic-bezier(.2, .8, .2, 1), left 260ms cubic-bezier(.2, .8, .2, 1); }
+.atl .tour-veil { position: fixed; inset: 0; z-index: 79; }
+@keyframes atl-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.atl .rise { animation: atl-rise 240ms ease-out both; }
+@keyframes atl-blink { 50% { opacity: 0; } }
+.atl .caret::after { content: "▍"; margin-left: 1px; color: var(--accent); animation: atl-blink 1s steps(1) infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .atl *, .atl *::before, .atl *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+}
