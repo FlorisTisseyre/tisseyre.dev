@@ -114,5 +114,12 @@
       "p3",
       "p4"
     ]
+  },
+  {
+    "id": "t17",
+    "who": "agent",
+    "date": "2026-10-29T06:33:07+01:00",
+    "durationMs": 319000,
+    "text": "A last pass for one thing only: feelings the record doesn't show. The book gives you an inner state only where you typed it (\"I come alive all at once\", \"I'd be sorry to give up\"). Four phrases slipped past that rule and are gone: being proud of the first rule, hoping for the agent's answer on 16 October, being glad of a sentence in the note of 17 October, and \"in front of everyone\" at the workshop. I also counted the spelling mistakes in your first question to Claude Code: two, not one.\n\nI then read the whole book in the studio itself, with a browser script: all thirteen parts open from the contents, scenes show in the margin, the six characters link to each other, the history lists every version with its diff, the conversation replays, and accepting a proposal changes the page and adds a version. No console errors, no horizontal scroll on a phone.\n\nThe book stands at 18,900 words. It's ready for you to judge."
   }
 ]
