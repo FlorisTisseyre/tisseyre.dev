@@ -31,13 +31,14 @@ export default async function Home() {
     "contact",
   ].filter(Boolean) as string[];
   const n = (id: string) => String(sections.indexOf(id) + 1).padStart(2, "0");
+  const caseHref = (slug: string) => (cases.some((c) => c.slug === slug) ? `/work/${slug}` : undefined);
 
   return (
     <Shell>
       <Hero demos={demos.length > 0} />
       {demos.length > 0 && <WalkIn n={n("demos")} demos={demos} caseSlugs={cases.map((c) => c.slug)} />}
-      {steps.length > 0 && <Method n={n("method")} steps={steps} />}
-      {entries.length > 0 && <Ledger n={n("proof")} entries={entries} />}
+      {steps.length > 0 && <Method n={n("method")} steps={steps} caseHref={caseHref("method")} />}
+      {entries.length > 0 && <Ledger n={n("proof")} entries={entries} caseHref={caseHref("proof-review")} />}
       <Convictions n={n("convictions")} />
       {articles.length > 0 && <Writing n={n("writing")} articles={articles} />}
       <Career n={n("career")} />

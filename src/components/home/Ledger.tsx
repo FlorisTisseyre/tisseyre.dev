@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Receipt } from "@/components/Receipt";
 import { SectionHead } from "@/components/SectionHead";
 import { receiptCleared } from "@/lib/clearance";
@@ -17,7 +18,7 @@ const entries: Entry[] = [
 
 export const ledgerEntries = () => entries.filter((e) => receiptCleared(e.proof));
 
-export function Ledger({ n, entries }: { n: string; entries: Entry[] }) {
+export function Ledger({ n, entries, caseHref }: { n: string; entries: Entry[]; caseHref?: string }) {
   return (
     <section id="proof" className="scroll-mt-20 bg-paper-2 py-24 md:py-28">
       <div className="wrap">
@@ -50,6 +51,13 @@ export function Ledger({ n, entries }: { n: string; entries: Entry[] }) {
             </li>
           ))}
         </ul>
+        {caseHref && (
+          <p className="mt-8">
+            <Link href={caseHref} className="label link !text-[12.5px] !text-ink">
+              How the judge works, and what it caught →
+            </Link>
+          </p>
+        )}
       </div>
     </section>
   );

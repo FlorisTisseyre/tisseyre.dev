@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Receipt } from "@/components/Receipt";
 import { SectionHead } from "@/components/SectionHead";
 import { receiptCleared } from "@/lib/clearance";
@@ -40,7 +41,7 @@ const steps: Step[] = [
 /** Steps whose every receipt is cleared for this build: a step's text is made of its claims. */
 export const methodSteps = () => steps.filter((s) => s.proofs.every(receiptCleared));
 
-export function Method({ n, steps }: { n: string; steps: Step[] }) {
+export function Method({ n, steps, caseHref }: { n: string; steps: Step[]; caseHref?: string }) {
   return (
     <section id="method" className="wrap scroll-mt-20 pb-28">
       <SectionHead
@@ -83,6 +84,13 @@ export function Method({ n, steps }: { n: string; steps: Step[] }) {
         step leaves a file, a commit or a number behind, so the method can be checked rather than
         believed.
       </p>
+      {caseHref && (
+        <p className="mt-8">
+          <Link href={caseHref} className="label link !text-[12.5px] !text-ink">
+            The method in full, step by step →
+          </Link>
+        </p>
+      )}
     </section>
   );
 }
