@@ -31,6 +31,24 @@ import { en as tanpiEn } from "@/content/receipts/tanpi/en";
 import { fr as tanpiFr } from "@/content/receipts/tanpi/fr";
 import { en as siteEn } from "@/content/receipts/site/en";
 import { fr as siteFr } from "@/content/receipts/site/fr";
+import { facts as craft } from "@/content/receipts/craft/facts";
+import { en as craftEn } from "@/content/receipts/craft/en";
+import { fr as craftFr } from "@/content/receipts/craft/fr";
+import { facts as triangle } from "@/content/receipts/triangle/facts";
+import { en as triangleEn } from "@/content/receipts/triangle/en";
+import { fr as triangleFr } from "@/content/receipts/triangle/fr";
+import { facts as literature } from "@/content/receipts/literature/facts";
+import { en as literatureEn } from "@/content/receipts/literature/en";
+import { fr as literatureFr } from "@/content/receipts/literature/fr";
+import { facts as intake } from "@/content/receipts/intake/facts";
+import { en as intakeEn } from "@/content/receipts/intake/en";
+import { fr as intakeFr } from "@/content/receipts/intake/fr";
+import { facts as bends } from "@/content/receipts/bends/facts";
+import { en as bendsEn } from "@/content/receipts/bends/en";
+import { fr as bendsFr } from "@/content/receipts/bends/fr";
+import { facts as loop } from "@/content/receipts/loop/facts";
+import { en as loopEn } from "@/content/receipts/loop/en";
+import { fr as loopFr } from "@/content/receipts/loop/fr";
 import { dict } from "@/i18n";
 import { formatShortDate, localize, otherLang, type Lang } from "@/i18n/config";
 import { typeset } from "@/i18n/typography";
@@ -48,14 +66,20 @@ export const facts = {
   ...atelier,
   ...career,
   ...site,
+  ...craft,
+  ...triangle,
+  ...literature,
+  ...intake,
+  ...bends,
+  ...loop,
 };
 
 export type ProofId = keyof typeof facts;
 
 const texts: Record<Lang, Partial<Record<ProofId, ProofText>>> = {
-  en: { ...jarvisEn, ...reviewEn, ...interfacesEn, ...combineEn, ...deterministicEn, ...tanpiEn, ...atelierEn, ...careerEn, ...siteEn },
+  en: { ...jarvisEn, ...reviewEn, ...interfacesEn, ...combineEn, ...deterministicEn, ...tanpiEn, ...atelierEn, ...careerEn, ...siteEn, ...craftEn, ...triangleEn, ...literatureEn, ...intakeEn, ...bendsEn, ...loopEn },
   // French with its no-break spaces (src/i18n/typography.ts), on /fr and wherever it stands in for English.
-  fr: typeset({ ...jarvisFr, ...reviewFr, ...interfacesFr, ...combineFr, ...deterministicFr, ...tanpiFr, ...atelierFr, ...careerFr, ...siteFr }),
+  fr: typeset({ ...jarvisFr, ...reviewFr, ...interfacesFr, ...combineFr, ...deterministicFr, ...tanpiFr, ...atelierFr, ...careerFr, ...siteFr, ...craftFr, ...triangleFr, ...literatureFr, ...intakeFr, ...bendsFr, ...loopFr }),
 };
 
 const ids = Object.keys(facts) as ProofId[];

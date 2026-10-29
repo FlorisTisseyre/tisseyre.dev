@@ -1,0 +1,307 @@
+.panels {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+}
+
+@container fig (min-width: 620px) {
+  .panels {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.h {
+  margin: 0;
+  font-size: 17.5px;
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+.sub {
+  margin: 2px 0 10px;
+  font-size: 14.5px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.box {
+  flex: 1;
+  border: 1px solid var(--faint);
+  border-radius: 6px;
+  background: var(--paper);
+  padding: 10px 10px 8px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.tab {
+  padding: 3px 9px;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.tabOn {
+  border-color: var(--ink-2);
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.callout {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--ink-2);
+  border-radius: 50%;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ink);
+  vertical-align: 1px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.25;
+}
+
+.table th {
+  padding: 0 4px 6px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: middle;
+}
+
+.table td:first-child {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.table th:last-child,
+.table td:last-child {
+  width: 1%;
+  text-align: center;
+}
+
+.pill {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1px solid var(--faint);
+  border-radius: 999px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.more {
+  margin: 8px 4px 0;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.notes {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+
+.notes li {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  margin-top: 4px;
+}
+
+.notes .callout {
+  transform: translateY(3px);
+}
+
+/* The brain drawing */
+.brain {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  margin-inline: auto;
+  overflow: visible;
+}
+
+.ring {
+  fill: none;
+  stroke: var(--ink);
+  stroke-opacity: 0.14;
+  stroke-dasharray: 2 5;
+}
+
+.belt {
+  fill: var(--ink);
+  fill-opacity: 0.25;
+}
+
+.edge {
+  stroke: var(--ink);
+  stroke-opacity: 0.5;
+  stroke-width: 1.2;
+}
+
+.peer {
+  fill: none;
+  stroke: var(--ink);
+  stroke-opacity: 0.65;
+  stroke-width: 1.3;
+}
+
+.assoc {
+  fill: none;
+  stroke: var(--ink);
+  stroke-opacity: 0.6;
+  stroke-width: 1.1;
+  stroke-dasharray: 1.5 4;
+}
+
+.solid {
+  fill: var(--ink);
+}
+
+.node {
+  fill: var(--paper-3);
+  stroke: var(--ink);
+  stroke-width: 1.4;
+}
+
+.hollow {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.4;
+}
+
+.dashed {
+  stroke-dasharray: 2 2;
+}
+
+.cold {
+  opacity: 0.38;
+}
+
+.sm {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  fill: var(--muted);
+}
+
+.toolLabel {
+  font-size: 11px;
+}
+
+.subText {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 15.5px;
+  fill: var(--ink);
+}
+
+.agentText {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 13.5px;
+  fill: var(--ink);
+}
+
+.acc {
+  fill: var(--accent);
+}
+
+.accLine {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+}
+
+.accShape {
+  fill: var(--paper);
+  stroke: var(--accent);
+  stroke-width: 1.6;
+}
+
+.accText {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  fill: var(--accent);
+}
+
+.call circle {
+  fill: var(--paper);
+  stroke: var(--ink-2);
+  stroke-width: 1;
+}
+
+.call text {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-anchor: middle;
+  fill: var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pulse 2.4s ease-out infinite;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}

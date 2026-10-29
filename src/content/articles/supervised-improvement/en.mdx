@@ -1,0 +1,125 @@
+import { Loop } from "@/components/figures/supervised-improvement/Loop";
+
+export const metadata = {
+  title: "My products don't learn on their own. They have a loop.",
+  summary:
+    "No retrained model, no weight that moves. Yet a maths tutor, a reconciliation engine, a writing studio, the layer above my agents and my dictation get better turn after turn, through the same loop: observe, add the case to the set, change, replay everything, compare. And a human keeps or reverts.",
+  date: "2026-10-29",
+  kicker: "Essay · Method",
+  length: "9 min",
+  clearance: ["employer-contract", "user-consent"],
+};
+
+<Lead>On 8 October, I wrote to an agent that our system “has to be self-learning” <Receipt id="loop-self-learning" />. The word was wrong. Nothing I build learns on its own: no retrained model, no weight that moves. Nothing is frozen either. These systems get better turn after turn, through the same loop, and a human closes it. I call it supervised continuous improvement.</Lead>
+
+## The loop
+
+Seven steps, always the same:
+
+1. **Observe** real use: metrics, transcripts, reports.
+2. **Detect** a case that could go better.
+3. **Add it to the case set.** It becomes a test, and it stays there.
+4. **Change** the prompt, the code or the rule.
+5. **Replay everything**: the whole set, not just the case that triggered the change.
+6. **Compare** before and after, in numbers.
+7. **Keep or revert.** A human decides.
+
+<Loop
+  steps={[
+    { title: "Observe", sub: "use, metrics, reports" },
+    { title: "Detect", sub: "a case could go better" },
+    { title: "Add to the set", sub: "the case becomes a test" },
+    { title: "Change", sub: "prompt, code or rule" },
+    { title: "Replay everything", sub: "the whole set, not one case" },
+    { title: "Compare", sub: "before / after, in numbers" },
+    { title: "Keep or revert", sub: "a human decides" },
+  ]}
+  set={{ title: "The case set", lines: ["only ever grows", "replayed whole"] }}
+  add="cases go in"
+  replay="everything is replayed"
+  loop="then we observe again"
+  caption="The same loop in all five examples. The case set sits in the middle: you add to it, you never empty it, you replay it whole. The last step is a human decision."
+/>
+
+Nothing new in the principle. It's Shewhart's cycle (1939), taken to Japan by Deming in 1950, which he called in 1993 a cycle “for learning and improvement”: the study step compares what you observe with what you predicted <Receipt id="ref-pdsa" />. Teams building with models have found the same thing again: tests replayed on every change, and a set that grows with each new failure observed <Receipt id="ref-evals" />.
+
+What changes with agents is the price of a turn. When I recalibrated the judge that reviews my agents' commits, replaying 23 of my past reviews cost $1.56 <Receipt id="revue-replay" />. At that price, the loop can run every day. Here are five real loops.
+
+## tanpi: the student reports, the set replays
+
+tanpi is the maths practice site I built for a teacher and her class ([the case study](/work/tanpi)). Until 20 September, a student's report always came in with the same text: we knew an exercise was bothering someone, never why. That day, the circuit was rebuilt. The student picks from five categories written in their own words (“I was right and it marked me wrong”), and the report carries the screen they had in front of them. Each report takes 20 confidence points off the exercise; below 50, it goes to review. Once handled, the answer shows on the student's home page until they click “Seen” <Receipt id="tanpi-flag-circuit" />. The loop comes back to whoever opened it.
+
+The same day, two reports (grader feedback displayed badly, a formula left as raw code) were fixed, each with a test that replays its symptom. After the day's four fixes, we replayed the grader's calibration, its 80 scripts: 61 exact, no two-notch gap, exactly as before. We kept it. The grader's doc puts it better than I can: a prompt tweak that shifts the judgement without anyone knowing is exactly what this measurement exists to catch <Receipt id="tanpi-flag-day" />.
+
+“Revert” happens too. On the harness that measures the exercise-generation prompt, style errors went from 19 to 2. Along the way, an instruction added for a one-off incident made one correction in four unreadable. The measurement showed it, and the instruction was removed <Receipt id="tanpi-gen-harness" />.
+
+And the domain expert comes into the loop. The teacher reviewed 40 generated exercises: 24 commented, 19 edited. Five minutes later, her remarks had become a style guide, then rules checked by a script. In the next round, on 20 exercises run through those rules, she left a single comment <Receipt id="tanpi-review-rules" />.
+
+## Reconciliation: replaying a whole day
+
+In the spring, at a Paris scale-up, I worked on a reconciliation engine: it matches, line by line, the operations of two systems that describe the same reality. The cases worth digging into came from three sources: human reports, the daily replay sorted by worst score, and an analysis written by an agent for each scope of the day <Receipt id="recon-replay" />.
+
+Two case sets: twelve frozen real days, and a non-regression set of 21 operations, each with its expected result and the reason why. A script pulled an operation out of a day and added it to the set <Receipt id="recon-cases" />. On every change, we replayed everything; a single line that differed from what was expected, and the replay failed.
+
+The iteration that convinced me took less than a day. A real case enters the set, failing. Four minutes later, a fix: a guard. The next morning, a second case, from another day, shows the guard is too broad: it was blocking six legitimate matches. Half an hour later, it's tightened and both cases pass <Receipt id="recon-ab" />. Fixing A had broken B. Only replaying the whole set could see it.
+
+The most useful lesson came from a flaw in the loop. The reference day was read back from the live system, and its scope kept moving: the report for the same day covered 16, then 19, 23 and 27 scopes depending on when it ran <Receipt id="recon-moving-day" />. A before/after on a moving target proves nothing. Only the frozen cases gave an honest comparison. The pace, for its part, held: 47 versions in under a month <Receipt id="recon-cadence" />.
+
+## The studio: an agent that reviews an agent
+
+A novelist revises her novel in conversation with an agent built into the studio I made for her ([the case study](/work/atelier)). That agent is a Claude. To improve it, I have another Claude, my development agent, read what the first one went through: the raw transcripts of its sessions, the state of the conversations, and the book's history, where each version carries the message that asked for it <Receipt id="atelier-observe-sources" />.
+
+On the evening of 21 October, I ask my development agent how full the context is: she hasn't switched conversations all afternoon. The transcript answers: an automatic compaction at 18:21, at almost 967,000 tokens. First try, compacting from 400,000: the compaction landed mid-turn. I said “not good”, and it was reverted seven minutes later. Second try: the studio compacts by itself, between two turns, above 300,000. Over her 19 sessions up to 28 October: no forced compaction any more, six triggered by the studio, and a context that peaks at 493,000 tokens against 962,000 <Receipt id="atelier-compaction" />.
+
+The same night, her agent tells the novelist it's “unable” to delete a chapter. It was true: it had no tool for that. Nine minutes later, it has one. The real trial revealed a second defect, a chapter that disappeared and then came back; it now has its test, red without the fix <Receipt id="atelier-delete" />.
+
+Sometimes it's my request the loop corrects. I wanted an instruction: no more writing in the first volume unless explicitly asked. The development agent recommended a lock in the code, because her agent “would follow [an instruction] almost always, but nothing would stop it from writing”. The explicit request became a gesture: a padlock she opens for a single message <Receipt id="atelier-lock" />.
+
+It's the most fragile of the five loops. The tests check the mechanics around the model with a fake agent, one test per incident; no set of conversations is replayed to judge the model itself <Receipt id="atelier-no-eval" />. That's the next step up.
+
+## Jarvis watches itself work
+
+Jarvis, the layer I built on top of my agents ([the case study](/work/jarvis)), is its own first subject of observation.
+
+At the end of a session, the `retro` skill rereads what happened and keeps only real events: a breakage, a correction from me, a repeated friction. Three lessons at most, each sent where it will be read: a mechanical check first, docs as a last resort. Its instruction says it: a retro that produces three lines of docs has failed <Receipt id="jarvis-retro" />. When it's the tooling that gets stuck, `/harness` writes the finding into an inbox that a dedicated session works through <Receipt id="jarvis-harness-inbox" />.
+
+The judge that reviews my agents' commits ([the case study](/work/proof-review)) learns from my reviews. Each verdict becomes a label, completed by what happened after the push. A candidate lesson is replayed on my past reviews and only proposed if it adds no miss; I adopt it, or not <Receipt id="revue-loop" />. The only one adopted so far took misses from 1 to 0 on its replay, at the cost of one more over-cautious call <Receipt id="revue-lesson" />. I calibrate it on my own reviews rather than on a fixed rubric, and research says why: you need criteria to grade, but grading moves the criteria <Receipt id="ref-judges" />.
+
+## The most recent: my dictation
+
+I dictate some of my prompts. Since 26 October, a daily task tunes the dictation. Every take is kept with its audio. An agent writes the reference text, taking as ground truth my own corrections in the prompt sent right after: my edits are free labels. It proposes vocabulary and corrections, replays every take, and only keeps the change if it makes fewer errors overall and no take gets worse. Here, the human doesn't step in on every turn: I wrote the rule, and each tuning is a commit I can undo <Receipt id="dictation-loop" />.
+
+| Day | Reference takes | Word errors, before → after | Decision |
+|---|---|---|---|
+| 26 Oct | 1 | 14.0% → 9.6% | kept |
+| 27 Oct | 52 | 3.0% → 2.6% | corrections kept, vocabulary set aside: 2 takes got worse |
+| 28 Oct | 93 | 3.4% → 3.1% | corrections kept, vocabulary set aside |
+
+<Receipt id="dictation-scores" />
+
+The score goes from 2.6% to 3.4% from one day to the next, and it isn't a regression: the set grew by 41 takes. A before/after only compares on the same set.
+
+## What these loops have in common
+
+**The case set never shrinks.** A case goes in because we saw it fail. It stays so we never see it fail again.
+
+**You replay everything.** The case that triggered the change almost always passes. What you're looking for is case B, broken by the fix for A.
+
+**The baseline is frozen.** A day read back live, a set that grew between two measurements: comparing on a moving baseline means measuring the baseline.
+
+**The last word is human.** A model can propose, judge, replay. Keeping or reverting is me, the teacher or the novelist, or a rule I wrote before measuring. And reverting must cost a rollback, not a negotiation.
+
+## What this isn't
+
+It isn't machine learning: no model learns. What changes is a prompt, code or a rule, and every change is a commit a human can read and undo. The set only knows what we've observed, so a defect nobody reports stays invisible. And a loop can stop without a sound. In tanpi, nobody watches the report counter yet, and the evaluation sets haven't moved since 20 September <Receipt id="tanpi-loop-gaps" />. A loop that hasn't turned in a month is an intention, not a loop.
+
+## How to apply it
+
+1. **Start with the set, not the model.** Ten real cases with their expected result and the reason why are worth more than an overall score.
+2. **Make adding a case trivial.** A script that pulls the case out of production, the transcript or the report. If adding a case takes an hour, nobody will do it.
+3. **Turn your users' corrections into your labels.** A categorised report, an edit, a refusal: that's ground truth that costs nothing.
+4. **Replay everything on every change, on a frozen baseline.**
+5. **Write the rule that decides before you measure.** “Fewer errors and no take worse”, “no miss added”. Without it, you'll always find a reason to keep.
+6. **Date the last case added.** If it's a month old, the loop has stopped.
+
+These systems don't become intelligent on their own. They get better because every defect observed leaves a trace that doesn't fade, and because at every turn, someone decides what stays.

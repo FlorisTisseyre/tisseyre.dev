@@ -1,0 +1,140 @@
+import { CloseBands } from "@/components/figures/software-that-bends/CloseBands";
+import { GridVsTree } from "@/components/figures/software-that-bends/GridVsTree";
+
+export const metadata = {
+  title: "The interface bends, not me",
+  summary:
+    "Software sorts us into its grids: tasks, numbers, one repository per tab. My thinking moves like a tree, by association and by coming back to things. To steer my agents, I built the opposite: an interface that takes the shape of my head, with mental load as its only compass.",
+  date: "2026-10-29",
+  kicker: "Essay · Interfaces",
+  length: "9 min",
+  clearance: ["employer-contract"],
+};
+
+<Lead>People like to joke that there's nothing soft about *soft*ware. The joke works because it's true. For twenty years, I've been the one bending to software. With agents that write an interface in minutes, I wanted to try the opposite: an interface that takes the shape of my thinking.</Lead>
+
+## Software sorts, the mind associates
+
+The word did promise flexibility. When John Tukey put it in print in 1958, *software* was the part of the calculator you program, as opposed to the *hardware*, the tubes and the wires <Receipt id="lit-tukey-software" />. The part you could change. In practice, we're the ones who change.
+
+A ticketing tool sorts me into numbered rows. An agent cockpit opens one repository per tab. A dashboard shows me everything, all the time. Each grid has its own logic, and it's up to me to translate my day into it.
+
+The observation is eighty years old. In 1945, Vannevar Bush wrote that our trouble finding information comes from “the artificiality of systems of indexing”. Then: “The human mind does not work that way. It operates by association.” <Receipt id="lit-bush-association" />
+
+In 2004, two researchers followed analysts, developers and managers. They don't organise their day in tasks, but in much broader “spheres”: about ten in parallel, around 12 minutes in each before switching. Tools, though, stay cut up by task, and it's left to people to stitch the pieces together <Receipt id="lit-working-spheres" />. Don Norman had a name for this: a “machine-centered” orientation, which relegates people to a supporting role they are least suited for <Receipt id="lit-norman-machine" />. In 2025, Ink & Switch put it in one line: we're forced to adapt our workflow to fit our software, when it should be the other way round <Receipt id="lit-malleable" />.
+
+I lived it one night in October. I was trying Orca, a widely followed agent cockpit <Receipt id="combine-orca-trial" />. It ties every task to one repository; my subjects span several. At 1:49 a.m., I wrote to the agent: “why is Orca hooked on one repo”. A quarter of an hour later, I was proposing to reorganise everything “to fit Orca, if that gets the square pegs into round holes”. Then: “I feel I'm tying my head in knots with Orca when it was supposed to make my life simpler” <Receipt id="tree-orca-square" />. The wrong reflex, live: bending my head to the tool.
+
+## My thinking is a tree, but not just a tree
+
+On 3 October, I was looking for a way to follow agents moving in parallel towards the same goal. I wrote: “Some humans, like me, think in trees. The key point is being able to share with the agent a mental picture of progress […] and of current or coming obstacles.” <Receipt id="tree-thinking" /> The agent gave me three tidy mockups. I turned them down: “very conformist”, each one looked like a project-management course. The next day, three more, and “still that feeling of a hyper-complex dashboard”, when what I was after was “an ultra-simplified, ultra-striking picture” <Receipt id="tree-conformist" />.
+
+I'm wary of the term, though. “Tree-shaped thinking” comes from writing on giftedness, much of it aimed at the general public. A child psychiatrist pointed out in 2023 that this way of thinking isn't exclusive to the gifted, and I found no study that measures it <Receipt id="lit-arborescence" />. I keep it as a description of how I work, not as a diagnosis. What's solid lies elsewhere, in three points.
+
+**A hierarchy helps you find things.** In 1969, word lists presented as a tree were recalled two to three times better than the same words in random order: the tree serves as a retrieval plan <Receipt id="lit-bower-hierarchy" />. Even with a good search engine, people find their files by browsing their folders; they estimate they search in only 4 to 15% of cases, mostly when they've forgotten where something is <Receipt id="lit-navigation-preference" />. And under MRI, browsing folders draws on regions close to the ones we use to find our way in physical space <Receipt id="lit-navigation-brain" />.
+
+**But memory isn't a pure tree.** The hierarchical model of semantic memory (Collins and Quillian, 1969) was soon challenged: familiarity and typicality explain response times better, hence Collins and Loftus's network of associations in 1975. In 2012, a replication concluded that we can sort things into a hierarchy, but that doing so is “difficult and avoided whenever possible” <Receipt id="lit-hierarchy-avoided" />. Christopher Alexander said the same of cities in 1965: the ones planners draw are trees, living cities are semilattices, where one element belongs to several sets <Receipt id="lit-alexander-semilattice" />.
+
+**And thinking works by coming back.** The urge to return to an interrupted task is well established; the famous better memory for unfinished tasks, the Zeigarnik effect, doesn't survive the meta-analysis <Receipt id="lit-zeigarnik-meta" />. To resume, you need a cue: a suspended goal only comes back if something brings it to mind <Receipt id="lit-goal-cues" />.
+
+A tree to find my way, associations to think, resumption points to come back. That's the shape I gave the Jarvis brain. I didn't draw it from this research: neither its code nor its design document cites any of it <Receipt id="tree-no-cogsci" />. I looked the work up afterwards, to test my intuition against it.
+
+## The brain: a tree that breathes
+
+<GridVsTree
+  grid={{
+    title: "Software: a grid",
+    sub: "I translate my day into its logic",
+    tabs: ["storefront", "api", "infra"],
+    columns: { id: "No.", title: "Title", status: "Status" },
+    rows: [
+      { id: "ABC-212", title: "VAT rounding", status: "In progress", dot: true },
+      { id: "ABC-213", title: "Typo in search", status: "Review", dot: true },
+      { id: "ABC-219", title: "Payment reminders", status: "Blocked", dot: true },
+      { id: "ABC-224", title: "German copy", status: "To do" },
+      { id: "ABC-230", title: "Audio cards", status: "In progress", dot: true },
+      { id: "ABC-231", title: "Trial feedback", status: "Review", dot: true },
+      { id: "ABC-238", title: "Garden plan", status: "To do", dot: true },
+      { id: "ABC-241", title: "Name the mods", status: "In progress", dot: true },
+    ],
+    more: "… and every other row",
+    notes: ["numbers", "one repository per tab", "everything signals, all the time"],
+  }}
+  tree={{
+    title: "The brain: a tree",
+    sub: "it takes the shape of my day",
+    label: "The Jarvis brain: the daemon at the centre, a ring of spaces, their subjects sized by attention, their agents as diamonds, only two signals, a sleeping subject faded. Fictional data.",
+    core: "jarvisd",
+    spaces: ["Jarvis", "Northwind", "Studio"],
+    subjects: ["brain", "mods", "checkout", "search", "flashcards", "garden · asleep"],
+    agents: ["brain-zoom", "mods-naming", "checkout-tax", "search-typo", "flashcards-audio"],
+    tool: "tool in use",
+    fictional: "fictional data",
+    notes: ["names", "size follows my recent attention", "only two signals: “?” and the eye", "asleep: off the screen"],
+  }}
+  caption="Fictional data. On the left, I translate my day into the tool's logic. On the right, the tool takes the shape of my day: names, a size that follows my attention, only two signals, a sleeping subject that fades."
+/>
+
+The brain is the view of all my agents <Receipt id="jarvis-brain" />. At the centre, the daemon. Around it, a ring of spaces; each gets a sector sized by what it holds. On the next ring, its subjects. Just outside each subject, its agents, as diamonds <Receipt id="tree-rings" />. On the left, the same tree as a list: space, subject, agent, and a single line saying what the agent is doing or what it needs from me.
+
+Everything has a name: `checkout-tax`, `search-typo`. On 29 October, I wrote that juggling numbered ticket references was “pretty poor for mental load”, and asked for “names that carry meaning for the human I am, with his limited mental load”. That same day, tickets and agents had names <Receipt id="tree-names" />.
+
+On this tree, three things mimic thinking.
+
+**Associations.** Two agents that have written to each other are joined by a line. Tools, mods and skills form a belt around the circle: they light up when an agent uses them, fade within 30 minutes, and the ones in use turn towards the agents calling them <Receipt id="tree-associations" />. The tree gives the address, the lines give the links.
+
+**Activation that fades.** A subject grows and beats mostly with my attention: a request I type or a question I answer counts 1, an agent's tool call 0.05. Heat loses half its value in 6 hours; last night's work is still warm this morning <Receipt id="tree-heat" />. Bush had already noted it of memory: trails that are not frequently followed are prone to fade <Receipt id="lit-bush-association" />.
+
+**One signal per need.** On the whole graph, only two signs pulse: a “?” when an agent is waiting for an answer, an eye when commits are waiting for my review <Receipt id="jarvis-brain" />. Pirolli and Card talk about information “scent”: nearby cues that tell you where it's worth going <Receipt id="lit-information-scent" />. What expects nothing of me must cost me nothing. What the agent writes, I covered in [Show, don't write](/writing/show-dont-write); here it's the shape of the whole screen.
+
+## Stable, not frozen
+
+On the evening of 27 October, I asked for the graph to “move a bit” when I click. By the next morning, hovers and highlights were tripping over each other. I wrote that the graph was “great but the graphical glitches make it painful to use and add to the mental load”. Six minutes later the rule was in the code: nodes never move on a click, only the chosen node grows. Then just two modes: normal and highlighted <Receipt id="tree-stable" />.
+
+Research points the same way. Menus that reorganise themselves according to use are slower than fixed menus, and participants preferred the menus they adjusted themselves <Receipt id="lit-static-menus" />. Shaping itself to the mind doesn't mean moving all the time. The form follows use while moving as little as possible; nothing slides under the pointer.
+
+## Closing in my head, closing on screen
+
+The sentence that guides the rest dates from 28 October: “giving something my attention necessarily means it takes room in my mind, and so in the window”. Launching an agent on a new subject takes focus: the panel opens wide. Then, “as soon as I trust the agent is launched, on track and autonomous, I close the subject in my mind and in the interface” <Receipt id="tree-mind-window" />.
+
+<CloseBands
+  screen="Screen"
+  mind="Head"
+  phases={[
+    { name: "Launch", sub: "focus: wide open", level: 1 },
+    { name: "On track", sub: "one line", level: 0.18 },
+    { name: "Asleep", sub: "handover + wake-up", level: 0, mark: "handover" },
+    { name: "Closed", sub: "neither on screen nor in my head", level: 0 },
+    { name: "Wake-up", sub: "a cue", level: 0, mark: "cue" },
+    { name: "Resume", sub: "from the written state", level: 0.5 },
+  ]}
+  caption="The room a subject takes on screen follows the room it takes in my head. Closing is only safe if resuming is prepared."
+/>
+
+A place on screen, a place in my head. The rule produced three mechanisms.
+
+- **Putting to sleep.** On 20 October at 8:50, I wrote about a subject waiting on someone: “I don't want to keep being reminded of this subject”. By 9:10, `veille` existed: the subject leaves “the screen and the head”, with a handover and what should wake it <Receipt id="tree-veille" />. The handover is the resumption cue my head no longer has to carry.
+- **Resuming from a written state.** Each subject keeps a state file of 4 KB at most, rewritten whenever a step closes; a new session opens from that file alone <Receipt id="jarvis-state-file" />. On 27 October, I asked for better: that on opening, the subject presents “only the result of a process that ran well before”. The brief arrived in the brain that same morning, marked “old” when the subject has moved since <Receipt id="tree-brief" />. It's Otto's notebook, Clark and Chalmers's example of the extended mind: a memory outside the head, always there, that you rely on. The thesis is still disputed <Receipt id="lit-extended-mind" />, and I don't need to settle it: all I need is for the file to be right.
+- **Refusing the list.** On 21 October, the first version of my maintenance tool gave me what software does by default: a task list and a log. I turned it down: “you're giving me a task list and a log where all I do is load useless information into my head” <Receipt id="tree-ktlo-list" />. A list you have to reread is a burden, not a help.
+
+## What I don't know yet
+
+The brain has existed since 26 October. I haven't measured its effect on me: time saved, subjects followed at once, decisions per day. Until that measurement exists, this essay describes a design, not a gain.
+
+I do know what kills it: an interface that fits the mind but answers in three seconds betrays it. On 28 October, I judged the result of my latest sessions “a disaster”: the interface meant to lighten mental load had “a latency that drives you mad” <Receipt id="tree-latency-verdict" />. I measured instead of guessing: from 3–5 seconds down to 17 milliseconds <Receipt id="ui-latency" />.
+
+## How to apply it
+
+1. **Draw the person's units, not the tool's.** For me: spaces, subjects, agents. Not tickets, repositories or tabs. If the tool imposes its unit, the person will spend the day translating.
+2. **A short tree to find your way.** Three levels are enough. Each node keeps its place: memory for places does the rest.
+3. **Links to associate.** The tree gives the address; the cross-links, who talks to whom, who uses what, light up when you look.
+4. **Measure the person's attention, not the machine's activity.** What heats up is what they worked on, and it cools down by itself.
+5. **A place on screen is worth a place in the head.** What expects nothing doesn't blink. Two signals, not ten.
+6. **Make closing safe.** A written handover and a wake-up condition. Without them, the head keeps the subject open, just in case.
+7. **Resume from a state prepared in advance.** On opening, the result, not a wait.
+8. **Names, not numbers.** A number needs one more lookup table, in the head.
+9. **Treat every glitch as load.** A screenshot, a fix, the same day.
+
+Software was never soft. Now that an agent writes an interface in minutes <Receipt id="jarvis-board" />, it can become so, provided you give it the shape of the head, not the shape of a spreadsheet.
+
+[The brain runs on fictional data in the demo →](/demos/jarvis)

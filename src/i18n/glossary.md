@@ -63,5 +63,17 @@ Fixed translations for the translator agent (.claude/skills/translate). One line
 | en remote, en full remote | remote, fully remote | |
 | autrice, romancière | author, novelist | Atelier |
 | palier (tanpi) | level | badge level |
+| jeu de cas | case set | |
+| passation | handover | |
+| veille, mettre en veille | asleep, put to sleep | the tool keeps its name `veille` |
+| sommet (du triangle) | corner | |
+| Possible 2026 | 2026 possible | triangle corner |
+| fiche de lancement | form | |
+| Dégrossir · Confronter · Prêt | Rough out · Confront · Ready | refining steps |
+| faire mûrir | ripen | |
+| signalement | report | tanpi |
+| charge mentale | mental load | |
+| état de référence | baseline | |
+| geste | move | |
 
 Forms, French → English: « » → “ ”; `2 143` → `2,143`; `0,22 $` → `$0.22`; `16 M€` → `€16M`; `−97 %` → `−97%`; `9 h 53` → `09:53`; no space before `: ; ? !`. A quotation keeps its language: Floris's own words are French and get translated; a quote from an English source (a paper, a product label, the judge's instructions) stays as it is in both.

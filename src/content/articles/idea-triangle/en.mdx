@@ -1,0 +1,159 @@
+import { AgentTimeline } from "@/components/figures/idea-triangle/AgentTimeline";
+import { IdeaTriangle } from "@/components/figures/idea-triangle/IdeaTriangle";
+
+export const metadata = {
+  title: "Proven, feasible, and nobody does it",
+  summary:
+    "Before building, I place the idea on three corners: what research has proven, what the best products do, what AI makes feasible this year. Innovation sits on the side the market hasn't taken yet. Agents cover all three in ten minutes; the verdict stays with me.",
+  date: "2026-10-29",
+  kicker: "Essay · Method",
+  length: "8 min",
+  clearance: ["employer-contract"],
+};
+
+<Lead>A new idea dies in one of two ways. Either I rebuild, less well, something that already exists. Or I build something research has known for a long time doesn't work. To avoid both, I now place every idea on three corners before the first line of code. Agents cover all three in a few minutes. I look at where it lands.</Lead>
+
+## Three corners
+
+Until now my method came in three steps: a survey of the leaders, what they don't solve, a new approach through AI ([the method](/work/method)). Research only came in through the back door, when a doubt brought it in. On 29 October I gave it equal standing: <Receipt id="triangle-origin">literature, the current market, what we could do in 2026 with AI. A triangle.</Receipt>
+
+Each corner answers one question.
+
+- **Literature: what is proven?** What research has measured about people and about models. It's cheap, and it often contradicts intuition.
+- **Market: what exists?** What the best products do, read in their documentation, in their code, or tried for real.
+- **2026 possible: what is feasible now?** What a model and agents allow this month, and didn't last year. The possible is proven with a prototype, not an opinion.
+
+A single corner gives you nothing. Research alone stays in the drawer, the market alone gives you parity, the possible alone gives you a gadget looking for a problem. What counts is the mix.
+
+## Four zones, four verbs
+
+<IdeaTriangle
+  label="A triangle. At the top, Literature: what is proven. Bottom left, Market: what exists. Bottom right, 2026 possible: what is feasible. The right side, between literature and the possible, is highlighted: build."
+  literature={{ name: "Literature", sub: "what is proven" }}
+  market={{ name: "Market", sub: "what exists" }}
+  possible={{ name: "2026 possible", sub: "what is feasible" }}
+  modernise={{ verb: "modernise", note: ["proven, sold,", "done by hand"] }}
+  verify={{ verb: "verify", note: ["sold, not proven"] }}
+  build={{ verb: "build", note: ["proven, feasible,", "and nobody does it"] }}
+  centre={{ verb: "reuse", note: ["all three: the state of the art"] }}
+  caption="On each side, the opposite corner is missing. I only build on one of them: the side the market hasn't taken."
+/>
+
+On a side, the opposite corner is missing; in the middle, all three are there. Each zone calls for a verb.
+
+| Zone | What you find there | What I do with it |
+|---|---|---|
+| All three corners | proven, sold, feasible: the state of the art | **reuse** it, without redoing it |
+| Research + market | proven and sold, but done by hand | **modernise**: the agent carries what the human used to carry |
+| Market + possible | sold because it's feasible, with no proof that it helps | **verify** before copying |
+| Research + possible | proven, feasible, and nobody does it | **build** |
+
+Innovation isn't an idea nobody has had. It's an idea that research supports, that AI makes feasible this year, and that no product offers yet.
+
+## Case 1: an agent born from an idea, not a task
+
+The idea, typed out raw on the morning of 29 October: in Jarvis, the cockpit I built on top of my agents, click “＋ Agent”, give it a title, throw the idea in as it comes and come back to it later. The agent would help me refine it; once it was ready, I would launch the execution. For mental load, that changes a lot: it gets closer to the way you work a fuzzy idea through with someone.
+
+### Ten minutes for three corners
+
+<Receipt id="triangle-ten-minutes">Ten minutes passed between my message and the committed report.</Receipt> The agent holding the idea started two others in parallel, one on research, one on the market. Each came back with its report in under four minutes.
+
+A third held the corner of the possible. I had started it twelve minutes earlier on a neighbouring question: the form you fill in before launching an agent. I had told it mine was “a worse Linear when it should be a better one”. It delivered <Receipt id="triangle-mockup">a clickable mockup in three steps, Rough out, Confront, Ready, seven minutes after my go-ahead, checked in a browser</Receipt>. Then <Receipt id="triangle-peers">it agreed on the vocabulary with the idea's agent</Receipt>, without me.
+
+<AgentTimeline
+  from="08:50"
+  to="09:20"
+  ticks={[
+    { at: "08:50", label: "8:50" },
+    { at: "09:00", label: "9:00" },
+    { at: "09:10", label: "9:10" },
+    { at: "09:20", label: "9:20" },
+  ]}
+  span={{ from: "09:03:53", to: "09:13:46", label: "10 min from the idea to the committed report" }}
+  rows={[
+    { at: "8:51", who: "Me", what: "the form", start: "08:51" },
+    { at: "8:55", who: "Me", what: "go-ahead: mockup", start: "08:55:26" },
+    { at: "8:55", who: "Agent · possible", what: "clickable mockup, checked", start: "08:55:26", end: "09:02:43" },
+    { at: "9:03", who: "Me", what: "the raw idea", start: "09:03:53" },
+    { at: "9:05", who: "Agent · market", what: "report in 3 min 22 s", start: "09:05:20", end: "09:08:43" },
+    { at: "9:05", who: "Agent · research", what: "report in 3 min 48 s", start: "09:05:31", end: "09:09:19", hot: true },
+    { at: "9:07", who: "Possible ↔ idea", what: "vocabulary aligned", start: "09:07", marks: ["09:07", "09:08:40"] },
+    { at: "9:08", who: "Agent · idea", what: "first draft: Zeigarnik", start: "09:08:40" },
+    { at: "9:10", who: "Agent · idea", what: "Zeigarnik dropped", start: "09:10:41", hot: true },
+    { at: "9:13", who: "Agent · idea", what: "commit", start: "09:13:46" },
+    { at: "9:19", who: "Me", what: "name rejected", start: "09:19:35" },
+  ]}
+  caption="29 October 2026, Paris time. One agent per corner. The report changes its footing at 9:10, a minute after the research came back."
+/>
+
+### Research corrects the premise
+
+The report's first draft, written while the research was still running, leaned on the Zeigarnik effect: an unfinished task would stay better in memory and come back by itself. The research agent returned less than a minute later. <Receipt id="lit-zeigarnik-meta">A 2025 meta-analysis finds no memory advantage for unfinished tasks.</Receipt> Only the urge to resume an interrupted task holds up.
+
+<Receipt id="triangle-zeigarnik">The report was rewritten on the spot</Receipt>, on firmer ground: <Receipt id="lit-plan-making">making a specific plan is enough to silence the intrusive thoughts of an unfinished goal</Receipt>, without finishing the goal.
+
+The nuance changes the design. Writing the idea down in a “later” list doesn't close the loop. The plan closes it. So the agent has to move the plan forward on every pass, not just keep the note. That corner corrected the idea before I'd written a line of it. It's the best value of the three.
+
+### Where the idea lands
+
+On the market side, <Receipt id="market-plan-first">everyone does “plan, validate, go” in a single session</Receipt>: Kiro, Spec Kit, Claude Code, Codex. The closest to my idea is Devin in Linear: <Receipt id="market-devin-linear">it comments on the ticket with a plan, its questions and a 🔴/🟠/🟢 confidence, then one click starts the work</Receipt>. <Receipt id="triangle-market-scan">No product I found holds an idea for several days.</Receipt> Matt Pocock's skills, `grill-me` first among them, run a remarkable inverted interview. But as I wrote that morning, <Receipt id="grill-brick">it's only one brick in refining an idea</Receipt>.
+
+On the triangle:
+
+| Zone | Here | What I do with it |
+|---|---|---|
+| All three | multiple-choice questions before acting, in plan modes; being interviewed by a model gives more informative specifications than a prompt written alone, for less effort <Receipt id="lit-gate" /> | I reuse the interview, with one recommended answer per question |
+| Research + market | a specific plan closes the loop <Receipt id="lit-plan-making" />; ticketing tools provide the template, but I fill it in alone | the agent interviews me and fills in the form field by field |
+| Market + possible | a confidence computed by the model; yet models struggle to tell a clear instruction from a vague one <Receipt id="lit-ambig-swe" /> | I don't copy it: “ready” is a counting rule, such as “3/4 · 2 to decide” <Receipt id="triangle-frame" /> |
+| Research + possible | an agent attached to the idea for several days, which looks up facts between passes; then an execution that restarts from a fresh context, because in a long, vague conversation the first assumptions stick <Receipt id="lit-lost-multiturn" /> | to build |
+
+The possible has its traps too. <Receipt id="lit-underspec">On vague operations instructions, coding agents (Claude Code, Codex, OpenCode) cross at least one action boundary in 56 to 68% of runs.</Receipt> So while refining, “don't code” can't be a sentence in the prompt. That same morning it became a mechanical guard, lifted by clicking Launch <Receipt id="triangle-guard" />.
+
+That leaves what the triangle doesn't do. The agent offered me three names for the concept. I turned all three down: <Receipt id="triangle-name">“If I were a recruiter, I'd dismiss this concept on the name alone.”</Receipt> In the same answer I settled what came next: the method first, as a skill; at launch, what looks to me like the same agent, running on a fresh context. Facts go to the agents. The verdict, the taste and the name stay with me.
+
+## Case 2: proof-based review, reread through the triangle
+
+In early October, while building my commit judge, I hadn't drawn any triangle. It was already there.
+
+- **Research + market.** Human code review is studied and tooled everywhere. Yet <Receipt id="lit-code-review">at Microsoft, finding defects remains the main reason to review, while reviews turn out to be less about defects than expected</Receipt>. I modernised it: I read last.
+- **Market + possible.** Every agent ends its turn with a summary, because a model writes well. <Receipt id="revue-trust-research">Two 2026 studies show those summaries raise trust more than they help find errors.</Receipt> A summary is a claim, not a proof.
+- **Research + possible.** A judge without the author's context, which demands facts from execution, for <Receipt id="revue-cost">$0.22 per judgement on average</Receipt>. <Receipt id="revue-orca">The best open-source agent IDE I read has neither a model reviewer nor a proof requirement.</Receipt> I built it. <Receipt id="proof-leak">One proof request caught a leak the diff was hiding.</Receipt>
+- **In the middle**, tests, lint, CI checks: reused as they are.
+
+The details: [make the agent prove it before reading its code](/writing/prove-it).
+
+## One agent per corner
+
+The three questions aren't new. Their price is. Each corner has its agent, and each agent its brief.
+
+- **Research.** A full reference for every claim, “unverified” otherwise, “don't invent papers”, and a final part: what the literature doesn't cover. Its limit is written down: it checks abstracts, not full texts. The papers cited here were checked again at their source pages on 29 October.
+- **Market.** A product, a date, a link; primary sources and inferences marked. The report ends with “searched, not found”, with the sentence that protects it: absence of evidence is not evidence of absence. For a product that matters, I read its code and try it ([I combine the best](/writing/combine-the-best)).
+- **Possible.** It prototypes: a clickable, throwaway mockup, checked in a browser the same day. I can't judge a rendering from a description. The possible isn't argued over, it's shown.
+
+They run in parallel and talk to each other when they need to. I keep what can't be delegated: saying where the idea lands, deciding, naming.
+
+## The triangle, tested on itself
+
+For this essay, I ran the triangle through its own research corner. The closest model is IDEO's trio: <Receipt id="lit-ideo-dvf">what is desirable for people, feasible with technology, viable for the organisation</Receipt>. Mine departs from it on three points.
+
+- **Literature alongside desirability.** Desirability is learned by interviewing users. Research already knows a lot about people, for almost nothing, and contradicts intuition: Zeigarnik showed it that morning.
+- **The market as a parts bin.** It isn't only a competitor: whatever lands in the middle, I take.
+- **A possible that moves.** It's <Receipt id="lit-adjacent-possible">Stuart Kauffman's “adjacent possible”, taken up by Steven Johnson</Receipt>: the moves available at a given moment. With models, that frontier moves every month. An idea filed in the research drawer in spring can move to the side to build in autumn. A triangle gets redrawn.
+
+On the other hand, I didn't survey the market for methods: so I don't claim nobody does this.
+
+## How to apply it
+
+1. **Write the idea down raw**, in one sentence or ten. No spec: the structure will come from the corners.
+2. **Start two agents in parallel** with the same description, one on research, one on the market. Demand checkable references, marked inferences and a “not found” section.
+3. **Have the possible shown the same day**: a clickable mockup or a throwaway prototype, checked in a browser.
+4. **Put each finding in a zone.** All three corners: reuse. Research and market: modernise. Market and possible: verify. Research and possible: build.
+5. **Let research correct the premise.** If a support doesn't hold, rewrite the thesis before the code, not after.
+6. **Keep the verdict.** Where the idea lands, what you decide, what it's called: none of that can be delegated.
+7. **Write down what the triangle didn't cover.** That's the list of what you'll have to measure.
+
+## What remains to be proven
+
+The triangle says where to build. It doesn't say whether it works. For the agent born from an idea, <Receipt id="triangle-research-gaps">research has no study of refinement over several days with the same agent, and no direct test of the mental-load thesis</Receipt>. That gap won't be filled by reading.
+
+What comes next gets measured: seeds per week, the share launched, the share abandoned, the delay between seed and launch, questions still open at launch, rework afterwards. Three weeks of numbers, and that will be another essay.
