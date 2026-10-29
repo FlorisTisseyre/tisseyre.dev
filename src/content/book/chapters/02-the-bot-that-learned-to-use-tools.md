@@ -74,8 +74,6 @@ And the table of past messages became `Memory`.
 
 The next morning, at 10:19, the bot learned to detect a tool call from the message rather than from the choice (I misspelled it "tollCalls" in the commit). At 10:33 the tools were injected from outside, which meant the loop no longer knew which tools existed. It just ran whatever it was given.
 
-The same day, 27 January, the Claude desktop app appeared on my laptop. I mention it because the dates sit next to each other, not because one caused the other. I don't know that it did.
-
 * * *
 
 <!-- scene: Agent | 30 January – 6 February 2025 | Home office -->

@@ -8,7 +8,7 @@ summary: Ten days of installing every assistant on the market, a morning of comm
 
 The laptop keeps a diary I never meant to write. Every tool leaves a folder behind, and every folder has a birth date.
 
-On 27 January 2025 a folder for the Claude desktop app appeared. On 29 January, an extension for GitHub Copilot's chat, inside Cursor. On 30 January, Cline, inside VS Code: an assistant that did not only answer, but opened files, ran commands and changed code on its own, step by step, asking before each one. On 5 February, Copilot itself, inside Cursor again.
+On 27 January 2025, the day the bot got its tools loop, a folder for the Claude desktop app appeared. I note the coincidence of dates; I don't know that one had anything to do with the other. On 29 January, an extension for GitHub Copilot's chat, inside Cursor. On 30 January, Cline, inside VS Code: an assistant that did not only answer, but opened files, ran commands and changed code on its own, step by step, asking before each one. On 5 February, Copilot itself, inside Cursor again.
 
 Four assistants in ten days, in three different editors. I don't have a single note that says why. It was the week the whole field seemed to move at once, and I can only report that I moved with it. Whether I had a new reason, a new machine or just a new impatience is a question I've left for later, with the others.
 
@@ -28,7 +28,7 @@ Here are the commit messages of that morning, as they stand in the history.
 > 12:29 — fix: switch back to IntercomMemory
 > 15:22 — feat: implement Message and MessageMapper interfaces for chat message handling
 
-And here is the next one, at 16:14:
+And here is the next one, at 16:14, the one from the end of the last chapter:
 
 > feat(bot): add interface Message to decouple from OpenAi
 
