@@ -140,8 +140,11 @@ export const receiptGates = {
  */
 export const entryGates: Record<string, Gate> = {};
 
-/** Files under public/ that only uncleared pages use: answer 404 with their pages. */
-export const assetGates: Record<string, Flag> = {
+/**
+ * Folders of public/images/, each with its gate (null = public). next.config.ts refuses to build
+ * while an image sits outside them, so a new one cannot ship ungated by accident.
+ */
+export const assetGates: Record<string, Gate> = {
   "/images/cases/jarvis": "employer-contract",
   "/images/cases/tanpi": "user-consent",
   "/images/cases/atelier": "user-consent",

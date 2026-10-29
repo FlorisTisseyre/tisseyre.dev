@@ -1,6 +1,18 @@
 import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
-import { unclearedPaths } from "./src/lib/clearance";
+import { readdirSync } from "node:fs";
+import { join, relative } from "node:path";
+import { assetGates, unclearedPaths } from "./src/lib/clearance";
+
+// Every image of public/images/ must sit in a folder classified in assetGates (src/lib/clearance.ts).
+const imagesDir = join(process.cwd(), "public/images");
+const unclassified = readdirSync(imagesDir, { recursive: true, withFileTypes: true })
+  .filter((e) => e.isFile())
+  .map((e) => `/${relative(join(process.cwd(), "public"), join(e.parentPath, e.name))}`)
+  .filter((file) => !Object.keys(assetGates).some((dir) => file.startsWith(`${dir}/`)));
+if (unclassified.length) {
+  throw new Error(`Images outside the folders of assetGates (src/lib/clearance.ts): ${unclassified.join(", ")}`);
+}
 
 const nextConfig: NextConfig = {
   pageExtensions: ["ts", "tsx", "md", "mdx"],
