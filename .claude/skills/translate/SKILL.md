@@ -49,7 +49,7 @@ States you act on (the others, `ok` and `source-missing`, are not yours):
 - Inline SVG: translate the text inside `<text>`/`<tspan>` and `aria-label`/`<title>`, nothing else.
 - Missing: create `en.mdx` next to `fr.mdx`. Orphan: `git rm` the `en.mdx`.
 
-**`ui:<key.path>`**: one string of `src/i18n/fr.ts` → the same key path in `src/i18n/en.ts` (array items by index: `cv.jobs.0.bullets.2`). Missing key: add it at the same place as in `fr.ts`. Keep the markup: `*emphasis*`, `[label](href)` (translate the label only), `{slot}` names untouched. Orphan: remove the key from `en.ts` (if `yarn typecheck` then fails, code still uses it: keep the key, say it in your last line).
+**`ui:<key.path>`**: one string of `src/i18n/fr.ts` → the same key path in `src/i18n/en.ts` (array items by index: `cv.jobs.0.bullets.2`). Missing key: add it at the same place as in `fr.ts`. Keep the markup: `*emphasis*`, `[label](href)` (translate the label only), `{slot}` names untouched. Orphan: remove the key from `en.ts`.
 
 **`receipt:<id>`**: the block `<id>` of `src/content/receipts/<topic>/fr.ts` → the same block in that topic's `en.ts`, same fields (`claim`, `chip`, `source`, `method`, `ref`, `access`). In `ref`, translate only the words; commit hashes, paths, file names, tool names stay. Facts (`facts.ts`: dates, strength, links) are not yours.
 
@@ -59,7 +59,7 @@ Never translate code: inline `code`, commands, paths, ids, component and prop na
 
 ```sh
 yarn i18n:lock --rev $REV <id> <id> …        # every unit you translated or deleted (adopted ones are done already)
-yarn i18n:status --rev $REV                  # must say "nothing to translate"
+yarn i18n:check --rev $REV                   # must pass: no English behind its French
 yarn lint && yarn typecheck && yarn build    # green before committing
 yarn i18n:commit "<what>"                    # e.g. "cases/jarvis, 3 receipts, 2 UI strings"
 ```
@@ -72,4 +72,5 @@ Your last line, alone: what you translated (`cases/jarvis, 3 receipts`) and the 
 
 - `yarn i18n:status` without `--rev` reads the working tree: someone's unsaved French would leak into English. Always `--rev $REV`.
 - `en.ts` files are loaded by Node's type stripping (scripts/i18n.mjs): keep them to `import type` plus the exported object; no runtime import, no enum.
-- A UI key used by code must exist in `en.ts` (the typecheck says so): English is the complete dictionary, French falls back to it.
+- `fr.ts` is the complete dictionary and gives its shape; a key missing from `en.ts` shows in French on the English site and does not fail the typecheck. Whether your English is complete, `yarn i18n:check` says, not the typecheck.
+- French is typed with plain spaces before `: ; ? !` and inside « » (the no-break spaces are added when it renders): English gets no space there, and “ ” for « ».

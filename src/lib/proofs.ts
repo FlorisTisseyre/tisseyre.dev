@@ -33,6 +33,7 @@ import { en as siteEn } from "@/content/receipts/site/en";
 import { fr as siteFr } from "@/content/receipts/site/fr";
 import { dict } from "@/i18n";
 import { formatShortDate, localize, otherLang, type Lang } from "@/i18n/config";
+import { typeset } from "@/i18n/typography";
 import type { ProofFacts, ProofText, ResolvedProof } from "./proof-format";
 
 export type { Proof, ProofFacts, ProofText, ResolvedProof, Strength } from "./proof-format";
@@ -53,7 +54,8 @@ export type ProofId = keyof typeof facts;
 
 const texts: Record<Lang, Partial<Record<ProofId, ProofText>>> = {
   en: { ...jarvisEn, ...reviewEn, ...interfacesEn, ...combineEn, ...deterministicEn, ...tanpiEn, ...atelierEn, ...careerEn, ...siteEn },
-  fr: { ...jarvisFr, ...reviewFr, ...interfacesFr, ...combineFr, ...deterministicFr, ...tanpiFr, ...atelierFr, ...careerFr, ...siteFr },
+  // French with its no-break spaces (src/i18n/typography.ts), on /fr and wherever it stands in for English.
+  fr: typeset({ ...jarvisFr, ...reviewFr, ...interfacesFr, ...combineFr, ...deterministicFr, ...tanpiFr, ...atelierFr, ...careerFr, ...siteFr }),
 };
 
 const ids = Object.keys(facts) as ProofId[];

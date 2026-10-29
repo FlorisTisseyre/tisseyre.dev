@@ -1,10 +1,11 @@
 // UI strings in English, translated from src/i18n/fr.ts (the source) by the translator agent. Do not edit by hand
-// once the French key exists: change the French, the translation follows (`yarn i18n:status`).
+// once the French key exists: change the French, the translation follows (`yarn i18n:status`). A key missing here
+// shows in French on the English site; nothing fails (strict check: `yarn i18n:check`).
 // Markup inside strings: *em*, [label](href), {slot} (src/i18n/rich.tsx). Keep it in a translation.
 // Only `import type` here: scripts/i18n.mjs loads this file with Node's type stripping.
 
 import type { fr } from "./fr";
-import type { Covers } from "./types";
+import type { Translation } from "./types";
 
 export const en = {
   site: {
@@ -538,4 +539,4 @@ export const en = {
     ],
   },
 
-} satisfies Covers<typeof fr>;
+} satisfies Translation<typeof fr>;
