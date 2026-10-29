@@ -31,6 +31,9 @@ import { en as tanpiEn } from "@/content/receipts/tanpi/en";
 import { fr as tanpiFr } from "@/content/receipts/tanpi/fr";
 import { en as siteEn } from "@/content/receipts/site/en";
 import { fr as siteFr } from "@/content/receipts/site/fr";
+import { facts as craft } from "@/content/receipts/craft/facts";
+import { en as craftEn } from "@/content/receipts/craft/en";
+import { fr as craftFr } from "@/content/receipts/craft/fr";
 import { dict } from "@/i18n";
 import { formatShortDate, localize, otherLang, type Lang } from "@/i18n/config";
 import type { ProofFacts, ProofText, ResolvedProof } from "./proof-format";
@@ -47,13 +50,14 @@ export const facts = {
   ...atelier,
   ...career,
   ...site,
+  ...craft,
 };
 
 export type ProofId = keyof typeof facts;
 
 const texts: Record<Lang, Partial<Record<ProofId, ProofText>>> = {
-  en: { ...jarvisEn, ...reviewEn, ...interfacesEn, ...combineEn, ...deterministicEn, ...tanpiEn, ...atelierEn, ...careerEn, ...siteEn },
-  fr: { ...jarvisFr, ...reviewFr, ...interfacesFr, ...combineFr, ...deterministicFr, ...tanpiFr, ...atelierFr, ...careerFr, ...siteFr },
+  en: { ...jarvisEn, ...reviewEn, ...interfacesEn, ...combineEn, ...deterministicEn, ...tanpiEn, ...atelierEn, ...careerEn, ...siteEn, ...craftEn },
+  fr: { ...jarvisFr, ...reviewFr, ...interfacesFr, ...combineFr, ...deterministicFr, ...tanpiFr, ...atelierFr, ...careerFr, ...siteFr, ...craftFr },
 };
 
 const ids = Object.keys(facts) as ProofId[];

@@ -1,0 +1,45 @@
+/* Shared frame of the articles' figures (src/components/figures/): drawn in the site's tokens, so they follow the
+   header's theme toggle, not only the system. Text stays text (HTML, or SVG sized for a 390px screen).
+   Each figure is a size container: its layouts switch on the width it gets, not on the window's. */
+
+.figure {
+  margin: 2.4em 0;
+  color: var(--ink);
+  container: fig / inline-size;
+}
+
+.body {
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper-2);
+  padding: 20px 16px;
+}
+
+@container fig (min-width: 540px) {
+  .body {
+    padding: 28px 30px;
+  }
+}
+
+.caption {
+  margin-top: 0.86em;
+  font-size: 0.875em;
+  line-height: 1.45;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+/* Small uppercase mono label, as the site's .label, a little larger for legibility. */
+.label {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.mono {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+}

@@ -134,6 +134,23 @@ export const receiptGates = {
   "prodfix-rollback": "employer-contract",
   "receipt-format": null,
   "receipt-build-check": null,
+  // Essay “engineer, not a coder”: public sources, the CV and the public workshop.
+  "orosz-product-minded": null,
+  "posthog-handbook": null,
+  "koen-method": null,
+  "career-start": null,
+  "arcelor-users": null,
+  "arcelor-operator": null,
+  "toyota-genchi": null,
+  "arcelor-lean": null,
+  "anaqua-roadmap": null,
+  "altran-workshops": null,
+  "adzic-impact-mapping": null,
+  "anthropic-work-study": null,
+  "workshop-augmented": null,
+  "workshop-tag-trap": null,
+  "workshop-quote": null,
+  "posture-agents": null,
 } satisfies Record<ProofId, Gate>;
 
 /**
