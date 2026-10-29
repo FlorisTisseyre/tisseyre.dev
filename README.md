@@ -31,7 +31,7 @@ Every claim carries a receipt. A receipt lives in `src/content/receipts/<topic>/
 
 ## Translation
 
-`scripts/i18n.mjs` knows every unit (`cases/<slug>`, `articles/<slug>`, `ui:<key>`, `receipt:<id>`) and `src/i18n/lock.json` records, for each English unit, the hash of the French it was translated from.
+`scripts/i18n.mjs` knows every unit (`cases/<slug>`, `articles/<slug>`, `ui:<key>`, `receipt:<id>`) and `src/i18n/lock.jsonl` records, for each English unit, the hash of the French it was translated from (one line per unit, merged by git as a union: parallel branches never conflict on it).
 
 ```sh
 yarn i18n:status [--rev HEAD] [--json] [--text] [--all]   # ok · stale · missing · adopt · orphan · French source missing

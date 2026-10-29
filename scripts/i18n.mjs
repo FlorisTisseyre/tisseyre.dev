@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // French is the source, English is derived. This tool says which English units are behind their French source,
-// and records which French text each English unit was translated from (src/i18n/lock.json).
+// and records which French text each English unit was translated from (src/i18n/lock.jsonl).
 //
 //   node scripts/i18n.mjs status [--rev <rev>] [--json] [--text] [--all] [--count]   always exits 0
 //   node scripts/i18n.mjs lock   [--rev <rev>] (<id>… | --adopt)
@@ -24,7 +24,10 @@ import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const LOCK = "src/i18n/lock.json";
+// One JSON object per line, sorted, merged by git as a union (.gitattributes): branches that lock different units
+// never conflict. A unit locked on two branches can come back twice: any line matching its French counts, and the
+// next `lock` keeps one.
+const LOCK = "src/i18n/lock.jsonl";
 const KINDS = ["cases", "articles"];
 
 const git = (args, input) =>
@@ -151,19 +154,33 @@ async function units(fr) {
 
 const hashOf = (u) => (u.fr === undefined || u.fr === null ? null : u.type === "entry" ? blobHash(u.fr) : valueHash(u.fr));
 
-const readLock = () => (existsSync(join(ROOT, LOCK)) ? JSON.parse(readFileSync(join(ROOT, LOCK), "utf8")) : {});
+/** id → its lock lines (usually one). */
+function readLock() {
+  const lock = {};
+  if (!existsSync(join(ROOT, LOCK))) return lock;
+  for (const line of readFileSync(join(ROOT, LOCK), "utf8").split("\n")) {
+    if (!line.trim()) continue;
+    const { id, ...entry } = JSON.parse(line);
+    (lock[id] ??= []).push(entry);
+  }
+  return lock;
+}
 
-/** One entry per line, sorted: two branches touching different units merge without conflict. */
+/** The line of a unit that matches its French, else its last one. */
+const lockOf = (lock, u) => lock[u.id]?.find((e) => e.fr === hashOf(u)) ?? lock[u.id]?.at(-1);
+
 function writeLock(lock) {
-  const ids = Object.keys(lock).sort();
-  const body = ids.map((id) => `  ${JSON.stringify(id)}: ${JSON.stringify(lock[id])}`).join(",\n");
-  writeFileSync(join(ROOT, LOCK), `{\n${body}${ids.length ? "\n" : ""}}\n`);
+  const lines = Object.keys(lock)
+    .sort()
+    .map((id) => JSON.stringify({ id, ...(Array.isArray(lock[id]) ? lock[id].at(-1) : lock[id]) }));
+  // e.g. {"id":"cases/jarvis","fr":"1a99dc207efc","at":"43ece39…"}: fr = hash of the French translated, at = its commit.
+  writeFileSync(join(ROOT, LOCK), lines.length ? `${lines.join("\n")}\n` : "");
 }
 
 function stateOf(u, lock) {
   const hasFr = u.fr !== undefined && u.fr !== null;
   const hasEn = u.en !== undefined && u.en !== null;
-  const locked = lock[u.id];
+  const locked = lockOf(lock, u);
   if (!hasFr) return hasEn ? (locked ? "orphan" : "source-missing") : null;
   if (!hasEn) return "missing";
   if (!locked) return "adopt";
@@ -197,7 +214,7 @@ async function status(opts) {
   const previous = new Map(); // at → Tree
   const describe = async (u) => {
     const item = { id: u.id, type: u.type, state: u.state, fr: u.frPath, en: u.enPath, hash: hashOf(u) };
-    const at = lock[u.id]?.at;
+    const at = lockOf(lock, u)?.at;
     if (at) item.at = at;
     if (u.type === "entry" && u.state === "stale" && at) item.diff = `git diff ${at.slice(0, 12)} ${rev ? rev.slice(0, 12) : ""} -- ${u.frPath}`.replace("  ", " ");
     if (opts.text && u.type !== "entry") {
@@ -272,10 +289,11 @@ async function lockCmd(opts) {
     lock[id] = rev ? { fr: hashOf(u), at: rev } : { fr: hashOf(u) };
     done.push(id);
   }
-  // Units that no longer exist in either language leave the lock.
+  // Units that no longer exist in either language leave the lock; a unit with two lines keeps the one that holds.
   for (const id of Object.keys(lock)) {
     const u = all.get(id);
     if (!u || ((u.fr === undefined || u.fr === null) && (u.en === undefined || u.en === null))) delete lock[id];
+    else if (Array.isArray(lock[id])) lock[id] = lockOf(lock, u);
   }
   writeLock(lock);
   console.log(`i18n lock: ${done.length} unit${done.length === 1 ? "" : "s"} recorded${rev ? ` against ${rev.slice(0, 7)}` : ""}`);
@@ -283,7 +301,7 @@ async function lockCmd(opts) {
 }
 
 /** English files and the lock: the only paths a translation commit may carry. */
-const ENGLISH = /^src\/(i18n\/(en\.ts|lock\.json|glossary\.md)|content\/(cases|articles)\/[^/]+\/en\.mdx|content\/receipts\/[^/]+\/en\.ts)$/;
+const ENGLISH = /^src\/(i18n\/(en\.ts|lock\.jsonl|glossary\.md)|content\/(cases|articles)\/[^/]+\/en\.mdx|content\/receipts\/[^/]+\/en\.ts)$/;
 
 function commit(opts) {
   const what = opts._.join(" ").trim();

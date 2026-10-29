@@ -1,0 +1,2 @@
+# One lock line per translated unit (scripts/i18n.mjs): branches locking different units merge without conflict.
+src/i18n/lock.jsonl merge=union

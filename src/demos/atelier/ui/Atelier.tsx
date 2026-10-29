@@ -1,4 +1,5 @@
 "use client";
+import type { Lang } from "@/i18n/config";
 
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
@@ -282,7 +283,8 @@ function Shell() {
   );
 }
 
-export function Atelier({ data }: { data: BookData }) {
+/** `lang`: the page's language, for the studio's own UI and book when they exist in French (English for now). */
+export function Atelier({ data }: { data: BookData; lang?: Lang }) {
   return (
     <StoreProvider data={data}>
       <Shell />

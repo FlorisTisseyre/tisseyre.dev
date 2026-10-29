@@ -10,14 +10,14 @@ const book = Literata({ subsets: ["latin"], style: ["normal", "italic"], axes: [
 
 /**
  * The atelier, static: the book is read at build time from src/content/book (see its README).
- * `lang` is the page's language; the studio's own UI and the book are in English for now.
+ * `lang` is the page's language, passed down; the studio's own UI and the book are in English for now.
  */
 export function AtelierDemoPage({ lang }: { lang: Lang }) {
   if (!demoCleared("atelier")) notFound();
   const data = readBook();
   return (
-    <div className={book.variable} data-lang={lang}>
-      <Atelier data={data} />
+    <div className={book.variable}>
+      <Atelier data={data} lang={lang} />
     </div>
   );
 }
