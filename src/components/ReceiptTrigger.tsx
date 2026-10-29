@@ -1,9 +1,41 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { formatChecked, strengthNote, type ResolvedProof } from "@/lib/proof-format";
+import { fmt } from "@/i18n/fmt";
+import type { ResolvedProof, Strength } from "@/lib/proof-format";
 import { ReceiptGlyph } from "./icons";
+
+/** The slip's words in the page's language, set once by the root layout (src/views/root.tsx). */
+export type ReceiptLabels = {
+  number: string;
+  title: string;
+  source: string;
+  method: string;
+  ref: string;
+  checked: string;
+  evidence: string;
+  open: string;
+  close: string;
+  chipLabel: string;
+  openHint: string;
+  dialog: string;
+  fallback: string;
+  strength: Record<Strength, string>;
+  strengthNote: Record<Strength, string>;
+};
+
+const Labels = createContext<ReceiptLabels | null>(null);
+
+export function ReceiptLabelsProvider({ labels, children }: { labels: ReceiptLabels; children: ReactNode }) {
+  return <Labels.Provider value={labels}>{children}</Labels.Provider>;
+}
+
+function useLabels() {
+  const labels = useContext(Labels);
+  if (!labels) throw new Error("A receipt renders outside ReceiptLabelsProvider (src/views/root.tsx)");
+  return labels;
+}
 
 export type ReceiptVariant = "chip" | "inline" | "bare";
 
@@ -27,6 +59,7 @@ const GAP = 10;
  * inherits the typography of the claim it sits in.
  */
 export function ReceiptTrigger({ proof, variant, label, children, className }: Props) {
+  const t = useLabels();
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const slipId = `receipt-${proof.id}-${uid}`;
   const trigger = useRef<HTMLElement>(null);
@@ -94,7 +127,7 @@ export function ReceiptTrigger({ proof, variant, label, children, className }: P
   let button: ReactNode;
   if (variant === "chip") {
     button = (
-      <button {...common} className={`rc-chip ${className ?? ""}`} aria-label={`Receipt: ${proof.claim}`}>
+      <button {...common} className={`rc-chip ${className ?? ""}`} aria-label={fmt(t.chipLabel, { claim: proof.claim })}>
         <ReceiptGlyph />
         {label ?? proof.chip}
       </button>
@@ -131,7 +164,7 @@ export function ReceiptTrigger({ proof, variant, label, children, className }: P
       >
         {children}
         <span className="rc-mark" aria-hidden="true">{"\u00a0"}</span>
-        <span className="sr-only"> (open receipt)</span>
+        <span className="sr-only"> {t.openHint}</span>
       </span>
     );
   } else {
@@ -152,10 +185,10 @@ export function ReceiptTrigger({ proof, variant, label, children, className }: P
             ref={slip}
             popover="auto"
             role="dialog"
-            aria-label={`Receipt No. ${proof.number}`}
+            aria-label={fmt(t.dialog, { n: proof.number })}
             className="rc-slip"
           >
-            <Slip proof={proof} slipId={slipId} />
+            <Slip proof={proof} slipId={slipId} t={t} />
           </div>,
           document.body,
         )}
@@ -163,33 +196,34 @@ export function ReceiptTrigger({ proof, variant, label, children, className }: P
   );
 }
 
-function Slip({ proof, slipId }: { proof: ResolvedProof; slipId: string }) {
+function Slip({ proof, slipId, t }: { proof: ResolvedProof; slipId: string; t: ReceiptLabels }) {
   return (
     <div className="slip-paper torn relative px-[18px] pt-4">
       <div className="flex items-baseline justify-between gap-4 pr-7 text-[11px] tracking-[0.12em] uppercase">
         <span className="font-semibold">tisseyre.dev</span>
-        <span className="text-[var(--slip-muted)]">No. {proof.number}</span>
+        <span className="text-[var(--slip-muted)]">{fmt(t.number, { n: proof.number })}</span>
       </div>
       <div className="mt-0.5 text-[11px] tracking-[0.12em] text-[var(--slip-muted)] uppercase">
-        Proof receipt
+        {t.title}
       </div>
       <hr className="slip-rule" />
       <p className="font-serif text-[16px] leading-[1.42] text-pretty">{proof.claim}</p>
+      {proof.fallback && <p className="mt-1.5 text-[10.5px] leading-snug text-[var(--slip-muted)]">{t.fallback}</p>}
       <hr className="slip-rule" />
       <dl className="grid grid-cols-[68px_1fr] gap-x-3 gap-y-1.5">
-        <Row k="Source" v={proof.source} />
-        {proof.method && <Row k="Method" v={proof.method} />}
-        {proof.ref && <Row k="Ref" v={proof.ref} />}
-        <Row k="Checked" v={formatChecked(proof.checked)} />
+        <Row k={t.source} v={proof.source} />
+        {proof.method && <Row k={t.method} v={proof.method} />}
+        {proof.ref && <Row k={t.ref} v={proof.ref} />}
+        <Row k={t.checked} v={proof.checkedLabel} />
         <Row
-          k="Evidence"
+          k={t.evidence}
           v={
             proof.href ? (
               <a href={proof.href} className="underline underline-offset-2">
-                Open it ↗
+                {t.open}
               </a>
             ) : (
-              (proof.access ?? "On request")
+              proof.access
             )
           }
         />
@@ -197,17 +231,17 @@ function Slip({ proof, slipId }: { proof: ResolvedProof; slipId: string }) {
       <hr className="slip-rule" />
       <div className="flex items-center justify-between gap-4">
         <span className="stamp" data-strength={proof.strength}>
-          {proof.strength}
+          {t.strength[proof.strength]}
         </span>
         <span className="max-w-[62%] text-right text-[10.5px] leading-snug text-[var(--slip-muted)]">
-          {strengthNote[proof.strength]}
+          {t.strengthNote[proof.strength]}
         </span>
       </div>
       <button
         type="button"
         popoverTarget={slipId}
         popoverTargetAction="hide"
-        aria-label="Close receipt"
+        aria-label={t.close}
         className="absolute top-2 right-2 grid size-8 place-items-center rounded-full text-[18px] leading-none text-[var(--slip-muted)] hover:text-[var(--slip-ink)]"
       >
         ×

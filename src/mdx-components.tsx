@@ -1,6 +1,5 @@
 import type { MDXComponents } from "mdx/types";
 import type { ComponentPropsWithoutRef } from "react";
-import { Receipt } from "@/components/Receipt";
 
 type FigureProps = {
   src: string;
@@ -30,9 +29,9 @@ function Lead(props: ComponentPropsWithoutRef<"p">) {
   return <p className="lead" {...props} />;
 }
 
-// Available in every MDX file without import: <Receipt>, <Figure>, <Lead>.
+// Available in every MDX file without import: <Figure>, <Lead>. <Receipt> and localized links come with the page's
+// language, from mdxComponentsIn(lang) (src/components/EntryPage.tsx).
 const components: MDXComponents = {
-  Receipt,
   Figure,
   Lead,
 };

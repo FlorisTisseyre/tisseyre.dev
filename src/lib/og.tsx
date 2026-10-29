@@ -1,6 +1,8 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { dict } from "@/i18n";
+import type { Lang } from "@/i18n/config";
 import { receiptCleared } from "./clearance";
 
 export const ogSize = { width: 1200, height: 630 };
@@ -27,6 +29,7 @@ const muted = "#6b665a";
 const accent = "#b83c17";
 
 type OgInput = {
+  lang: Lang;
   kicker: string;
   title: string;
   italic?: string;
@@ -35,29 +38,31 @@ type OgInput = {
   stamp?: "measured" | "artifact" | "declared";
 };
 
-// The default receipt, minus what this build holds back (src/lib/clearance.ts).
+// The default receipt, minus what this build holds back (src/lib/clearance.ts). Words: og.* in src/i18n.
 const measured = [
-  { label: "Commits on Jarvis", value: "801", proof: "jarvis-commits" },
-  { label: "Agent commits judged", value: "210", proof: "revue-judged" },
-  { label: "Proofs on one feature", value: "81", proof: "proof-case" },
-  { label: "Commits I read", value: "2", proof: "proof-case" },
-];
-const declared = [
-  { label: "Years in software", value: "20" },
-  { label: "Crafting lead", value: "OCTO" },
-  { label: "Plant IT budget", value: "€16M" },
-  { label: "Now", value: "Agents" },
-];
+  { id: "commits", value: "801", proof: "jarvis-commits" },
+  { id: "judged", value: "210", proof: "revue-judged" },
+  { id: "proofs", value: "81", proof: "proof-case" },
+  { id: "read", value: "2", proof: "proof-case" },
+] as const;
 
-function defaultReceipt() {
+/** The declared lines (from the CV), in a language: also the CV's own card. */
+export function declaredLines(lang: Lang) {
+  const d = dict(lang).og.declared;
+  return [d.years, d.octo, d.budget, d.now];
+}
+
+function defaultReceipt(lang: Lang) {
+  const t = dict(lang).og.measured;
   return measured.every((l) => receiptCleared(l.proof))
-    ? { lines: measured, stamp: "measured" as const }
-    : { lines: declared, stamp: "declared" as const };
+    ? { lines: measured.map((l) => ({ label: t[l.id], value: l.value })), stamp: "measured" as const }
+    : { lines: declaredLines(lang), stamp: "declared" as const };
 }
 
 /** Shared social card: paper, a serif title, and a receipt on the right. */
-export async function renderOg({ kicker, title, italic, lines, stamp }: OgInput) {
-  const fallback = defaultReceipt();
+export async function renderOg({ lang, kicker, title, italic, lines, stamp }: OgInput) {
+  const fallback = defaultReceipt(lang);
+  const strengthWord = dict(lang).receipt.strength;
   const receipt = lines ?? fallback.lines;
   const strength = stamp ?? (lines ? "declared" : fallback.stamp);
   return new ImageResponse(
@@ -116,7 +121,7 @@ export async function renderOg({ kicker, title, italic, lines, stamp }: OgInput)
           ))}
           <div style={{ display: "flex", borderTop: "1px dashed #9c978b", margin: "16px 0" }} />
           <div style={{ display: "flex", alignSelf: "flex-start", border: `2px solid ${accent}`, color: accent, padding: "4px 12px", letterSpacing: 3, fontSize: 15, transform: "rotate(-5deg)" }}>
-            {strength.toUpperCase()}
+            {strengthWord[strength].toUpperCase()}
           </div>
         </div>
       </div>

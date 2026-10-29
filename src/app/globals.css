@@ -678,7 +678,7 @@ body {
 }
 
 /* ------------------------------------------------------------------
-   Demo frame (src/app/demos/layout.tsx)
+   Demo frame (src/views/demos.tsx)
    ------------------------------------------------------------------ */
 .demo-bar {
   position: fixed;
@@ -718,4 +718,12 @@ body {
   .no-print {
     display: none !important;
   }
+}
+
+/* ------------------------------------------------------------------
+   Global 404 (src/app/global-not-found.tsx): both languages are in the page, the one of <html lang> shows.
+------------------------------------------------------------------ */
+html:not([lang="fr"]) [data-only="fr"],
+html[lang="fr"] [data-only="en"] {
+  display: none;
 }

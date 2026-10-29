@@ -2,10 +2,9 @@
 
 import { HalfMoon } from "./icons";
 
-/** Runs before paint (see layout.tsx) so a stored choice never flashes. */
-export const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
+// Its pre-paint companion is ./theme-script.ts (a plain module: a client module's string is not one on the server).
 
-export function ThemeToggle() {
+export function ThemeToggle({ label, title }: { label: string; title: string }) {
   const toggle = () => {
     const root = document.documentElement;
     const current =
@@ -22,8 +21,8 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label="Switch light or dark theme"
-      title="Light / dark"
+      aria-label={label}
+      title={title}
       className="grid size-9 place-items-center rounded-full text-muted transition-colors hover:text-ink [&_svg]:transition-transform [&_svg]:duration-500 [:root[data-theme=dark]_&_svg]:rotate-180"
     >
       <HalfMoon />

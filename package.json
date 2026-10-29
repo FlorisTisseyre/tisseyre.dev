@@ -7,7 +7,10 @@
     "build": "next build",
     "start": "next start -p 4747",
     "lint": "eslint .",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "i18n:status": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/i18n.mjs status",
+    "i18n:lock": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/i18n.mjs lock",
+    "i18n:commit": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/i18n.mjs commit"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",
