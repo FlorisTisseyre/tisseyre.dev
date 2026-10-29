@@ -89,7 +89,7 @@ run() {
       if [ "$n" = "?" ]; then say "status failed in $t, see above"; continue; fi
       rounds=$((rounds + 1))
       sid=$(uuidgen </dev/null | tr 'A-Z' 'a-z')
-      say "launch $t ($b): $n unit(s) behind, session $sid (claude --resume $sid)"
+      say "${TISSEYRE_TRANSLATE_DRY:+dry }launch $t ($b): $n unit(s) behind, session $sid (claude --resume $sid)"
       launch "$t" "$b" "$sid"
       say "ended $t ($b), exit $?"
       [ -n "$TISSEYRE_TRANSLATE_DRY" ] && continue
