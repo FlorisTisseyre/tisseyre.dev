@@ -1,0 +1,159 @@
+import { AgentTimeline } from "@/components/figures/idea-triangle/AgentTimeline";
+import { IdeaTriangle } from "@/components/figures/idea-triangle/IdeaTriangle";
+
+export const metadata = {
+  title: "Prouvé, faisable, et personne ne le fait",
+  summary:
+    "Avant de construire, je pose l'idée sur trois sommets : ce que la recherche a prouvé, ce que font les meilleurs produits, ce que l'IA rend faisable cette année. L'innovation est sur le côté que le marché n'a pas encore pris. Des agents couvrent les trois en dix minutes ; le verdict reste à moi.",
+  date: "2026-10-29",
+  kicker: "Essai · Méthode",
+  length: "8 min",
+  clearance: ["employer-contract"],
+};
+
+<Lead>Une idée neuve meurt de deux façons. Soit je reconstruis, en moins bien, ce qui existe déjà. Soit je construis une chose dont la recherche sait depuis longtemps qu'elle ne marche pas. Pour éviter les deux, je pose maintenant chaque idée sur trois sommets avant la première ligne de code. Des agents couvrent les trois en quelques minutes. Moi, je regarde où elle tombe.</Lead>
+
+## Trois sommets
+
+Ma méthode tenait jusqu'ici en trois temps : le panorama des leaders, ce qu'ils ne résolvent pas, une approche nouvelle par l'IA ([la méthode](/work/method)). La recherche n'y entrait que par la petite porte, quand un doute la faisait venir. Le 29 octobre, je l'ai mise à égalité : <Receipt id="triangle-origin">littérature, marché actuel, ce qu'on pourrait faire en 2026 avec l'IA. Un triangle.</Receipt>
+
+Chaque sommet répond à une question.
+
+- **Littérature : qu'est-ce qui est prouvé ?** Ce que la recherche a mesuré sur les gens et sur les modèles. Elle coûte peu, et elle contredit souvent l'intuition.
+- **Marché : qu'est-ce qui existe ?** Ce que font les meilleurs produits, lu dans leur documentation, dans leur code, ou essayé pour de vrai.
+- **Possible 2026 : qu'est-ce qui est faisable maintenant ?** Ce qu'un modèle et des agents permettent ce mois-ci, et pas l'an dernier. Le possible se prouve par un prototype, pas par un avis.
+
+Un sommet seul ne donne rien. La recherche seule reste au tiroir, le marché seul donne la parité, le possible seul donne un gadget qui cherche son problème. Ce qui compte, ce sont les mélanges.
+
+## Quatre zones, quatre verbes
+
+<IdeaTriangle
+  label="Un triangle. En haut, Littérature : ce qui est prouvé. En bas à gauche, Marché : ce qui existe. En bas à droite, Possible 2026 : ce qui est faisable. Le côté droit, entre littérature et possible, est mis en avant : construire."
+  literature={{ name: "Littérature", sub: "ce qui est prouvé" }}
+  market={{ name: "Marché", sub: "ce qui existe" }}
+  possible={{ name: "Possible 2026", sub: "ce qui est faisable" }}
+  modernise={{ verb: "moderniser", note: ["prouvé, vendu,", "fait à la main"] }}
+  verify={{ verb: "vérifier", note: ["vendu, pas prouvé"] }}
+  build={{ verb: "construire", note: ["prouvé, faisable,", "personne ne le fait"] }}
+  centre={{ verb: "reprendre", note: ["les trois : l'état de l'art"] }}
+  caption="Sur chaque côté, le sommet opposé manque. Je ne construis que sur un seul : celui que le marché n'a pas pris."
+/>
+
+Sur un côté, le sommet d'en face manque ; au centre, les trois sont là. Chaque zone appelle un verbe.
+
+| Zone | Ce qu'on y trouve | Ce que j'en fais |
+|---|---|---|
+| Les trois sommets | prouvé, vendu, faisable : l'état de l'art | **reprendre**, sans le refaire |
+| Recherche + marché | prouvé et vendu, mais fait à la main | **moderniser** : l'agent porte ce que l'humain portait |
+| Marché + possible | vendu parce que faisable, sans preuve que ça aide | **vérifier** avant de copier |
+| Recherche + possible | prouvé, faisable, et personne ne le fait | **construire** |
+
+L'innovation n'est pas une idée que personne n'a eue. C'est une idée que la recherche soutient, que l'IA rend faisable cette année, et qu'aucun produit ne propose encore.
+
+## Cas 1 : un agent qui naît d'une idée, pas d'une tâche
+
+L'idée, tapée en vrac le 29 octobre au matin : dans Jarvis, le cockpit que j'ai construit au-dessus de mes agents, cliquer « ＋ Agent », donner un titre, jeter l'idée comme elle vient et y revenir plus tard. L'agent m'aiderait à la peaufiner ; quand elle serait prête, je lancerais l'exécution. Pour la charge mentale, ça change beaucoup : on se rapproche de la façon dont on travaille une idée floue avec quelqu'un.
+
+### Dix minutes pour trois sommets
+
+<Receipt id="triangle-ten-minutes">Entre mon message et le rapport commité, il s'est passé dix minutes.</Receipt> L'agent qui tenait l'idée en a lancé deux en parallèle, un sur la recherche, un sur le marché. Chacun a rendu son rapport en moins de quatre minutes.
+
+Un troisième tenait le sommet du possible. Je l'avais lancé douze minutes plus tôt sur une question voisine : la fiche qu'on remplit avant de lancer un agent. Je lui avais écrit que la mienne était « un Linear en moins bien alors que ça devrait être un Linear en mieux ». Il a livré <Receipt id="triangle-mockup">une maquette cliquable en trois étapes, Dégrossir, Confronter, Prêt, sept minutes après mon feu vert, vérifiée dans un navigateur</Receipt>. Puis <Receipt id="triangle-peers">il s'est mis d'accord sur le vocabulaire avec l'agent de l'idée</Receipt>, sans moi.
+
+<AgentTimeline
+  from="08:50"
+  to="09:20"
+  ticks={[
+    { at: "08:50", label: "8 h 50" },
+    { at: "09:00", label: "9 h" },
+    { at: "09:10", label: "9 h 10" },
+    { at: "09:20", label: "9 h 20" },
+  ]}
+  span={{ from: "09:03:53", to: "09:13:46", label: "10 min de l'idée au rapport commité" }}
+  rows={[
+    { at: "8 h 51", who: "Moi", what: "la fiche", start: "08:51" },
+    { at: "8 h 55", who: "Moi", what: "feu vert : maquette", start: "08:55:26" },
+    { at: "8 h 55", who: "Agent · possible", what: "maquette cliquable, vérifiée", start: "08:55:26", end: "09:02:43" },
+    { at: "9 h 03", who: "Moi", what: "l'idée en vrac", start: "09:03:53" },
+    { at: "9 h 05", who: "Agent · marché", what: "rapport en 3 min 22", start: "09:05:20", end: "09:08:43" },
+    { at: "9 h 05", who: "Agent · recherche", what: "rapport en 3 min 48", start: "09:05:31", end: "09:09:19", hot: true },
+    { at: "9 h 07", who: "Possible ↔ idée", what: "vocabulaire aligné", start: "09:07", marks: ["09:07", "09:08:40"] },
+    { at: "9 h 08", who: "Agent · idée", what: "1er jet : Zeigarnik", start: "09:08:40" },
+    { at: "9 h 10", who: "Agent · idée", what: "Zeigarnik retiré", start: "09:10:41", hot: true },
+    { at: "9 h 13", who: "Agent · idée", what: "commit", start: "09:13:46" },
+    { at: "9 h 19", who: "Moi", what: "nom refusé", start: "09:19:35" },
+  ]}
+  caption="29 octobre 2026, heure de Paris. Un agent par sommet. Le rapport change d'appui à 9 h 10, une minute après le retour de la recherche."
+/>
+
+### La recherche corrige la prémisse
+
+Le premier jet du rapport, écrit pendant que la recherche tournait encore, s'appuyait sur l'effet Zeigarnik : une tâche inachevée resterait mieux en mémoire et reviendrait d'elle-même. L'agent de recherche est revenu moins d'une minute après. <Receipt id="lit-zeigarnik-meta">Une méta-analyse de 2025 ne trouve aucun avantage de mémoire pour les tâches inachevées.</Receipt> Seule tient l'envie de reprendre une tâche interrompue.
+
+<Receipt id="triangle-zeigarnik">Le rapport a été réécrit dans la foulée</Receipt>, sur un appui plus solide : <Receipt id="lit-plan-making">faire un plan précis suffit à faire taire les pensées intrusives d'un but inachevé</Receipt>, sans finir le but.
+
+La nuance change la conception. Noter l'idée dans une liste « plus tard » ne ferme pas la boucle. C'est le plan qui la ferme. L'agent doit donc faire avancer le plan à chaque passage, pas seulement garder la note. Ce sommet a corrigé l'idée avant que j'en écrive une ligne. C'est le plus rentable des trois.
+
+### Où l'idée tombe
+
+Côté marché, <Receipt id="market-plan-first">tout le monde fait « plan, validation, go » dans une seule séance</Receipt> : Kiro, Spec Kit, Claude Code, Codex. Le plus proche de mon idée est Devin dans Linear : <Receipt id="market-devin-linear">il commente le ticket avec un plan, ses questions et une confiance en 🔴/🟠/🟢, puis un clic lance le travail</Receipt>. <Receipt id="triangle-market-scan">Aucun produit trouvé ne tient une idée plusieurs jours.</Receipt> Les compétences de Matt Pocock, `grill-me` en tête, font une interview inversée remarquable. Mais comme je l'ai écrit ce matin-là, <Receipt id="grill-brick">ce n'est qu'une brique dans le raffinage d'une idée</Receipt>.
+
+Sur le triangle :
+
+| Zone | Ici | Ce que j'en fais |
+|---|---|---|
+| Les trois | des questions à choix avant d'agir, dans les modes plan ; se faire interviewer par un modèle donne des spécifications plus informatives qu'un prompt écrit seul, pour moins d'effort <Receipt id="lit-gate" /> | je reprends l'interview, une réponse recommandée par question |
+| Recherche + marché | un plan précis ferme la boucle <Receipt id="lit-plan-making" /> ; les outils de tickets fournissent le gabarit, mais je le remplis seul | l'agent m'interviewe et remplit la fiche case par case |
+| Marché + possible | une confiance calculée par le modèle ; or les modèles distinguent mal une consigne claire d'une consigne floue <Receipt id="lit-ambig-swe" /> | je ne la copie pas : « prêt » est une règle de comptage, du genre « 3/4 · 2 à trancher » <Receipt id="triangle-frame" /> |
+| Recherche + possible | un agent attaché à l'idée plusieurs jours, qui cherche les faits entre deux passages ; puis une exécution qui repart d'un contexte neuf, car dans une longue conversation floue les premières hypothèses restent collées <Receipt id="lit-lost-multiturn" /> | à construire |
+
+Le possible a aussi ses pièges. <Receipt id="lit-underspec">Sur des consignes d'exploitation floues, des agents de code (Claude Code, Codex, OpenCode) franchissent au moins une limite d'action dans 56 à 68 % des essais.</Receipt> Pendant le raffinage, « ne code pas » ne peut donc pas être une phrase du prompt. C'est devenu, le matin même, un garde-fou mécanique, levé par le clic Lancer <Receipt id="triangle-guard" />.
+
+Reste ce que le triangle ne fait pas. L'agent m'a proposé trois noms pour le concept. Je les ai refusés tous les trois : <Receipt id="triangle-name">« Si j'étais un recruteur, je balaierais ce concept juste à cause du nom. »</Receipt> Dans la même réponse, j'ai tranché la suite : la méthode d'abord, sous forme de compétence ; au lancement, le même agent pour moi, avec un contexte neuf dessous. Les faits vont aux agents. Le verdict, le goût et le nom restent à moi.
+
+## Cas 2 : la revue par preuves, relue au triangle
+
+Début octobre, en construisant mon juge de commits, je n'avais pas dessiné de triangle. Il était déjà là.
+
+- **Recherche + marché.** La revue de code humaine est étudiée et outillée partout. Pourtant, <Receipt id="lit-code-review">chez Microsoft, trouver des défauts reste la première raison de relire, alors que les revues portent moins sur les défauts qu'attendu</Receipt>. Je l'ai modernisée : je lis en dernier.
+- **Marché + possible.** Chaque agent finit son tour par un résumé, parce qu'un modèle écrit bien. <Receipt id="revue-trust-research">Deux études de 2026 montrent que ces résumés augmentent la confiance plus qu'ils n'aident à trouver les erreurs.</Receipt> Un résumé est une affirmation, pas une preuve.
+- **Recherche + possible.** Un juge sans le contexte de l'auteur, qui exige des faits d'exécution, pour <Receipt id="revue-cost">0,22 $ par jugement en moyenne</Receipt>. <Receipt id="revue-orca">Le meilleur IDE d'agents open source que j'ai lu n'a ni relecteur modèle, ni exigence de preuve.</Receipt> Je l'ai construit. <Receipt id="proof-leak">Une demande de preuve y a attrapé une fuite que le diff cachait.</Receipt>
+- **Au centre**, les tests, le lint, les vérifications de CI : repris tels quels.
+
+Le détail : [faire prouver l'agent avant de lire son code](/writing/prove-it).
+
+## Un agent par sommet
+
+Les trois questions ne sont pas neuves. Leur prix, si. Chaque sommet a son agent, et chaque agent sa consigne.
+
+- **Recherche.** Une référence complète par affirmation, « non vérifié » sinon, « n'invente pas d'article », et une dernière partie : ce que la littérature ne couvre pas. Sa limite est écrite : il vérifie sur les résumés, pas sur les textes intégraux. Les articles cités ici ont été revérifiés à leur page le 29 octobre.
+- **Marché.** Un produit, une date, un lien ; sources primaires et inférences marquées. Le rapport finit par « cherché, pas trouvé », avec la phrase qui protège : l'absence de preuve n'est pas la preuve de l'absence. Pour un produit qui compte, je lis son code et je l'essaie ([je combine le meilleur](/writing/combine-the-best)).
+- **Possible.** Il prototype : une maquette cliquable et jetable, vérifiée dans un navigateur le jour même. Je ne sais pas juger un rendu sur description. Le possible ne se discute pas, il se montre.
+
+Ils tournent en parallèle et se parlent quand il faut. Je garde ce qui ne se délègue pas : dire où l'idée tombe, trancher, nommer.
+
+## Le triangle passé à son propre crible
+
+Pour ce texte, j'ai passé le triangle à son propre sommet recherche. Le modèle le plus proche est le trio d'IDEO : <Receipt id="lit-ideo-dvf">ce qui est désirable pour les gens, faisable avec la technologie, viable pour l'organisation</Receipt>. Le mien s'en écarte sur trois points.
+
+- **La littérature à côté du désirable.** Le désirable s'apprend en interviewant des utilisateurs. La recherche sait déjà beaucoup sur les gens, pour presque rien, et contredit l'intuition : Zeigarnik l'a montré ce matin-là.
+- **Le marché comme boîte à pièces.** Il n'est pas qu'un concurrent : ce qui tombe au centre, je le prends.
+- **Un possible qui bouge.** C'est <Receipt id="lit-adjacent-possible">le « possible adjacent » de Stuart Kauffman, repris par Steven Johnson</Receipt> : les coups jouables à un moment donné. Avec les modèles, cette frontière avance tous les mois. Une idée rangée au tiroir de la recherche au printemps peut passer sur le côté à construire à l'automne. Un triangle se refait.
+
+En revanche, je n'ai pas fait le panorama du marché des méthodes : je ne prétends donc pas que personne ne fait ça.
+
+## Comment l'appliquer
+
+1. **Écrire l'idée en vrac**, en une phrase ou en dix. Pas de spec : la structure viendra des sommets.
+2. **Lancer deux agents en parallèle** avec la même description, un sur la recherche, un sur le marché. Exiger des références vérifiables, des inférences marquées et une partie « pas trouvé ».
+3. **Faire montrer le possible le jour même** : une maquette cliquable ou un prototype jetable, vérifié dans un navigateur.
+4. **Ranger chaque trouvaille dans une zone.** Les trois sommets : reprendre. Recherche et marché : moderniser. Marché et possible : vérifier. Recherche et possible : construire.
+5. **Laisser la recherche corriger la prémisse.** Si un appui ne tient pas, réécrire la thèse avant le code, pas après.
+6. **Garder le verdict.** Où l'idée tombe, ce qu'on tranche, comment ça s'appelle : rien de cela ne se délègue.
+7. **Écrire ce que le triangle n'a pas couvert.** C'est la liste de ce qu'il faudra mesurer.
+
+## Ce qui reste à prouver
+
+Le triangle dit où construire. Il ne dit pas si ça marche. Pour l'agent qui naît d'une idée, <Receipt id="triangle-research-gaps">la recherche n'a ni étude d'un raffinage sur plusieurs jours avec le même agent, ni test direct de la thèse sur la charge mentale</Receipt>. Ce trou-là ne se comble pas en lisant.
+
+La suite se mesure : graines par semaine, part lancée, part abandonnée, délai entre la graine et le lancement, questions encore ouvertes au lancement, reprises après. Trois semaines de chiffres, et ce sera un autre texte.
