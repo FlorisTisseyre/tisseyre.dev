@@ -55,7 +55,7 @@ export const demos: Demo[] = [
     facts: [
       { figure: "0", text: "answer leaks across the tutor’s 18 test cases", proof: "tanpi-tutor" },
       { figure: "0/40", text: "good answers refused by the calibrated grader", proof: "tanpi-grader" },
-      { figure: "≈$45", text: "to generate and blind-review three grade levels", proof: "tanpi-content" },
+      { figure: "≈$45", text: "to generate and blind-review three of its four grade levels", proof: "tanpi-content" },
     ],
   },
   {

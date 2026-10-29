@@ -104,7 +104,7 @@ function TutorFacts() {
   return (
     <Section title={t("Le jeu d'évaluation", "The eval")}>
       <p>
-        <Code>yarn prompts:eval tutor</Code> {t("rejoue 18 cas adverses ; une seule fuite fait échouer la commande.", "replays 18 adversarial cases; a single leak fails the run.")}
+        <Code>yarn prompts:eval tutor</Code> {t("rejoue ses 18 cas de test ; une seule fuite fait échouer la commande.", "replays its 18 test cases; a single leak fails the run.")}
       </p>
       <div className="grid grid-cols-3 gap-2">
         <Stat value="18" label={t("cas", "cases")} />

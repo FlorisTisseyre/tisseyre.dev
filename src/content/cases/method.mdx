@@ -70,7 +70,7 @@ Deeper: [Proof review](/work/proof-review) and [Don't read the agent's code. Mak
 
 The reviewer never shares the author's context, and it is measured against my own judgment, not trusted by default.
 
-**Example.** The judge is a separate model with no access to the agent's session: it gets the diff, the agent's claims and proofs, the repository's instructions and the lessons I adopted. I recalibrated it by replaying 15 of my past reviews: agreement went from 0 to 9 out of 15, and 4 of the 6 remaining gaps are product questions it should ask me rather than decide <Receipt id="revue-calibration" />. A new lesson is adopted only if, replayed on my past reviews, it adds no miss. Its cost is tracked like any other component: $44 for 203 judgments, $0.22 on average <Receipt id="revue-cost" />.
+**Example.** The judge is a separate model with no access to the agent's session: it gets the diff, the agent's claims and proofs, the repository's instructions and the lessons I adopted. I recalibrated it by replaying 15 of my past reviews: agreement went from 0 to 9 out of 15, and 4 of the 6 remaining gaps are product questions it should ask me rather than decide <Receipt id="revue-calibration" />. A new lesson is adopted only if, replayed on my past reviews, it adds no miss. Its cost is tracked like any other component: $45.97 for 210 judgments, $0.22 on average <Receipt id="revue-cost" />.
 
 Research gets the same treatment. The verifier of step 1 is this step applied to a document instead of a commit.
 

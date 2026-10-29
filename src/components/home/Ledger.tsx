@@ -9,7 +9,7 @@ const entries: Entry[] = [
   { figure: "210", text: "agent commits judged by a model before I read them", proof: "revue-judged" },
   { figure: "81", text: "proofs demanded from an agent on a single feature", proof: "proof-case" },
   { figure: "0 → 9", text: "agreement with my verdicts after recalibrating the judge on 15 replays", proof: "revue-calibration" },
-  { figure: "$0.22", text: "average cost of one judgment, over 203", proof: "revue-cost" },
+  { figure: "$0.22", text: "average cost of one judgment, over 210", proof: "revue-cost" },
   { figure: "2", unit: "ms", text: "per process launch, down from 255 ms once I found my own launch storm", proof: "exec-storm" },
   { figure: "−97", unit: "%", text: "tokens in a build log, with an output adapter written for agents", proof: "tokens-gradle" },
   { figure: "2,143", text: "of 2,686 maintenance checks closed by a plain script, no agent woken", proof: "ktlo-checks" },
