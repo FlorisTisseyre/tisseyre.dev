@@ -1,26 +1,29 @@
 // What this build shows: the demos, case studies and articles cleared by src/lib/clearance.ts.
-// Server only (reads the MDX sources to find the receipts an entry cites).
+// Server only (reads the MDX sources to find the receipts an entry cites). An entry is gated as one unit, whatever
+// the language: its agreements and receipts are those of both its files.
 
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
-import { listArticles } from "./articles";
-import { listCases } from "./cases";
+import { existsSync, readFileSync } from "node:fs";
+import type { Lang } from "@/i18n/config";
 import { closedFlags, demoCleared, demoGates, entryGates, isCleared, receiptCleared, receiptGates, type DemoSlug } from "./clearance";
+import { entryPath, listEntries, type EntryMeta, type Kind } from "./content";
 import type { ProofId } from "./proofs";
-import type { EntryMeta } from "./content";
 import { demos } from "./site";
 
 export type { Flag } from "./clearance";
 
 type Entry = EntryMeta & { slug: string };
-type Kind = "cases" | "articles";
 
 export const publishedDemos = () => demos.filter((d) => demoCleared(d.slug));
 
-/** Receipt ids an MDX entry cites: <Receipt id="…">. */
+/** Receipt ids an MDX entry cites, in either language: <Receipt id="…">. */
 function citedReceipts(kind: Kind, slug: string) {
-  const source = readFileSync(join(process.cwd(), "src/content", kind, `${slug}.mdx`), "utf8");
-  return [...source.matchAll(/<Receipt\b[^>]*?\bid=["']([^"']+)["']/g)].map((m) => m[1]);
+  const ids = new Set<string>();
+  for (const lang of ["fr", "en"] as const) {
+    const file = entryPath(kind, slug, lang);
+    if (!existsSync(file)) continue;
+    for (const m of readFileSync(file, "utf8").matchAll(/<Receipt\b[^>]*?\bid=["']([^"']+)["']/g)) ids.add(m[1]);
+  }
+  return [...ids];
 }
 
 /** Every gate an entry depends on: its own, its `clearance` metadata, its demo's, its receipts'. */
@@ -40,19 +43,14 @@ export function entryCleared(kind: Kind, entry: Entry) {
 }
 
 /** Entries as this build lists them, each with the agreements it still waits for (shown in review builds only). */
-async function published<M extends Entry>(kind: Kind, entries: M[]) {
-  return entries
+export async function published(kind: Kind, lang: Lang) {
+  return (await listEntries(kind, lang))
     .filter((e) => entryCleared(kind, e))
     .map((e) => ({ ...e, heldBy: closedFlags(entryGatesOf(kind, e)) }));
 }
 
-export async function publishedCases() {
-  return published("cases", await listCases());
-}
-
-export async function publishedArticles() {
-  return published("articles", await listArticles());
-}
+export const publishedCases = (lang: Lang) => published("cases", lang);
+export const publishedArticles = (lang: Lang) => published("articles", lang);
 
 /** The gates one entry still waits for, for its own page. */
 export function heldBy(kind: Kind, entry: Entry) {

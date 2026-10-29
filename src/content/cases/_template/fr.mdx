@@ -1,0 +1,37 @@
+{/* La forme de toute étude de cas. Copier ce dossier en src/content/cases/<slug>/ et écrire fr.mdx : en.mdx en est traduit. */}
+
+export const metadata = {
+  title: "Modèle d’étude de cas",
+  summary: "La forme que suit chaque étude de cas : le besoin, l’approche, le résultat, la preuve.",
+  date: "2026-10-29",
+  kicker: "Modèle",
+  length: "1 min",
+  // demo: "/demos/jarvis",   // affiche un bouton « Entrer dans la démo »
+  draft: true,
+};
+
+<Lead>Un paragraphe : ce qui a été construit, pour qui, et pourquoi ça compte.</Lead>
+
+## Le besoin
+
+Qui avait le problème, comment il faisait avant, ce qui manquait.
+
+## L’approche
+
+Le panorama des leaders, les points non résolus, la réponse native IA.
+
+## Le résultat
+
+Ce qui a changé pour l’utilisateur. Des captures, ou une courte vidéo :
+
+<Figure src="/demos/jarvis/media/poster.png" alt="Jarvis, le cockpit au-dessus des agents" caption="Les légendes disent ce que le lecteur doit remarquer." />
+
+## Preuve
+
+Toute affirmation porte un reçu, tiré de `src/content/receipts/` : 801 commits en six semaines <Receipt id="jarvis-commits" />, ou l’affirmation elle-même comme déclencheur : <Receipt id="revue-judged">210 commits d’agents jugés</Receipt>.
+
+Un reçu ponctuel, quand le fait n’appartient qu’à ce cas : <Receipt claim="Affirmation d’exemple." source="D’où elle vient" checked="2026-10-29" strength="artifact" chip="exemple" />.
+
+| Les tableaux | marchent |
+|---|---|
+| grâce à | remark-gfm |

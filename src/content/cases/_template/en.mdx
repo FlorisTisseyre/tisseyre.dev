@@ -1,0 +1,37 @@
+{/* The shape every case study follows. Copy this folder to src/content/cases/<slug>/ and write fr.mdx: en.mdx is translated from it. */}
+
+export const metadata = {
+  title: "Case study template",
+  summary: "The shape every case study follows: the need, the approach, the result, the proof.",
+  date: "2026-10-29",
+  kicker: "Template",
+  length: "1 min",
+  // demo: "/demos/jarvis",   // shows a "Walk into the demo" button
+  draft: true,
+};
+
+<Lead>One paragraph: what was built, for whom, and why it matters.</Lead>
+
+## The need
+
+Who had the problem, how they managed before, what was missing.
+
+## The approach
+
+The survey of the leaders, the unsolved points, the AI-native answer.
+
+## The result
+
+What changed for the user. Screenshots, or a short video:
+
+<Figure src="/demos/jarvis/media/poster.png" alt="Jarvis, the cockpit above the agents" caption="Captions say what the reader should notice." />
+
+## Proof
+
+Every claim carries a receipt, from `src/content/receipts/`: 801 commits in six weeks <Receipt id="jarvis-commits" />, or the claim itself as the trigger: <Receipt id="revue-judged">210 agent commits judged</Receipt>.
+
+A one-off receipt, when the fact belongs to this case only: <Receipt claim="Example claim." source="Where it comes from" checked="2026-10-29" strength="artifact" chip="example" />.
+
+| Tables | work |
+|---|---|
+| thanks to | remark-gfm |

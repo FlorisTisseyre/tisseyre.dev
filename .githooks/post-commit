@@ -1,7 +1,12 @@
 #!/bin/sh
-# Auto-push of the tisseyre.dev repo: every commit on main goes to origin, in the background.
-# Never forces, never pulls: a refused push is logged, notified, and retried by the next commit.
-# Skip once: TISSEYRE_NO_AUTOPUSH=1 git commit …
+# 1. Auto-push of the tisseyre.dev repo: every commit on main goes to origin, in the background.
+#    Never forces, never pulls: a refused push is logged, notified, and retried by the next commit.
+#    Skip once: TISSEYRE_NO_AUTOPUSH=1 git commit …
+# 2. Translation: a commit that touches French text launches the translator on this branch (./translate).
+#    Skip once: TISSEYRE_NO_TRANSLATE=1 git commit …
+hooks=$(dirname "$0")
+"$hooks/translate" trigger "${TISSEYRE_HOOK:-commit}"
+
 [ -n "$TISSEYRE_NO_AUTOPUSH" ] && exit 0
 [ "$(git symbolic-ref --short -q HEAD)" = "main" ] || exit 0
 gitdir=$(git rev-parse --git-dir)

@@ -1,6 +1,6 @@
 # The book in /demos/atelier
 
-Everything the atelier shows comes from this folder, read at build time. Write here, never in `src/app/demos/atelier/`. A broken reference fails `yarn build` with a message naming the file and the fix.
+Everything the atelier shows comes from this folder, read at build time. Write here, never in `src/demos/atelier/`. A broken reference fails `yarn build` with a message naming the file and the fix.
 
 ## Files
 

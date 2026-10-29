@@ -1,34 +1,38 @@
 import Link from "next/link";
 import { Receipt } from "@/components/Receipt";
 import { ArrowDown, ArrowRight } from "@/components/icons";
+import { dict, fmt, type Dict } from "@/i18n";
+import { localize, type Lang } from "@/i18n/config";
+import { rich } from "@/i18n/rich";
 import { receiptCleared } from "@/lib/clearance";
 
-type Line = { label: string; value: string; proof: string };
-type TapeBlock = { title?: string; lines: Line[]; strong?: boolean };
+type Line = { id: keyof Tape["lines"]; proof: string };
+type TapeBlock = { title?: keyof Tape["blocks"]; lines: Line[]; strong?: boolean };
+type Tape = Dict["home"]["hero"]["tape"];
 
 const tape: TapeBlock[] = [
   {
-    title: "Six weeks · 15 Sep → 29 Oct 2026",
+    title: "sixWeeks",
     lines: [
-      { label: "Commits on Jarvis", value: "801", proof: "jarvis-commits" },
-      { label: "Claude Code mods", value: "15", proof: "jarvis-mods" },
-      { label: "Agent commits judged", value: "210", proof: "revue-judged" },
-      { label: "Process launch", value: "255 → 2 ms", proof: "exec-storm" },
+      { id: "commits", proof: "jarvis-commits" },
+      { id: "mods", proof: "jarvis-mods" },
+      { id: "judged", proof: "revue-judged" },
+      { id: "launch", proof: "exec-storm" },
     ],
   },
   {
-    title: "One feature · two repos",
+    title: "oneFeature",
     lines: [
-      { label: "Files changed by the agent", value: "27", proof: "proof-case" },
-      { label: "Proofs demanded by the judge", value: "81", proof: "proof-case" },
-      { label: "Leak the diff didn't show", value: "1", proof: "proof-leak" },
+      { id: "files", proof: "proof-case" },
+      { id: "proofs", proof: "proof-case" },
+      { id: "leak", proof: "proof-leak" },
     ],
   },
   {
     strong: true,
     lines: [
-      { label: "Decisions made by me", value: "6", proof: "proof-case" },
-      { label: "Commits I read", value: "2", proof: "proof-case" },
+      { id: "decisions", proof: "proof-case" },
+      { id: "read", proof: "proof-case" },
     ],
   },
 ];
@@ -36,48 +40,48 @@ const tape: TapeBlock[] = [
 // What the tape says while every measured line is held back: declared, from the CV.
 const declaredTape: TapeBlock[] = [
   {
-    title: "A steel plant · 2008 → 2014",
+    title: "steel",
     lines: [
-      { label: "Plant applications", value: "50+", proof: "arcelor-it" },
-      { label: "IT budget", value: "€16M", proof: "arcelor-it" },
-      { label: "Facilitators trained", value: "35", proof: "arcelor-it" },
-      { label: "Lean plan participants", value: "4,000", proof: "arcelor-it" },
+      { id: "apps", proof: "arcelor-it" },
+      { id: "budget", proof: "arcelor-it" },
+      { id: "facilitators", proof: "arcelor-it" },
+      { id: "participants", proof: "arcelor-it" },
     ],
   },
-  { strong: true, lines: [{ label: "Years in software", value: "20", proof: "career" }] },
+  { strong: true, lines: [{ id: "years", proof: "career" }] },
 ];
 
 /** The tape, minus the lines whose receipt is held back (src/lib/clearance.ts). */
-function clearedTape() {
+function clearedTape(t: Tape) {
   const blocks = tape
     .map((b) => ({ ...b, lines: b.lines.filter((l) => receiptCleared(l.proof)) }))
     .filter((b) => b.lines.length > 0);
-  return blocks.length > 0 ? { blocks, caption: "One engineer, above the agents" } : { blocks: declaredTape, caption: "One engineer, twenty years" };
+  return blocks.length > 0 ? { blocks, caption: t.agents } : { blocks: declaredTape, caption: t.twenty };
 }
 
-export function Hero({ demos }: { demos: boolean }) {
-  const { blocks, caption } = clearedTape();
+export function Hero({ lang, demos }: { lang: Lang; demos: boolean }) {
+  const t = dict(lang).home.hero;
+  const { blocks, caption } = clearedTape(t.tape);
   const sample = receiptCleared("jarvis-commits")
-    ? { id: "jarvis-commits", label: "801 commits" }
-    : { id: "career", label: "20 years" };
+    ? { id: "jarvis-commits", label: t.sample.commits }
+    : { id: "career", label: t.sample.years };
   return (
     <section
       className="wrap grid items-start gap-14 pt-10 pb-24 md:pt-20 lg:grid-cols-12 lg:gap-10 lg:pt-16 lg:pb-32"
     >
       <div className="lg:col-span-7 lg:pt-4">
         <p className="label rise" style={{ "--i": 0 } as React.CSSProperties}>
-          Product engineer · 20 years in software
+          {t.kicker}
         </p>
         <h1
           className="display rise mt-5 text-[clamp(58px,7.6vw,108px)]"
           style={{ "--i": 1 } as React.CSSProperties}
         >
-          Product engineering, <em className="text-ink-2">multiplied.</em>
+          {rich(t.title, { em: "text-ink-2" })}
         </h1>
         <p className="lede rise mt-8 max-w-[42ch]" style={{ "--i": 2 } as React.CSSProperties}>
-          I own the outcome, not just the code. I survey the leaders, name the gap, measure. Then a
-          fleet of coding agents builds, and proves its work before I read any of it.
-          <span className="mt-3 block text-ink">An engineer, not a coder.</span>
+          {t.lede}
+          <span className="mt-3 block text-ink">{t.punch}</span>
         </p>
         <div
           className="rise mt-9 flex flex-wrap items-center gap-3"
@@ -86,19 +90,19 @@ export function Hero({ demos }: { demos: boolean }) {
           {demos ? (
             <>
               <a href="#demos" className="btn btn-solid">
-                Walk into the demos <ArrowDown className="arrow" />
+                {t.walk} <ArrowDown className="arrow" />
               </a>
-              <Link href="/cv" className="btn">
-                Read the CV
+              <Link href={localize(lang, "/cv")} className="btn">
+                {t.cv}
               </Link>
             </>
           ) : (
             <>
-              <Link href="/cv" className="btn btn-solid">
-                Read the CV <ArrowRight className="arrow" />
+              <Link href={localize(lang, "/cv")} className="btn btn-solid">
+                {t.cv} <ArrowRight className="arrow" />
               </Link>
               <a href="#contact" className="btn">
-                Get in touch
+                {t.contact}
               </a>
             </>
           )}
@@ -107,21 +111,21 @@ export function Hero({ demos }: { demos: boolean }) {
           className="rise mt-10 flex max-w-[48ch] flex-wrap items-center gap-x-2 gap-y-2 text-[15px] leading-snug text-muted"
           style={{ "--i": 4 } as React.CSSProperties}
         >
-          <span>Every claim here carries a receipt. Try one:</span>
-          <Receipt id={sample.id} label={sample.label} className="!ml-0 !align-baseline" />
+          <span>{t.tryOne}</span>
+          <Receipt id={sample.id} lang={lang} label={sample.label} className="!ml-0 !align-baseline" />
         </p>
       </div>
 
       <div className="flex justify-center lg:col-span-5 lg:justify-end">
-        <Tape blocks={blocks} caption={caption} />
+        <TapeSlip blocks={blocks} caption={caption} t={t.tape} lang={lang} />
       </div>
     </section>
   );
 }
 
-function Tape({ blocks, caption }: { blocks: TapeBlock[]; caption: string }) {
+function TapeSlip({ blocks, caption, t, lang }: { blocks: TapeBlock[]; caption: string; t: Tape; lang: Lang }) {
   return (
-    <figure className="tape print w-full max-w-[372px]" aria-label={`Receipt: ${caption}`}>
+    <figure className="tape print w-full max-w-[372px]" aria-label={fmt(t.aria, { caption })}>
       <div className="slip-paper torn px-6 pt-6 text-[12.5px] sm:px-7">
         <div className="text-center">
           <div className="text-[13px] font-semibold tracking-[0.22em] uppercase">tisseyre.dev</div>
@@ -132,13 +136,13 @@ function Tape({ blocks, caption }: { blocks: TapeBlock[]; caption: string }) {
         {blocks.map((b, i) => (
           <div key={b.title ?? i}>
             <hr className={`slip-rule ${b.strong ? "!border-solid !border-[var(--slip-ink)]" : ""}`} />
-            <Block {...b} />
+            <Block {...b} t={t} lang={lang} />
           </div>
         ))}
         <hr className="slip-rule" />
         <div className="barcode mt-4" aria-hidden="true" />
         <figcaption className="mt-3 flex justify-between text-[10.5px] tracking-[0.08em] text-[var(--slip-muted)] uppercase">
-          <span>Tap a line for its receipt</span>
+          <span>{t.hint}</span>
           <span>29·10·26</span>
         </figcaption>
       </div>
@@ -146,21 +150,21 @@ function Tape({ blocks, caption }: { blocks: TapeBlock[]; caption: string }) {
   );
 }
 
-function Block({ title, lines, strong }: TapeBlock) {
+function Block({ title, lines, strong, t, lang }: TapeBlock & { t: Tape; lang: Lang }) {
   return (
     <div>
       {title && (
         <div className="mb-1.5 text-[10.5px] tracking-[0.12em] text-[var(--slip-muted)] uppercase">
-          {title}
+          {t.blocks[title]}
         </div>
       )}
       <ul>
         {lines.map((l) => (
-          <li key={l.label}>
-            <Receipt id={l.proof} variant="bare">
+          <li key={l.id}>
+            <Receipt id={l.proof} lang={lang} variant="bare">
               <span className={`tape-line ${strong ? "text-[13.5px] font-semibold uppercase tracking-[0.02em]" : ""}`}>
-                <span className="lead">{l.label}</span>
-                <span className="val num whitespace-nowrap">{l.value}</span>
+                <span className="lead">{t.lines[l.id].label}</span>
+                <span className="val num whitespace-nowrap">{t.lines[l.id].value}</span>
               </span>
             </Receipt>
           </li>

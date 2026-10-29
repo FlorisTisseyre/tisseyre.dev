@@ -3,7 +3,9 @@
 import { useState } from "react";
 
 /** A play chip on a demo poster; the video loads only once asked for, in the poster's frame. */
-export function Film({ src, poster, length, name }: { src: string; poster: string; length: string; name: string }) {
+type FilmLabels = { watch: string; aria: string; close: string; closeLabel: string };
+
+export function Film({ src, poster, labels }: { src: string; poster: string; length: string; labels: FilmLabels }) {
   const [playing, setPlaying] = useState(false);
   if (!playing) {
     return (
@@ -13,7 +15,7 @@ export function Film({ src, poster, length, name }: { src: string; poster: strin
             <path d="M2 1l7 4-7 4z" fill="currentColor" />
           </svg>
         </span>
-        Watch the film · {length}
+        {labels.watch}
       </button>
     );
   }
@@ -26,16 +28,16 @@ export function Film({ src, poster, length, name }: { src: string; poster: strin
         autoPlay
         playsInline
         preload="none"
-        aria-label={`${name}, a ${length} film of the real interface on fictional data`}
+        aria-label={labels.aria}
         onEnded={() => setPlaying(false)}
       />
       <button
         type="button"
         className="film-play !top-3 !right-3 !bottom-auto !left-auto !px-3"
         onClick={() => setPlaying(false)}
-        aria-label="Close the film"
+        aria-label={labels.closeLabel}
       >
-        Close
+        {labels.close}
       </button>
     </div>
   );
