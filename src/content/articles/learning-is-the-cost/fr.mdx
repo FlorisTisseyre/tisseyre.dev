@@ -1,0 +1,81 @@
+export const metadata = {
+  title: "La réalisation ne coûte presque rien. C’est l’apprentissage qui coûte.",
+  summary:
+    "Quand un agent construit une fonctionnalité en une heure, le coût n’est pas l’heure. Le coût, c’est la semaine passée sur la mauvaise chose sans le savoir. Quatre choses que j’ai construites, gardées ou supprimées, et ce que chacune m’a appris.",
+  date: "2026-10-29",
+  kicker: "Essai · Produit",
+  length: "6 min",
+  clearance: ["employer-contract", "user-consent"],
+};
+
+<Lead>En octobre, au milieu d’autre chose, j’ai écrit ceci à un agent : la réalisation ne coûte presque rien, par contre l’apprentissage peut coûter énormément s’il est mal mené, voire pire s’il est passé sous silence. Depuis, j’organise mon travail autour de cette phrase.</Lead>
+
+## Le coût a changé de place
+
+Pendant vingt ans, la partie chère du logiciel, c’était de le fabriquer. Estimations, sprints et feuilles de route existent pour rationner cet effort. Avec les agents de code, l’effort s’est effondré. Un mod pour Claude Code me prend une journée. La première version qui marchait d’un atelier d’écriture pour une romancière a pris une journée.
+
+Le coût n’a pas disparu. Il a changé de place. Il se loge maintenant à trois endroits :
+
+- **Construire la mauvaise chose**, avec assurance, parce que construire coûtait si peu que personne ne s’est arrêté pour poser la question.
+- **Apprendre lentement**, parce que l’utilisateur réel voit la chose une semaine plus tard au lieu du jour même.
+- **Ne rien apprendre**, parce que l’agent a contourné le problème et que personne n’a noté ce qu’il a caché.
+
+Le dernier est le pire. Une équipe qui livre la mauvaise fonctionnalité finit au moins par le savoir. Un système qui fait taire un problème en sait moins après le travail qu’avant.
+
+## Quatre choses apprises en construisant
+
+| Ce que j’ai construit | Combien de temps ça a vécu | Ce que ça m’a appris |
+|---|---|---|
+| Un relecteur qui jugeait chaque étape du travail d’un agent | 25 heures, puis supprimé | Un second flux de texte de LLM ne réduit pas la charge. Il faut changer la forme. |
+| Un agent qui corrige chaque nuit la première erreur de production | Une nuit de correctifs, tous annulés | Un correctif qui fait disparaître une erreur n’est pas un correctif. Enquêter ; laisser un humain décider. |
+| Un outil de relecture pour une romancière | Réécrit le jour même, archivé au bout de 4 jours | Elle ne tape pas son texte. Elle en discute. |
+| Un badge qui se fissure quand un élève arrête de réviser | Changé le jour où les élèves ont protesté | Une sanction sans conséquence ne compte pas. |
+
+### Le relecteur que j’ai supprimé en 25 heures
+
+Je voulais de la rigueur de la part de mes agents. J’ai donc construit Popper : avant chaque étape, l’agent disait d’où il partait, ce qu’il voulait changer et comment on saurait que c’était fini ; un modèle relecteur jugeait le plan, puis le résultat, dans un panneau latéral. Au début, les commits étaient refusés sans étape acceptée.
+
+Je l’ai construit en une journée, cinq commits. Je l’ai supprimé le lendemain matin, environ 25 heures après le premier <Receipt id="popper-killed" />. Mes notes à l’agent, ce matin-là, étaient sans détour : les étapes s’effondraient dès qu’il fallait les ajuster, refuser les commits cassait l’outil de revue qui, lui, apportait quelque chose, le panneau était surtout du bruit, et il brûlait mon quota.
+
+Vingt-cinq heures, c’était bon marché pour ce que ça m’a appris : le problème était la forme de ce que les agents mettent devant moi, pas un manque de commentaires. La même plainte, plus nette trois semaines plus tard, a mené aux cartes qu’utilisent mes agents aujourd’hui ([Montrer plutôt qu’écrire](/writing/show-dont-write)).
+
+### La nuit de correctifs que j’ai annulée
+
+Dans mon travail salarié, j’ai mis en place un agent par service de production, chaque jour : prendre la première source d’erreurs des dernières 24 heures, trouver la cause racine, proposer le correctif. La première nuit, les agents ont corrigé. Chacun de ces correctifs a été annulé. Ils changeaient le comportement pour que les erreurs s’arrêtent, pas pour que le système soit juste <Receipt id="prodfix-rollback" />.
+
+L’outil ne fait plus qu’enquêter : la cause racine, l’intention d’origine du code, qui en est responsable, et un ticket de tri avec un correctif proposé. Un humain décide. La leçon est écrite dans le mode d’emploi de l’outil, là où le prochain agent la lit, pas dans ma mémoire.
+
+### L’outil d’écriture refait le jour même
+
+Pour une romancière qui révise son livre, j’ai d’abord construit un outil de relecture classique : des fiches de scène, des passes structurées pour la structure, la continuité et le style. Le soir même, le brief était réécrit autour d’une observation. Elle ne tape pas son texte. Elle en parle et laisse le modèle réécrire <Receipt id="atelier-pivot" />. Les passes structurées sont parties ; la conversation est devenue le centre. Quatre jours plus tard, la première version était archivée <Receipt id="atelier-v1-archived" />.
+
+L’usage a tranché. Dans les 11 jours à partir du 18 octobre, 191 de ses messages sont devenus 1 250 versions du manuscrit. Seules 2 sessions ont été tapées à la main dans les pages <Receipt id="atelier-usage" />. Si j’avais protégé la première version parce qu’elle m’avait coûté quelque chose, elle aurait eu un outil construit pour quelqu’un d’autre.
+
+### Le badge qui devait se casser
+
+Dans tanpi, le site d’entraînement en maths que j’ai construit pour une professeure et sa classe, un badge gagné sur un chapitre s’use si l’élève arrête de réviser. Au début, un badge oublié montrait seulement une fissure. Les élèves l’ont dit sans détour : si le badge se casse sans conséquence, ça n’a aucune importance. Le jour même, la fissure est devenue un vrai niveau perdu <Receipt id="tanpi-badge-rule" />.
+
+Aucune revue de conception n’aurait produit cette phrase. Les élèves l’ont produite, parce que la chose était déjà entre leurs mains.
+
+## Ce autour de quoi je m’organise à la place
+
+**Nommer ce qu’on veut apprendre, pas ce qu’on veut construire.** Un ticket qui dit « construire un relecteur d’étapes » se termine quand le code existe. Un ticket qui dit « un relecteur d’étapes rend-il les agents plus rigoureux sans me coûter d’attention ? » se termine quand je sais. Le second fait entrer le coût en attention et en quota dans la réponse dès le premier jour.
+
+**Une hypothèse par expérience.** Quand une expérience change trois choses à la fois et marche, je n’ai rien appris sur celle qui comptait. Je garde des expériences assez petites pour qu’un échec désigne sa cause.
+
+**Mettre l’utilisateur réel devant le jour même.** La romancière et les élèves m’en ont appris plus en un après-midi qu’une semaine de mes propres raisonnements. Moins la construction coûte, moins j’ai d’excuse pour montrer tard.
+
+**Tuer sans faire de deuil.** J’ai écrit Popper en une matinée. Le défendre aurait coûté plus cher que de l’écrire. *On fait vite tout ce qui est faisable, et on réfléchit ensuite, quand le stock est vide.*
+
+**Écrire la leçon là où le prochain agent la lira.** Une leçon qui reste dans ma tête est perdue dès que j’ouvre une nouvelle session. Chaque échec devient donc une règle mécanique : une ligne dans un fichier d’instructions, un hook, un test nommé d’après le symptôme. Chaque réussite devient une recette que le prochain agent peut suivre.
+
+## Comment l’appliquer
+
+1. **Réécrivez votre prochain ticket sous forme de question.** Que saurez-vous à la fin que vous ne savez pas maintenant ? Si la réponse est « rien, on l’aura, c’est tout », demandez-vous si vous en avez besoin.
+2. **Fixez une date de mort avant de commencer.** Pour un outil à votre usage, une journée d’utilisation suffit souvent. Décidez à l’avance quelle preuve le garde en vie.
+3. **Interdisez les contournements silencieux.** Demandez aux agents de dire ce qu’ils n’ont pas pu corriger, et pourquoi. Un échec signalé, c’est de l’apprentissage ; un échec caché, c’est une dette.
+4. **Montrez la première version à l’utilisateur réel le jour où elle tourne.** Pas une maquette en réunion. La chose, entre ses mains.
+5. **Gardez un endroit pour les leçons, que chaque agent lit.** Un fichier d’instructions partagé, un dossier de skills, une liste de règles avec l’incident à l’origine de chacune. Vérifiez une semaine plus tard que les agents les suivent.
+6. **Comptez ce que vous avez tué.** Si rien de ce que vous avez construit en un mois n’a été jeté, vous n’apprenez sans doute pas assez vite. Ou vous gardez des choses par attachement.
+
+Les agents rendent la réalisation presque gratuite. Ils ne rendent pas l’apprentissage gratuit. Ils en font la seule partie du métier qui vaille d’être optimisée.

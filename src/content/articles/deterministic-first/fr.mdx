@@ -1,0 +1,95 @@
+export const metadata = {
+  title: "Le déterministe d’abord : réveiller l’agent seulement quand un fait change",
+  summary:
+    "L’essentiel du travail récurrent n’a pas besoin d’un modèle. Un simple script vérifie, et un agent ne se réveille que sur un fait qu’il n’a pas encore vu. Une semaine : 2 686 vérifications, 2 143 closes par un script, des agents dans 20 sessions.",
+  date: "2026-10-29",
+  kicker: "Essai · Conception d’agents",
+  length: "6 min",
+  clearance: ["employer-contract"],
+};
+
+<Lead>En juin, j’ai demandé à un agent : pourquoi consommer des tokens si on peut faire un script prédictible ? <Receipt id="det-formula" /> La question est devenue une règle de conception. Un script décide s’il y a quelque chose à faire. Un modèle ne tourne que s’il y en a. Et ce que le modèle lit est compressé avant qu’il le lise.</Lead>
+
+## Le travail qui revient chaque jour
+
+Certains travaux ne finissent jamais : des alertes de dépendances, un build rouge sur main, une release qui attend d’être mergée, un test instable, un changement à surveiller après un push. J’ai 15 tâches récurrentes de ce genre.
+
+La conception tentante, c’est un agent qui se réveille toutes les quinze minutes, regarde autour de lui et fait son rapport. Ça marche. Ça consomme aussi des tokens et du quota, et chaque passage écrit du texte que quelqu’un, moi, doit lire. La plupart de ces passages ne trouveraient rien de nouveau.
+
+## La vérification est un script
+
+Chaque tâche commence donc par une vérification : un simple script, sans modèle. Il écrit une ligne par fait, et rien quand tout va bien. Une ligne par alerte ouverte, une par build rouge.
+
+Une ligne de fait a deux parties, `verbe cible · détail`. La partie avant le point est la clé, la seule chose que voit la déduplication. Le détail est pour moi. Un âge ou un titre peut changer sans rien réveiller.
+
+L’empreinte d’une vérification, ce sont ses lignes triées. Puis trois cas :
+
+- **Vide :** la tâche est ok, et ce qui avait été traité est oublié.
+- **Identique à celle déjà traitée :** rien ne se réveille. Le dernier résultat tient.
+- **Nouvelle :** alors, et seulement alors, un agent tourne.
+
+Le silence ne doit jamais vouloir dire « tout va bien ». Une vérification qui n’atteint pas sa source sort avec un code qui marque la tâche aveugle, et la tâche aveugle s’affiche sur mon radar. <Receipt id="det-ktlo-cycle" />
+
+## Tous les faits n’appellent pas un agent
+
+Un fait nouveau n’appelle pas toujours un modèle non plus. Chaque tâche a un niveau :
+
+| Niveau | Ce qui se passe sur un fait nouveau |
+|---|---|
+| Observer | pas d’agent ; les faits vont sur mon radar |
+| Proposer | un agent enquête ; aucune modification, aucun commit |
+| Corriger | un agent commite en local ; le commit part chez mon [juge de revue](/work/proof-review) |
+| Agir | pas d’agent ; un script d’action tourne une fois par fait nouveau, certaines actions attendent mon clic |
+
+Les agents ne poussent ni ne mergent jamais eux-mêmes. Ils rendent les actions qu’ils veulent, comme « pousser cette branche ». Un script les exécute, seulement pour les verbes que la tâche autorise, avec ses propres contrôles. Chaque tâche a aussi un budget, dix dollars par défaut.
+
+## Une semaine en chiffres
+
+L’exécuteur a démarré le 21 octobre. Sa première semaine, il a fait 2 686 vérifications sur les 15 tâches. 2 143 d’entre elles se sont closes « ok » avec un script et rien d’autre. <Receipt id="ktlo-checks" /> Sur la même semaine, des agents ont tourné dans 20 sessions. Une semaine, c’est une série courte : elle montre une forme, pas une tendance. <Receipt id="det-ktlo-sessions" />
+
+La décision de réveiller un agent n’a jamais fait appel à un modèle. Le modèle n’intervenait que pour ce qu’un script ne sait pas faire : lire un build qui échoue, trouver une cause, écrire un correctif.
+
+La même règle tourne dans mon juge de revue. Un commit qui ne fait que monter des versions de dépendances à l’intérieur d’une version majeure, sans paquet de paiement ni d’accès, reçoit « rien à voir » sans appel de modèle. <Receipt id="revue-deps" />
+
+## Ce que l’agent lit se paie
+
+Une fois l’agent réveillé, tout ce qu’il lit coûte des tokens et de l’attention. Le pire, c’est la sortie des tests : des centaines de lignes de bruit de build autour de la seule ligne qui compte.
+
+J’ai donc écrit des adaptateurs qui font qu’un lancement de tests n’affiche que ce qui compte : les échecs groupés par cause racine, rien quand tout est vert. L’agent et moi recevons la même sortie, donc je peux vérifier exactement ce qu’il a vu.
+
+| Sortie | Avant | Après | Baisse |
+|---|---|---|---|
+| Tests d’un backend Kotlin, logs bavards | 138 264 tokens | 4 571 | 97 % |
+| Tests d’un backend Kotlin, sobres | 4 306 | 1 768 | 59 % |
+| Vitest, 30 échecs d’une seule cause | 7 018 | 584 | 92 % |
+| Vitest, un fichier qui passe | 113 | 17 | 85 % |
+
+Compté avec l’API de comptage de tokens du fournisseur du modèle, sur de vrais lancements. <Receipt id="tokens-gradle" /> <Receipt id="det-adapters-range" />
+
+L’écart est la leçon. La baisse suit le bavardage de l’outil. Mesurez d’abord la sortie brute. Certains outils n’ont pas besoin d’adaptateur.
+
+L’orientation a droit au même traitement. Avant qu’un agent ouvre des fichiers dans un backend, une carte statique lui donne le flux d’une requête : point d’entrée, commande, handler, ports. Environ 3 k tokens au lieu de 89 k pour lire les sources, et 5 k au lieu de 252 k sur un module très Java. Aucun appel de modèle pour la construire. <Receipt id="det-maps" />
+
+## Quand un script démultiplie un modèle
+
+Le code déterministe qui *appelle* un modèle est le cas dangereux. Le 6 octobre, j’ai testé un prompt cas par cas : 335 lancements de Haiku sans interface, huit à la fois. Chaque lancement chargeait toute ma configuration. En neuf minutes, la fenêtre de cinq heures de l’abonnement est passée de 62 % à 100 %, et l’enveloppe d’usage supplémentaire avec.
+
+Le jour même, une garde est entrée dans mon outillage. Elle bloque ce genre de démultiplication et met les sessions en pause à 90 % de la fenêtre. <Receipt id="det-quota" /> La règle maintenant : mettre tous les cas dans un seul prompt.
+
+## Le déterministe n’est pas gratuit non plus
+
+Un script qui interroge en boucle coûte peu par passage, pas par heure. Mes propres vérifications en arrière-plan ont lancé jusqu’à 15 000 à 18 000 processus par heure, assez pour faire attendre chaque lancement sur le portable. <Receipt id="exec-storm" />
+
+Même principe, un niveau plus bas : ne rien faire si rien n’a changé. Surveiller un fichier plutôt qu’interroger une commande en boucle. Mettre en cache sur les dates de modification. Un appel pour N éléments plutôt que N appels.
+
+## Comment l’appliquer
+
+1. **Écrivez la vérification avant l’agent.** Pour chaque tâche récurrente, demandez-vous : quel fait veut dire qu’il y a quelque chose à faire ? Faites écrire au script une ligne par fait, rien sinon.
+2. **Séparez la clé et le détail.** La clé dit ce qu’est le fait. Le détail peut changer librement sans rien réveiller.
+3. **Retenez ce qui a été traité.** Prenez l’empreinte des clés triées. Ne réveillez que sur une nouvelle. Oubliez un fait dès qu’il disparaît, pour qu’il puisse réveiller à nouveau s’il revient.
+4. **Rendez le silence bruyant.** Une vérification qui échoue n’est pas une vérification qui passe. Marquez la tâche aveugle et montrez-la.
+5. **Donnez un niveau à chaque tâche.** Commencez par « observer ». Ne passez une tâche à « corriger » qu’une fois que vous avez confiance dans ce qu’elle fait.
+6. **Gardez les mains des agents loin de l’irréversible.** Ils rendent des actions. Des scripts les exécutent, avec leurs propres gardes.
+7. **Compressez ce que lisent les agents.** Adaptez d’abord les sorties les plus bruyantes, et comptez les tokens sur de vrais lancements, avant et après.
+8. **Gardez chaque démultiplication.** Un prompt avec N cas, pas N processus. Un budget par tâche.
+9. **Suivez le ratio.** Les vérifications contre les réveils. Si l’agent se réveille à la plupart des vérifications, la vérification est trop vague.

@@ -1,0 +1,88 @@
+export const metadata = {
+  title: "Montrer plutôt qu’écrire : ce qu’un agent devrait mettre à l’écran",
+  summary:
+    "J’ai mesuré un mois de mes propres sessions d’agents : environ 65 pages de texte par jour travaillé, la plupart avec la forme d’un tableau, d’un choix ou d’un ordre. Mes agents posent donc désormais une carte et attendent un geste.",
+  date: "2026-10-29",
+  kicker: "Essai · Interfaces d’agents",
+  length: "7 min",
+  clearance: ["employer-contract"],
+};
+
+<Lead>Le premier coût du travail avec des agents de code, ce ne sont pas les tokens. C’est la lecture. Chaque tour se termine sur un bloc de prose, et avec plusieurs agents lancés, la prose ne s’arrête jamais. J’ai arrêté de demander aux agents d’écrire plus court. Je leur ai donné autre chose à mettre à l’écran.</Lead>
+
+## Soixante-cinq pages par jour
+
+Fin octobre, j’ai extrait chaque tour de mes propres sessions Claude Code sur 30 jours : 2 498 tours lancés par moi, sur 507 sessions. Un script, aucun appel de modèle. Puis j’ai compté ce que les agents m’avaient répondu.
+
+- **Le volume.** Environ 3,5 millions de caractères de fins de tour, soit à peu près 65 pages de 2 000 caractères par jour travaillé <Receipt id="turns-volume" />. Je lisais un petit livre par semaine, écrit par des agents, sur mon propre travail.
+- **La forme.** 60 % de ces fins de tour avaient une forme visuelle évidente que le texte aplatissait : une décision à prendre, un état de livraison, un tableau, un avant/après, un écran décrit avec des mots <Receipt id="turns-measured" />.
+- **Des décisions noyées dans la prose.** 469 fins de tour, 19,2 %, se terminaient sur une décision écrite en texte : un point d’interrogation et quelques puces. L’outil de question natif n’apparaissait que dans 9,8 % des tours <Receipt id="turns-decisions" />.
+- **Ma propre patience.** Mes plaintes sur le texte et le bruit sont passées de 1,9 % à 4,3 % de mes prompts entre la première et la quatrième semaine d’octobre. Les demandes de visuel, de 1,7 % à 5,4 % <Receipt id="turns-complaints" />.
+
+Je l’avais écrit à un agent une semaine plus tôt, avant d’avoir les chiffres : *ce flux incessant de texte brut dans le terminal est la cause numéro 1 du problème.* Les données m’ont donné raison, et m’ont dit par où commencer : les décisions.
+
+## Ce que fait déjà le marché
+
+Avant de construire quoi que ce soit, j’ai passé en revue 20 produits, de Claude Code, Codex et Cursor à Devin, Replit et Copilot, chaque affirmation marquée vérifiée ou inférée <Receipt id="survey-products" />. Deux questions étaient déjà réglées.
+
+**Le repli est résolu.** En octobre 2026, replier un tour fini en une ligne est devenu la norme. Cursor affiche « Worked for Ns », Amp « Ran 5 commands, read 2 files », Claude Code regroupe les lectures en « Read 3 files » <Receipt id="market-fold" />. Personne n’a besoin que je réinvente la ligne de résumé.
+
+**Les tuyaux aussi.** MCP Apps, A2UI et AG-UI transportent une interface d’un agent jusqu’à un écran. Les produits se partagent entre le HTML libre, riche mais lent et imprévisible, et un catalogue fixe de composants natifs, plus sobre mais rapide, sûr et bon pour recueillir une réponse <Receipt id="cards-catalog" />.
+
+Ce que je n’ai pas trouvé, c’est le moment qui comptait le plus dans mes données : l’agent a besoin que je décide. Dans Claude Code, l’outil de question restait un questionnaire en texte, à deux à quatre options. Sur 1 454 options que mes agents m’avaient proposées, 26 portaient un aperçu, et chacun de ces aperçus était du texte brut <Receipt id="turns-decisions" />.
+
+Ce moment n’est rare pour personne. Dans l’étude d’Anthropic sur l’autonomie des agents, la raison la plus fréquente pour laquelle Claude Code s’arrête de lui-même est de soumettre à l’utilisateur un choix entre plusieurs approches : 35 % de ses pauses <Receipt id="anthropic-autonomy" />.
+
+## Des cartes, pas des paragraphes
+
+L’agent a donc maintenant un outil `show`. Il passe une petite spec JSON, la carte apparaît dans mon cockpit, et mon geste revient à l’agent comme résultat de l’outil, en JSON lui aussi <Receipt id="cards-not-text" />.
+
+<Figure
+  src="/images/writing/show-dont-write/agent-cards.webp"
+  alt="Deux cartes dans le cockpit Jarvis : une carte de livraison qui liste ce qui est prouvé, et une carte de décision qui propose deux options de mise en production"
+  caption="Données de démo. À gauche, une carte de livraison en lecture seule : ce qui est prouvé, avec ses preuves, et ce qui me reste. À droite, une carte de décision : deux options, un clic, et la réponse repart vers l’agent."
+/>
+
+Le catalogue est fixe et petit <Receipt id="cards-catalog" /> :
+
+| Type | L’agent a besoin de | Je rends |
+|---|---|---|
+| question, mockups | une option parmi quelques-unes, avec des maquettes rendues quand le choix est visuel | l’option |
+| table | lignes à cocher ou à corriger | les lignes, corrigées |
+| rank | un ordre | les ids, dans l’ordre |
+| matrix | options pesées selon des critères | l’option |
+| graph | un choix en arbre, avec ce qui suit chaque branche | la branche |
+| form | plusieurs questions courtes d’un coup | une réponse par question |
+
+Les cartes en lecture seule couvrent le reste : une livraison, des chiffres, une frise, un flux, un avant/après, un arbre, des barres. Elles arrivent dans la réponse de l’agent, en bloc JSON délimité, et n’attendent rien de moi.
+
+Trois règles ont fait marcher le tout :
+
+1. **Toujours un repli en texte.** Chaque carte porte une à trois lignes de texte pour le terminal, où l’agent tourne toujours. La première réponse arrivée l’emporte.
+2. **Des données en retour, pas de la prose.** L’agent reçoit `{"answers": {"How do we ship the rounding fix?": "Flag first, one market"}}` et n’a pas à deviner mon humeur dans une phrase.
+3. **Les maquettes en cage.** Une carte peut dessiner du HTML pour une maquette ou un avant/après, mais seulement dans un cadre isolé, sans script. Tout le reste est fait de composants simples.
+
+Pourquoi un catalogue fixe, plutôt que laisser le modèle générer l’interface qu’il veut ? Les interfaces générées sont bonnes : un article de 2026 sur l’UI générative les dit très largement préférées au simple markdown, avec une condition révélatrice, « en ignorant la vitesse de génération » <Receipt id="genui-speed" />. La vitesse, c’est justement ce que je ne peux pas ignorer. Une décision que je prends plusieurs fois par jour doit s’afficher tout de suite, et de la même façon à chaque fois.
+
+## Une règle change vite ce que font les agents
+
+Les cartes ont un jour au moment où j’écris : je ne revendique donc pas un gain que je n’ai pas mesuré. Une nouvelle mesure est prévue quand une semaine d’usage se sera accumulée.
+
+J’ai en revanche une mesure plus modeste de la vitesse à laquelle une règle écrite change ce que les agents mettent à l’écran. J’ai demandé que chaque option se lise `sous-titre · coût · gain`, la recommandée en premier. Avant la règle, 0 à 1 % des options suivaient cette forme. La semaine où la règle est entrée dans mes instructions, 72 % <Receipt id="convention-adoption" />. Une ligne dans un fichier d’instructions partagé a changé ce que chaque nouvelle session d’agent me montrait, en quelques jours. C’est pour ça que je traite le fichier d’instructions comme une partie de l’interface.
+
+## Ce que j’ai appris en chemin
+
+Les cartes existent parce qu’une idée précédente a échoué. En octobre, j’ai construit un panneau latéral où un modèle relecteur commentait chaque étape du travail d’un agent. Je l’ai supprimé 25 heures plus tard. Ce matin-là, je l’ai écrit avec mes mots : le panneau latéral était une fenêtre de plus dans laquelle du texte est vomi par un LLM <Receipt id="popper-killed" />. Ajouter un second flux de prose à côté du premier ne réduit pas la charge. Changer de forme, si.
+
+L’autre leçon est venue de l’échec inverse. Quand j’ai poussé les agents à être laconiques, l’un a écrit si peu qu’il renvoyait à des tickets qui n’existaient plus <Receipt id="turns-complaints" />. Le but n’est pas de faire court. C’est de trouver la bonne forme.
+
+## Comment l’appliquer
+
+1. **Mesurez d’abord vos propres transcripts.** Claude Code les garde en lignes JSON. Un script sans appel de modèle peut compter en un après-midi les tours, les fins de tour, les caractères et les appels à l’outil de question. Concevez pour votre vraie distribution, pas pour une démo.
+2. **Commencez par les décisions.** Elles sont fréquentes, elles bloquent l’agent, et un clic coûte moins cher qu’un paragraphe. Donnez à l’agent un outil de choix, avec l’option recommandée en premier et le coût de chaque option en vue.
+3. **Choisissez un catalogue fixe avant le HTML libre.** Six ou sept cartes couvrent la plupart des échanges. Gardez le HTML généré comme porte de sortie, isolé.
+4. **Rendez le geste sous forme de données.** Des ids, des lignes corrigées, un ordre. L’agent ne devrait jamais interpréter votre prose pour savoir ce que vous avez choisi.
+5. **Gardez un repli en texte.** C’est toujours dans le terminal que l’agent tourne. Une carte qui ne marche qu’à un seul endroit sera contournée.
+6. **Écrivez la règle là où chaque agent la lit.** « Une idée complexe à trancher devient une carte » tient en une ligne dans un fichier d’instructions partagé. Vérifiez son effet dans les transcripts une semaine plus tard.
+
+Le but n’est pas d’avoir des agents plus jolis. C’est d’avoir moins de pages à lire, pour que mes minutes aillent aux décisions que je suis seul à pouvoir prendre.

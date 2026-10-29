@@ -1,0 +1,85 @@
+export const metadata = {
+  title: "Je n’ai pas refait les outils du marché. J’ai combiné les meilleurs.",
+  summary:
+    "Avec des agents, construire coûte si peu que le vrai risque est de construire ce qui existe déjà, en moins bien. Ma règle : lire les leaders dans leur code, essayer le meilleur pour de vrai, prendre l’idée en citant sa source, et ne construire que le trou.",
+  date: "2026-10-29",
+  kicker: "Essai · Méthode",
+  length: "7 min",
+  clearance: ["employer-contract"],
+};
+
+<Lead>Quand un agent peut construire une fonctionnalité en une heure, construire trop lentement n’est plus le risque. Le risque, c’est de construire en un après-midi une moins bonne copie de quelque chose qui existe déjà. Un soir d’octobre, j’ai soupçonné avoir fait exactement ça. Voici la routine qui en est sortie, et que je déroule désormais avant la première ligne.</Lead>
+
+## Le soir où je me suis demandé si on avait réinventé la poudre
+
+À la mi-octobre 2026, Jarvis, la couche que je construisais au-dessus de mes agents de code, avait déjà des outils en ligne de commande, des mods et des boards. Un soir, je me suis arrêté et j’ai tapé : <Receipt id="combine-gunpowder">« Je vais me coucher en me disant qu’on vient de réinventer la poudre. Tu peux faire un panorama complet de ce qui existe ? »</Receipt>
+
+Le panorama est revenu sous six angles : les mods et canaux d’agents de Claude Code, les architectures d’IDE, l’interception et les contrats, le fenêtrage et les terminaux, les protocoles d’interface pour agents, le logiciel malléable. Puis un second agent, sans rien du contexte du premier, l’a vérifié affirmation par affirmation : <Receipt id="sota-verified">45 confirmées, 3 corrigées</Receipt>.
+
+Les corrections valaient plus que les confirmations. <Receipt id="combine-corrections">Chacune a changé une ligne de la conception</Receipt> :
+
+- Le Split Mode de JetBrains *recommande* de couper un plugin entre frontend et backend ; il ne l’impose pas.
+- cmux, mon terminal, a bien un flux d’événements rejouable. Il reste une source et une surface, sous GPL, pas le bus de mon système.
+- Un App Intent n’atteint Spotlight et Siri qu’une fois promu en App Shortcut.
+
+Une synthèse que personne ne vérifie est une liste de phrases plausibles. C’est la vérification qui en fait une base pour décider.
+
+## Lire le code, pas la doc
+
+La documentation décrit ce qu’un produit a l’intention de faire. Le code décrit ce qu’il fait. La seconde étude, sur les cockpits et les runtimes d’agents open source, a donc lu <Receipt id="combine-pinned">une vingtaine de projets dans leurs sources</Receipt> : clones superficiels, en lecture seule, rien d’installé ni de lancé. Chaque affirmation pointe vers un fichier et une plage de lignes à un commit épinglé : n’importe qui peut rouvrir exactement ce que j’ai lu.
+
+Ça a payé tout de suite. Au commit étudié, <Receipt id="combine-docs-vs-code">la documentation d’un cockpit décrivait une attribution à l’IA ligne par ligne dans le diff, et ses sources n’en avaient aucune implémentation</Receipt>. Lu dans la doc, c’était une fonctionnalité à copier. Lu dans le code, c’était un point de feuille de route.
+
+L’étude notait aussi ce que les docs mettent rarement en avant : la licence, l’activité, si le projet est vivant. Un cockpit n’avait poussé aucun code depuis un an, avec une issue ouverte qui demandait s’il était mort. Un autre était en fin de vie. Les deux auraient fait bonne figure dans un comparatif.
+
+## Essayer le meilleur pour de vrai, avec une date de fin
+
+Lire n’est pas utiliser. Le cockpit le plus étoilé, Orca, était le candidat évident, donc <Receipt id="combine-orca-trial">je l’ai installé en une nuit</Receipt> : un lanceur qui ouvre un de mes sujets dans un onglet Orca, ses hooks installés, une semaine prévue.
+
+Je l’ai lâché au bout de quatre jours. Pas parce qu’il était faible : ses utilisateurs le disent « déjà solide sur un dépôt avec plusieurs agents », et sa façon d’envoyer du texte à un agent vivant dans un terminal est meilleure que la mienne. Je l’ai lâché parce que son unité de travail est un dépôt par tâche, avec une branche et une pull request. La mienne est un sujet qui couvre plusieurs dépôts, commité directement sur la branche principale. Une étude séparée a confirmé que ce n’était pas le problème d’Orca seul : <Receipt id="combine-multirepo-gap">les tâches sur plusieurs dépôts sont un trou de tout le secteur</Receipt>, et un mainteneur d’Orca l’appelle lui-même « the honest gap ».
+
+Un essai avec une date de fin et une question écrite tranche en quatre jours ce qu’une matrice de fonctionnalités ne tranche jamais.
+
+## Prendre l’idée, citer la source
+
+Ensuite, j’ai pris le meilleur, mécanisme par mécanisme. <Receipt id="combine-taken">Chaque pièce dit d’où elle vient</Receipt> :
+
+| Mécanisme | Pris chez | Où il vit dans Jarvis |
+|---|---|---|
+| Deltas du flux regroupés en 60 ms au plus ; le texte en attente est vidé avant toute question, pour qu’une approbation ne double jamais le texte | Orca | le mod pont, dans chaque session |
+| Journal d’événements numérotés : un instantané, puis la suite ; un trou dans les numéros déclenche un nouvel instantané | OpenCode, Codex app-server | les canaux du démon |
+| Une question en attente part vers tous les clients ; la première réponse l’emporte | OpenCode, Codex app-server | réponse dans le navigateur, la boîte de dialogue du terminal se ferme |
+| Dès qu’un tour a sa réponse, tout ce qui précède se replie en une ligne ; les questions ne se replient jamais | Happy | la vue des tours dans le cerveau |
+| Répondre à un agent vivant dans un terminal par un seul collage encadré (bracketed paste), puis une touche Entrée à part | Orca, nimbalyst | les réponses depuis le cerveau |
+| Savoir qu’un dépôt n’a pas changé sans lancer git : comparer HEAD, les refs et les dates des fichiers | Orca | le cache de la file de revue |
+| L’interception en oignon : observer, réécrire, répondre ou refuser ; réécrire, puis contrôler | mods Claude Code, admission Kubernetes | chaque commande du démon |
+
+Quand une constante vient d’ailleurs, le code peut le dire. La fenêtre de regroupement du pont tient en une ligne, `GAP_MS = 60`, avec « Orca » en commentaire.
+
+**Combiner n’est pas copier.** Chaque règle empruntée passe par mes propres données avant que je lui fasse confiance. La règle de repli de Happy en est un bon exemple. Sur mes sessions, <Receipt id="combine-fold-measured">25 tours avaient la vraie réponse dans un message intermédiaire</Receipt>, alors que le texte final faisait moins de 300 caractères. Tout replier avant la fin les aurait cachés. Jarvis replie donc le bavardage et garde visible tout message intermédiaire long ou structuré.
+
+**Prendre l’idée, c’est ne pas prendre le code.** La licence décide jusqu’où je peux aller. cmux est sous GPL : je lui parle par sa socket et sa ligne de commande, et je ne le forke jamais. Un protocole vieux de trois semaines devient un modèle à suivre, pas une dépendance.
+
+**Refuser fait partie de combiner.** <Receipt id="combine-refused">La conception liste ce qu’il faut éviter, avec la raison</Receipt> : une interface décrite en JSON (je veux des composants React typés), des iframes qui se rechargent chaque fois qu’un panneau bouge, des bibliothèques abandonnées ou trop lourdes pour le besoin. J’ai même construit un moteur sans interface sur l’Agent SDK, et je l’ai mesuré. <Receipt id="jarvis-sdk-plan-b">Il est resté sur une branche</Receipt> : le pont, dans la vraie session interactive, gardait en même temps mes mods et le terminal vivants.
+
+## Ne construire que le trou
+
+Après tout ça, ce qui restait à construire était petit et précis. <Receipt id="jarvis-gap">Aucun produit ne modélisait le travail comme je le vis</Receipt> : des espaces, des sujets, des tickets, et les agents qui travaillent dessus. Et seuls deux permettaient à un module d’intercepter le travail d’un autre : les mods de Claude Code, à l’intérieur d’une seule session, et Theia, par injection de dépendances.
+
+C’est ce trou que j’ai construit : un démon avec une seule porte pour toute action, et un cerveau qui montre qui m’attend. <Receipt id="jarvis-daemon">Le noyau est arrivé quatre jours après le document de conception</Receipt>, en bonne partie parce que tout ce qui l’entoure a été pris, pas refait. cmux reste mon terminal. Claude Code reste l’agent. Son API de plugins est le point d’extension.
+
+Le trou n’a jamais été « un meilleur agent ». C’était la charge mentale de beaucoup d’agents en même temps. C’est un problème que seule la personne qui les fait tourner peut voir, et c’est la seule pièce que je ne pouvais pas emprunter.
+
+## Comment l’appliquer
+
+1. **Écrivez la question en une phrase** avant tout panorama. « Comment montrer le tour d’un agent pendant qu’il tourne et une fois fini ? » vaut mieux que « regarde les outils d’agents ».
+2. **Faites le panorama dans le code.** Clone superficiel, lecture seule, commit épinglé, un permalien par affirmation, chaque affirmation marquée *vérifiée* ou *inférée*. Notez la licence et si le projet est vivant. Les agents lisent ; vous lisez la synthèse.
+3. **Faites-le vérifier par un second agent**, sans le contexte du premier. Comptez ce qu’il confirme et ce qu’il corrige, et reportez chaque correction dans la conception.
+4. **Essayez le meilleur candidat sur votre vrai travail**, avec une date de fin et la question à laquelle il doit répondre. Écrivez pourquoi vous le gardez ou le lâchez.
+5. **Faites le tableau** : mécanisme, source, où il atterrit. Mettez le crédit dans le code quand un nombre ou une règle vient d’ailleurs.
+6. **Confrontez chaque règle empruntée à vos propres données** avant de lui faire confiance.
+7. **Ne construisez que ce qui reste**, et dites en une ligne ce qu’est le trou. Si vous n’y arrivez pas, le panorama n’est pas fini.
+
+Le travail de conception est le même qu’avant les agents : comprendre ce qui existe, nommer ce qui manque, décider. Ce qui a changé, c’est le prix de la lecture de vingt codebases. Les agents lisent et je lis la synthèse : il n’y a plus d’excuse pour s’en passer.
+
+Cette routine est celle d’un gros chantier. Pour le flux de tous les jours, un outil, un skill ou une vidéo croisés dans la semaine, le chemin est plus court : [Une découverte ne compte qu’une fois devenue réflexe](/writing/discovery-to-reflex).

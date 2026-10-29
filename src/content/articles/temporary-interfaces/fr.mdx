@@ -1,0 +1,87 @@
+export const metadata = {
+  title: "Les interfaces temporaires : une par besoin, et le document reste",
+  summary:
+    "Quand un agent construit une interface qui marche en quelques minutes ou quelques jours, l’interface cesse d’être un actif à maintenir. On la construit pour une personne et un besoin, on laisse l’usage la corriger, on la jette. Ce qui doit durer, c’est le document dessous.",
+  date: "2026-10-29",
+  kicker: "Essai · Interfaces",
+  length: "6 min",
+  clearance: ["user-consent", "employer-contract"],
+};
+
+<Lead>Pendant presque toute ma carrière, une interface était un actif. On la concevait une fois, pour beaucoup d’utilisateurs, et on la maintenait des années. Avec les agents de code, je construis maintenant des interfaces comme j’écris un script : pour une personne, un besoin, quelques jours ou quelques semaines. L’interface est jetable. Le document qu’elle modifie ne l’est pas.</Lead>
+
+## Le coût a changé de place
+
+Le premier signe a été la vitesse. Un agent qui n’avait jamais vu mon kit de composants a construit un board de décision, avec des sources de données locales, des boutons de décision et une étape d’application avec confirmation, en 2 min 14 s de travail d’agent. Environ quatre minutes de bout en bout, chronométrées sur la transcription de la session <Receipt id="ti-board" />. J’avais d’abord annoncé « 4 minutes ». La transcription disait autre chose, et j’ai corrigé la note le soir même.
+
+Le deuxième signe a été une vraie utilisatrice. Un atelier d’écriture pour une romancière a pris 86 commits en 11 jours, construits au fil de ses vraies sessions <Receipt id="atelier-build" />.
+
+Quand une interface coûte des minutes ou des jours au lieu de mois, « un produit pour beaucoup d’utilisateurs » cesse d’être la seule forme qui vaille la peine. Une troisième forme apparaît : une interface pour une seule personne, gardée tant que dure le besoin.
+
+## Le cas d’essai : un livre, une autrice
+
+L’autrice révisait son roman en parlant à ChatGPT. Ça marchait, avec deux manques : le chat régénérait tout le livre à chaque échange, et elle ne voyait pas ce qui avait changé <Receipt id="atelier-brief" />.
+
+Ma première intuition était fausse. J’ai construit un outil de relecture, avec des fiches de scène et des passes de relecture structurées. Le jour même, j’ai réécrit le brief autour de ce qu’elle faisait vraiment : elle ne tape pas son texte, elle en discute et laisse l’IA réécrire <Receipt id="atelier-pivot" />. L’atelier est devenu une conversation à côté du livre, chaque modification proposée affichée dans la page, à accepter, refuser ou annuler.
+
+L’usage a tranché. <Receipt id="atelier-usage">En 11 jours, 191 de ses messages sont devenus 1 250 versions du manuscrit ; seules 2 sessions ont été tapées à la main.</Receipt> L’histoire complète est dans [l’étude de cas](/work/atelier).
+
+Ce qui compte ici, c’est ce qu’est cette interface, et ce qu’elle n’est pas. Elle connaît un livre, une utilisatrice, un réseau domestique. Elle n’aurait aucun sens comme produit. Elle est exactement ce qu’il lui faut, pour l’instant.
+
+## Les quatre règles que je suis désormais
+
+### 1. Une vraie personne, observée en vrai
+
+Pas un persona, pas un sondage. Une personne que je peux regarder utiliser l’outil dès le premier jour. Ma première version est en général fausse, et sa première session me dit en quoi. Je n’arrive pas à juger une interface sur le papier ; il faut que je la voie servir, comme je demande aux agents de me montrer leurs trois options en vrai plutôt que de me les décrire.
+
+Chaque changement de l’atelier répondait à quelque chose vu dans une session, parfois dans l’heure : un quota atteint, une longue session, un deuxième tome arrivé en PDF, le portable qui se met en veille au milieu d’un message <Receipt id="atelier-log" />. Rien de tout ça n’était sur une feuille de route.
+
+### 2. Le document survit à l’interface
+
+C’est à décider en premier. Le livre vit dans un fichier Markdown par chapitre, dans son propre dépôt git, lisible sans l’application. Chaque modification acceptée est un commit dont le message est la demande de l’autrice elle-même.
+
+L’application peut donc mourir. Sa première version a vécu quatre jours avant d’être archivée <Receipt id="atelier-v1-archived" />. Pas un mot n’a été perdu, parce qu’aucun mot ne vivait dans l’application.
+
+### 3. Les protections appartiennent au socle, pas à chaque interface
+
+Versions, sauvegarde, restauration, vérifications : c’est ce qui rend une interface jetable sûre à utiliser. Ma note de travail le dit clairement : elles appartiennent à un socle commun, et ne doivent pas être refaites pour chaque interface <Receipt id="ti-note" />.
+
+Dans l’atelier, annuler est un `git revert`, un conflit est montré et jamais résolu en silence, et le premier tome est verrouillé contre les modifications <Receipt id="atelier-mechanics" />. Ces garanties sont ennuyeuses, exprès. C’est grâce à elles que l’interface au-dessus peut coûter peu.
+
+### 4. Confronter les données importées à ce que voit l’œil
+
+L’import de son PDF « corrigé » lisait du texte qui n’était pas visible dans la page : les pages avaient été recomposées à partir de bandes découpées. Une seconde extraction du texte aurait été d’accord avec la première, et fausse elle aussi. La règle que j’ai gardée : une donnée importée se vérifie contre le rendu <Receipt id="atelier-pdf" />.
+
+## Où je veux aller : demander, adapter, essayer, garder ou annuler
+
+Aujourd’hui, changer l’atelier passe encore par moi et par un agent de code. La direction que j’ai notée le 17 octobre est plus courte : la personne demande dans l’interface, l’agent l’adapte, elle essaie, elle garde ou elle annule <Receipt id="ti-note" />.
+
+Je ne l’ai pas encore construit, et la note le dit. Ma première ébauche du flux ressemblait à un processus de livraison logicielle : demande, version isolée, aperçu, mon approbation, mise en ligne. C’est le mauvais défaut pour une application privée utilisée par une seule personne. Ce que je veux à la place :
+
+- les changements simples et réversibles s’appliquent directement, l’annulation à un clic ;
+- les préférences d’affichage sont des réglages, pas du code généré ;
+- les changements de code se préparent et se vérifient en arrière-plan, sans lui montrer ni branches, ni tests, ni déploiements ;
+- tout ce qui touche aux données existantes, aux accès ou au coût se traite selon ses vraies conséquences. Un flux simple ne justifie jamais un manuscrit perdu ni une facture cachée.
+
+La première boucle à prouver est petite : depuis l’atelier, demander une galerie latérale, la voir apparaître, l’ajuster en parlant, l’annuler. Avant de la considérer comme finie, je mesurerai :
+
+- le temps entre la demande et une interface utilisable ;
+- combien de fois j’ai dû intervenir ;
+- si elle peut essayer et annuler sans aide ;
+- si les documents ont survécu à chaque changement.
+
+## Ce que ce n’est pas
+
+- **Pas une plateforme.** Je ne construis pas un système général avant qu’une boucle utile ait été prouvée sur une vraie personne.
+- **Pas un remplaçant des produits.** Un produit sert beaucoup d’utilisateurs et doit être maintenu. Une interface temporaire en sert un seul et doit pouvoir être remplacée.
+- **Pas gratuit.** Ça tourne sur des quotas d’abonnement, et l’agent qui modifie le code les consomme aussi. L’atelier dit quand un quota est atteint au lieu de basculer discrètement sur des appels d’API payants.
+
+## Comment l’appliquer
+
+1. **Choisissez une personne et une tâche que vous pouvez observer cette semaine.** Pas un marché. Quelqu’un qui fait déjà la tâche, mal ou avec des frictions.
+2. **Écrivez le brief comme la liste des manques dans ce qu’elle fait déjà.** Deux ou trois lignes. Gardez ce qui marche déjà ; elle a gardé sa conversation.
+3. **Décidez où vivent les données avant d’écrire la moindre interface.** Des fichiers simples, git, ou une base avec un export. Elles doivent être lisibles sans votre application.
+4. **Livrez la plus petite version dès le premier jour, et regardez la première session.** Attendez-vous à jeter votre première intuition. Réécrivez le brief le jour même si la session le dit.
+5. **Rendez chaque changement visible et réversible.** Un diff dans son contexte, accepter ou refuser, revenir en arrière. C’est ce qui permet à une personne non technique de confier son travail à un agent.
+6. **Tenez un journal en trois colonnes : date, observé, changement.** Chaque changement répond à une observation. Si vous ne pouvez pas remplir la colonne « observé », ne le construisez pas.
+7. **Prévoyez la fin.** Quand le besoin s’arrête, archivez l’application et gardez les documents. Si cette étape fait perdre quoi que ce soit, c’est que l’étape 3 a été sautée.
