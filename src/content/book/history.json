@@ -1,0 +1,73 @@
+{
+ "versions": [
+  {
+   "sha": "7673ecb25d2586ab16ee398d489a65be0b23a7a3",
+   "date": "2026-10-29T05:24:44+01:00",
+   "author": "Floris Tisseyre",
+   "title": "Draft two placeholder chapters",
+   "subject": "docs(book): draft two placeholder chapters",
+   "body": "",
+   "dialogue": [
+    "t2"
+   ],
+   "files": [
+    {
+     "chapter": "01-first-contact",
+     "status": "A",
+     "before": null,
+     "after": "558addc90d33a6520069f7cda5547b14363da230"
+    },
+    {
+     "chapter": "02-handing-over",
+     "status": "A",
+     "before": null,
+     "after": "745c189695f054c1275a3462bfcba46119085621"
+    }
+   ]
+  },
+  {
+   "sha": "031236b689a0e5dc3c30cb345d83f8b65bfc9c74",
+   "date": "2026-10-29T05:24:51+01:00",
+   "author": "Floris Tisseyre",
+   "title": "Split the opening paragraph of chapter one",
+   "subject": "docs(book): split the opening paragraph of chapter one",
+   "body": "",
+   "dialogue": [
+    "t4"
+   ],
+   "files": [
+    {
+     "chapter": "01-first-contact",
+     "status": "M",
+     "before": "558addc90d33a6520069f7cda5547b14363da230",
+     "after": "1a159275bf61e6c3793fc1c4311886f236c2f32a"
+    }
+   ]
+  },
+  {
+   "sha": "dde9d3d3e85682fd78762ea1d5645fee04a056e6",
+   "date": "2026-10-29T05:24:56+01:00",
+   "author": "Floris Tisseyre",
+   "title": "Give chapter two a pause before its last scene",
+   "subject": "docs(book): give chapter two a pause before its last scene",
+   "body": "",
+   "dialogue": [
+    "t6"
+   ],
+   "files": [
+    {
+     "chapter": "02-handing-over",
+     "status": "M",
+     "before": "745c189695f054c1275a3462bfcba46119085621",
+     "after": "33010be93f46a049fb411cb561b646edd59a3472"
+    }
+   ]
+  }
+ ],
+ "blobs": {
+  "558addc90d33a6520069f7cda5547b14363da230": "---\ntitle: First contact\nperiod: \"2023\"\nsummary: Placeholder. Where the story will begin — the first conversations with a model, the first doubts, and the first useful answer.\n---\n\n<!-- scene: A window that answers -->\n\n*Placeholder — the real chapter is being written.*\n\nThis page holds the place of the opening chapter. It will tell how an engineer who had spent years distrusting shortcuts opened a chat window for the first time, typed a question he already knew the answer to, and waited to see whether the machine would bluff. The chapter will stay close to that moment, because everything after it grows out of the same small test: ask, read, check, and only then believe.\n\nThe chapter will follow the first weeks: the questions asked to test the tool, the answers that were wrong with great confidence, and the slow realisation that the interesting part was not the answer but the conversation around it.\n\n* * *\n\n<!-- scene: The first useful answer -->\n\nThe second half will hold a single scene: the first time an answer saved real work. What it was, and why it mattered more than it should have, is for the real chapter to say.\n\nFor now, these lines only mark the shape of the page, so that the reading view, the history and the agent's proposals have something true to show.\n",
+  "745c189695f054c1275a3462bfcba46119085621": "---\ntitle: Handing over the keyboard\nperiod: \"2025\"\nsummary: Placeholder. The chapter will tell the first time an agent was allowed to work alone, and what had to be built so that it could be trusted.\n---\n\n<!-- scene: Permission -->\n\n*Placeholder — the real chapter is being written.*\n\nThis chapter will move from talking to delegating. It will describe the first afternoon an agent was given a task, a folder and a deadline, and left alone with them. The narrator will not be proud of how often he looked over its shoulder.\n\nIt will also be the chapter where the method appears: write down what done means before starting, ask for proof rather than reassurance, and keep every change small enough to undo.\n\n<!-- scene: Proof -->\n\nThe last scene will be about proof. An agent that says \"done\" is not an agent that is done; the chapter will show how that sentence turned into tests, screenshots and an independent review, and how the work became calmer once nothing had to be taken on trust.\n\nThese paragraphs are placeholders. The real text will replace them, and this history will keep both.\n",
+  "1a159275bf61e6c3793fc1c4311886f236c2f32a": "---\ntitle: First contact\nperiod: \"2023\"\nsummary: Placeholder. Where the story will begin — the first conversations with a model, the first doubts, and the first useful answer.\n---\n\n<!-- scene: A window that answers -->\n\n*Placeholder — the real chapter is being written.*\n\nThis page holds the place of the opening chapter. It will tell how an engineer who distrusted shortcuts opened a chat window for the first time, typed a question he already knew the answer to, and waited to see whether the machine would bluff.\n\nThe chapter will stay close to that moment. Everything after it grows out of the same small test: ask, read, check, and only then believe.\n\nThe chapter will follow the first weeks: the questions asked to test the tool, the answers that were wrong with great confidence, and the slow discovery that the interesting part was not the answer but the conversation around it.\n\n* * *\n\n<!-- scene: The first useful answer -->\n\nThe second half will hold a single scene: the first time an answer saved real work. What it was, and why it mattered more than it should have, is for the real chapter to say.\n\nFor now, these lines only mark the shape of the page, so that the reading view, the history and the agent's proposals have something true to show.\n",
+  "33010be93f46a049fb411cb561b646edd59a3472": "---\ntitle: Handing over the keyboard\nperiod: \"2025\"\nsummary: Placeholder. The chapter will tell the first time an agent was allowed to work alone, and what had to be built so that it could be trusted.\n---\n\n<!-- scene: Permission -->\n\n*Placeholder — the real chapter is being written.*\n\nThis chapter will move from talking to delegating. It will describe the first afternoon an agent was given a task, a folder and a deadline, and left alone with them. The narrator will not be proud of how often he looked over its shoulder.\n\nIt will also be the chapter where the method appears: write down what done means before starting, ask for proof rather than reassurance, and keep every change small enough to undo.\n\n* * *\n\n<!-- scene: Proof -->\n\nThe last scene will be about proof. An agent that says \"done\" is not an agent that is done; the chapter will show how that sentence turned into tests, screenshots and an independent review, and how the work grew calmer once nothing had to be taken on trust.\n\nThese paragraphs are placeholders. The real text will replace them; this history will keep both versions, side by side.\n"
+ }
+}

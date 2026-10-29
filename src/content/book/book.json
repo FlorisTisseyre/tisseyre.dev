@@ -1,0 +1,11 @@
+{
+  "title": "The Long Conversation",
+  "subtitle": "A memoir of learning to work with AI, 2023 to now",
+  "author": "Floris Tisseyre",
+  "epigraph": {
+    "text": "Placeholder epigraph — the real one will be chosen with the book.",
+    "source": "Placeholder"
+  },
+  "voices": { "author": "Floris", "agent": "Claude" },
+  "placeholder": true
+}
