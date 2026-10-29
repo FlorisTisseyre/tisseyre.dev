@@ -1,7 +1,8 @@
 import { Receipt } from "@/components/Receipt";
 import { SectionHead } from "@/components/SectionHead";
+import { receiptCleared } from "@/lib/clearance";
 
-type Entry = { figure: string; unit?: string; text: string; proof: string };
+export type Entry = { figure: string; unit?: string; text: string; proof: string };
 
 const entries: Entry[] = [
   { figure: "801", text: "commits on Jarvis in six weeks", proof: "jarvis-commits" },
@@ -14,12 +15,14 @@ const entries: Entry[] = [
   { figure: "2,143", text: "of 2,686 maintenance checks closed by a plain script, no agent woken", proof: "ktlo-checks" },
 ];
 
-export function Ledger() {
+export const ledgerEntries = () => entries.filter((e) => receiptCleared(e.proof));
+
+export function Ledger({ n, entries }: { n: string; entries: Entry[] }) {
   return (
     <section id="proof" className="scroll-mt-20 bg-paper-2 py-24 md:py-28">
       <div className="wrap">
         <SectionHead
-          n="03"
+          n={n}
           label="Proof in numbers"
           title={
             <>

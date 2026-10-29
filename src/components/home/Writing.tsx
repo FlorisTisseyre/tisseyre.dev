@@ -3,12 +3,12 @@ import { EntryList } from "@/components/EntryList";
 import { SectionHead } from "@/components/SectionHead";
 import type { EntryMeta } from "@/lib/content";
 
-export function Writing({ articles }: { articles: (EntryMeta & { slug: string })[] }) {
+export function Writing({ n, articles }: { n: string; articles: (EntryMeta & { slug: string })[] }) {
   if (articles.length === 0) return null;
   return (
     <section id="writing" className="wrap scroll-mt-20 pt-28">
       <SectionHead
-        n="04"
+        n={n}
         label="Writing"
         title={
           <>

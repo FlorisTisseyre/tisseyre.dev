@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { demoCleared } from "@/lib/clearance";
 
 // The Jarvis demo: the real boards (brain, subject, commit review) as a static snapshot on fictional data, under
 // public/demos/jarvis/ (made by ./_snapshot/snapshot.mjs). The page only gives it the room below the site's bar.
@@ -14,6 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default function JarvisDemo() {
+  if (!demoCleared("jarvis")) notFound();
   return (
     <main className="flex-1 bg-[#07090d]">
       <iframe

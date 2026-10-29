@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { Proof, ResolvedProof } from "@/lib/proof-format";
+import { receiptCleared } from "@/lib/clearance";
 import { getProof } from "@/lib/proofs";
 import { ReceiptTrigger, type ReceiptVariant } from "./ReceiptTrigger";
 
@@ -25,6 +26,8 @@ type ReceiptProps = {
 export function Receipt({ id, label, variant, children, className, ...override }: ReceiptProps) {
   const base = id ? getProof(id) : null;
   if (id && !base) throw new Error(`Unknown receipt id "${id}" (src/lib/proofs.ts)`);
+  // A claim whose receipt is held back must not ship without it: gate the section that shows it.
+  if (!receiptCleared(id)) throw new Error(`Receipt "${id}" is not cleared for this build (src/lib/clearance.ts)`);
   if (!base && !(override.claim && override.source && override.checked && override.strength)) {
     throw new Error("A one-off <Receipt> needs claim, source, checked and strength");
   }

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Literata } from "next/font/google";
+import { notFound } from "next/navigation";
+import { demoCleared } from "@/lib/clearance";
 import { readBook } from "./lib/content";
 import { Atelier } from "./ui/Atelier";
 import "./atelier.css";
@@ -15,6 +17,7 @@ export const metadata: Metadata = {
 
 /** The atelier, static: the book is read at build time from src/content/book (see its README). */
 export default function AtelierPage() {
+  if (!demoCleared("atelier")) notFound();
   const data = readBook();
   return (
     <div className={book.variable}>

@@ -37,11 +37,11 @@ export const career: Role[] = [
   },
 ];
 
-export function Career() {
+export function Career({ n }: { n: string }) {
   return (
     <section id="career" className="wrap scroll-mt-20 pt-28 pb-28">
       <SectionHead
-        n="05"
+        n={n}
         label="Career"
         title={
           <>

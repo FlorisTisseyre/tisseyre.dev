@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { EntryPage } from "@/components/EntryPage";
 import { Shell } from "@/components/Shell";
-import { listCases, loadCase } from "@/lib/cases";
+import { loadCase } from "@/lib/cases";
+import { publishedCases } from "@/lib/published";
 
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  return (await listCases()).map(({ slug }) => ({ slug }));
+  return (await publishedCases()).map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {

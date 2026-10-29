@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { demoCleared } from "@/lib/clearance";
 import { TanpiDemo } from "./_demo/Demo";
 
 export const metadata: Metadata = {
@@ -8,5 +10,6 @@ export const metadata: Metadata = {
 };
 
 export default function TanpiDemoPage() {
+  if (!demoCleared("tanpi")) notFound();
   return <TanpiDemo />;
 }

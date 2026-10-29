@@ -1,10 +1,13 @@
 import Link from "next/link";
-import { site } from "@/lib/site";
 import { strengthNote, type Strength } from "@/lib/proof-format";
+import { publishedArticles, publishedCases, publishedDemos } from "@/lib/published";
+import { site } from "@/lib/site";
 
 const strengths: Strength[] = ["measured", "artifact", "declared"];
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const [cases, articles] = await Promise.all([publishedCases(), publishedArticles()]);
+  const demos = publishedDemos().length > 0;
   return (
     <footer className="no-print border-t border-ink">
       <div className="wrap grid gap-14 py-14 md:grid-cols-12 md:gap-8">
@@ -31,9 +34,9 @@ export function SiteFooter() {
           <div>
             <p className="label">Site</p>
             <ul className="mt-3 grid gap-1.5 text-[16px]">
-              <li><Link className="link" href="/#demos">Demos</Link></li>
-              <li><Link className="link" href="/work">Work</Link></li>
-              <li><Link className="link" href="/writing">Writing</Link></li>
+              {demos && <li><Link className="link" href="/#demos">Demos</Link></li>}
+              {(demos || cases.length > 0) && <li><Link className="link" href="/work">Work</Link></li>}
+              {articles.length > 0 && <li><Link className="link" href="/writing">Writing</Link></li>}
               <li><Link className="link" href="/cv">CV</Link></li>
             </ul>
           </div>

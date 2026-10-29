@@ -1,7 +1,8 @@
 import { Receipt } from "@/components/Receipt";
 import { SectionHead } from "@/components/SectionHead";
+import { receiptCleared } from "@/lib/clearance";
 
-type Step = { title: string; body: string; proofs: string[] };
+export type Step = { title: string; body: string; proofs: string[] };
 
 const steps: Step[] = [
   {
@@ -36,11 +37,14 @@ const steps: Step[] = [
   },
 ];
 
-export function Method() {
+/** Steps whose every receipt is cleared for this build: a step's text is made of its claims. */
+export const methodSteps = () => steps.filter((s) => s.proofs.every(receiptCleared));
+
+export function Method({ n, steps }: { n: string; steps: Step[] }) {
   return (
     <section id="method" className="wrap scroll-mt-20 pb-28">
       <SectionHead
-        n="02"
+        n={n}
         label="Method"
         title={
           <>

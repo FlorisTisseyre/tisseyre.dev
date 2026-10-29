@@ -1,12 +1,12 @@
 import { site } from "@/lib/site";
 
-export function Contact() {
+export function Contact({ n }: { n: string }) {
   return (
     <section id="contact" className="scroll-mt-20 bg-ink text-paper">
       <div className="wrap grid gap-12 py-24 md:grid-cols-12 md:py-32">
         <div className="md:col-span-7">
           <p className="label !text-paper/60">
-            <span className="text-[var(--accent-inverse)]">§ 06</span>
+            <span className="text-[var(--accent-inverse)]">§ {n}</span>
             <span className="mx-2 opacity-40">/</span>Contact
           </p>
           <h2 className="display mt-6 text-[clamp(48px,7vw,104px)]">

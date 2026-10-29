@@ -1,14 +1,20 @@
 import Link from "next/link";
+import { publishedArticles, publishedCases, publishedDemos } from "@/lib/published";
 import { ThemeToggle } from "./ThemeToggle";
 
-const nav = [
-  { href: "/work", label: "Work" },
-  { href: "/writing", label: "Writing" },
-  { href: "/cv", label: "CV" },
-  { href: "/#contact", label: "Contact", wide: true },
-];
+/** The nav links to a page only when this build has something on it (src/lib/clearance.ts). */
+async function navItems() {
+  const [cases, articles] = await Promise.all([publishedCases(), publishedArticles()]);
+  return [
+    (cases.length > 0 || publishedDemos().length > 0) && { href: "/work", label: "Work" },
+    articles.length > 0 && { href: "/writing", label: "Writing" },
+    { href: "/cv", label: "CV" },
+    { href: "/#contact", label: "Contact", wide: true },
+  ].filter(Boolean) as { href: string; label: string; wide?: boolean }[];
+}
 
-export function SiteHeader() {
+export async function SiteHeader() {
+  const nav = await navItems();
   return (
     <header className="no-print sticky top-0 z-40 border-b border-rule bg-paper">
       <a

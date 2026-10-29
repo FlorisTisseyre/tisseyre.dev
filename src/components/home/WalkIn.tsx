@@ -2,29 +2,32 @@ import Link from "next/link";
 import { Receipt } from "@/components/Receipt";
 import { ArrowRight } from "@/components/icons";
 import { SectionHead } from "@/components/SectionHead";
-import { demos, type Demo } from "@/lib/site";
+import type { Demo } from "@/lib/site";
 
-export function WalkIn({ caseSlugs }: { caseSlugs: string[] }) {
+export function WalkIn({ n, demos, caseSlugs }: { n: string; demos: Demo[]; caseSlugs: string[] }) {
   const [first, ...rest] = demos;
+  const count = ["", "One live extract", "Two live extracts", "Three live extracts"][demos.length] ?? "Live extracts";
   return (
     <section id="demos" className="wrap scroll-mt-20 pb-28">
       <SectionHead
-        n="01"
+        n={n}
         label="Walk in"
         title={
           <>
             Don&apos;t read about it. <em>Walk in.</em>
           </>
         }
-        aside="Three live extracts of interfaces I built for real people, running here on sample data. Click around."
+        aside={`${count} of interfaces I built for real people, running here on sample data. Click around.`}
       />
       <div className="mt-14 grid gap-16 md:mt-16">
         <DemoCard demo={first} index={1} wide hasCase={caseSlugs.includes(first.slug)} />
-        <div className="grid gap-16 md:grid-cols-2 md:gap-10">
-          {rest.map((d, i) => (
-            <DemoCard key={d.slug} demo={d} index={i + 2} hasCase={caseSlugs.includes(d.slug)} />
-          ))}
-        </div>
+        {rest.length > 0 && (
+          <div className="grid gap-16 md:grid-cols-2 md:gap-10">
+            {rest.map((d, i) => (
+              <DemoCard key={d.slug} demo={d} index={i + 2} hasCase={caseSlugs.includes(d.slug)} />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

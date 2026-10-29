@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { EntryPage } from "@/components/EntryPage";
 import { Shell } from "@/components/Shell";
-import { listArticles, loadArticle } from "@/lib/articles";
+import { loadArticle } from "@/lib/articles";
+import { publishedArticles } from "@/lib/published";
 
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  return (await listArticles()).map(({ slug }) => ({ slug }));
+  return (await publishedArticles()).map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/writing/[slug]">): Promise<Metadata> {

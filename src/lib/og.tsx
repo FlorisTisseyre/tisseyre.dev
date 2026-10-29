@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { receiptCleared } from "./clearance";
 
 export const ogSize = { width: 1200, height: 630 };
 export const ogContentType = "image/png";
@@ -30,16 +31,35 @@ type OgInput = {
   title: string;
   italic?: string;
   lines?: { label: string; value: string }[];
+  /** Strength stamped on the receipt; lines passed in are taken as declared. */
+  stamp?: "measured" | "artifact" | "declared";
 };
 
+// The default receipt, minus what this build holds back (src/lib/clearance.ts).
+const measured = [
+  { label: "Commits on Jarvis", value: "801", proof: "jarvis-commits" },
+  { label: "Agent commits judged", value: "229", proof: "revue-judged" },
+  { label: "Proofs on one feature", value: "81", proof: "proof-case" },
+  { label: "Commits I read", value: "2", proof: "proof-case" },
+];
+const declared = [
+  { label: "Years in software", value: "20" },
+  { label: "Crafting lead", value: "OCTO" },
+  { label: "Plant IT budget", value: "€16M" },
+  { label: "Now", value: "Agents" },
+];
+
+function defaultReceipt() {
+  return measured.every((l) => receiptCleared(l.proof))
+    ? { lines: measured, stamp: "measured" as const }
+    : { lines: declared, stamp: "declared" as const };
+}
+
 /** Shared social card: paper, a serif title, and a receipt on the right. */
-export async function renderOg({ kicker, title, italic, lines }: OgInput) {
-  const receipt = lines ?? [
-    { label: "Commits on Jarvis", value: "801" },
-    { label: "Agent commits judged", value: "229" },
-    { label: "Proofs on one feature", value: "81" },
-    { label: "Commits I read", value: "2" },
-  ];
+export async function renderOg({ kicker, title, italic, lines, stamp }: OgInput) {
+  const fallback = defaultReceipt();
+  const receipt = lines ?? fallback.lines;
+  const strength = stamp ?? (lines ? "declared" : fallback.stamp);
   return new ImageResponse(
     (
       <div
@@ -96,7 +116,7 @@ export async function renderOg({ kicker, title, italic, lines }: OgInput) {
           ))}
           <div style={{ display: "flex", borderTop: "1px dashed #9c978b", margin: "16px 0" }} />
           <div style={{ display: "flex", alignSelf: "flex-start", border: `2px solid ${accent}`, color: accent, padding: "4px 12px", letterSpacing: 3, fontSize: 15, transform: "rotate(-5deg)" }}>
-            MEASURED
+            {strength.toUpperCase()}
           </div>
         </div>
       </div>

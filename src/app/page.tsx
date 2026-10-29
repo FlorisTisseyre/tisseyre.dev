@@ -3,28 +3,42 @@ import { Shell } from "@/components/Shell";
 import { Career } from "@/components/home/Career";
 import { Contact } from "@/components/home/Contact";
 import { Hero } from "@/components/home/Hero";
-import { Ledger } from "@/components/home/Ledger";
-import { Method } from "@/components/home/Method";
+import { Ledger, ledgerEntries } from "@/components/home/Ledger";
+import { Method, methodSteps } from "@/components/home/Method";
 import { WalkIn } from "@/components/home/WalkIn";
 import { Writing } from "@/components/home/Writing";
-import { listArticles } from "@/lib/articles";
-import { listCases } from "@/lib/cases";
+import { publishedArticles, publishedCases, publishedDemos } from "@/lib/published";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
 export default async function Home() {
-  const [cases, articles] = await Promise.all([listCases(), listArticles()]);
+  const [cases, articles] = await Promise.all([publishedCases(), publishedArticles()]);
+  const demos = publishedDemos();
+  const steps = methodSteps();
+  const entries = ledgerEntries();
+
+  // Sections number themselves, so a section held back by the clearance gate leaves no gap.
+  const sections = [
+    demos.length > 0 && "demos",
+    steps.length > 0 && "method",
+    entries.length > 0 && "proof",
+    articles.length > 0 && "writing",
+    "career",
+    "contact",
+  ].filter(Boolean) as string[];
+  const n = (id: string) => String(sections.indexOf(id) + 1).padStart(2, "0");
+
   return (
     <Shell>
-      <Hero />
-      <WalkIn caseSlugs={cases.map((c) => c.slug)} />
-      <Method />
-      <Ledger />
-      <Writing articles={articles} />
-      <Career />
-      <Contact />
+      <Hero demos={demos.length > 0} />
+      {demos.length > 0 && <WalkIn n={n("demos")} demos={demos} caseSlugs={cases.map((c) => c.slug)} />}
+      {steps.length > 0 && <Method n={n("method")} steps={steps} />}
+      {entries.length > 0 && <Ledger n={n("proof")} entries={entries} />}
+      {articles.length > 0 && <Writing n={n("writing")} articles={articles} />}
+      <Career n={n("career")} />
+      <Contact n={n("contact")} />
     </Shell>
   );
 }

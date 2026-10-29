@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { EntryList } from "@/components/EntryList";
 import { SectionHead } from "@/components/SectionHead";
 import { Shell } from "@/components/Shell";
-import { listArticles } from "@/lib/articles";
+import { publishedArticles } from "@/lib/published";
 
 export const metadata: Metadata = {
   title: "Writing",
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default async function WritingPage() {
-  const articles = await listArticles();
+  const articles = await publishedArticles();
   return (
     <Shell>
       <section className="wrap pt-14 pb-32 md:pt-24">

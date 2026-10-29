@@ -4,8 +4,7 @@ import { EntryList } from "@/components/EntryList";
 import { SectionHead } from "@/components/SectionHead";
 import { Shell } from "@/components/Shell";
 import { ArrowRight } from "@/components/icons";
-import { listCases } from "@/lib/cases";
-import { demos } from "@/lib/site";
+import { publishedCases, publishedDemos } from "@/lib/published";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -14,7 +13,8 @@ export const metadata: Metadata = {
 };
 
 export default async function WorkPage() {
-  const cases = await listCases();
+  const cases = await publishedCases();
+  const demos = publishedDemos();
   return (
     <Shell>
       <section className="wrap pt-14 pb-32 md:pt-24">
@@ -31,7 +31,7 @@ export default async function WorkPage() {
         <div className="mt-14">
           {cases.length > 0 ? (
             <EntryList entries={cases} base="/work" />
-          ) : (
+          ) : demos.length > 0 ? (
             <div className="border-t border-ink pt-8">
               <p className="max-w-[52ch] text-[19px] leading-relaxed text-ink-2">
                 The case studies are being written. Meanwhile, the interfaces themselves are open:
@@ -50,6 +50,10 @@ export default async function WorkPage() {
                 ))}
               </ul>
             </div>
+          ) : (
+            <p className="border-t border-ink pt-8 text-[19px] text-ink-2">
+              The case studies are being written.
+            </p>
           )}
         </div>
       </section>
