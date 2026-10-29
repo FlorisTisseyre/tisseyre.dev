@@ -1,0 +1,13 @@
+{
+  "title": "Ingénieur, pas codeur",
+  "subtitle": "D’un bouton avec un logo à une flotte d’agents, 2023–2026",
+  "author": "Floris Tisseyre",
+  "epigraph": {
+    "text": "On revient à notre métier d’ingénieur qui consiste à comprendre des problèmes et à y trouver des solutions innovantes.",
+    "source": "Un prompt tapé le 4 juin 2026"
+  },
+  "voices": {
+    "author": "Floris",
+    "agent": "Claude"
+  }
+}
