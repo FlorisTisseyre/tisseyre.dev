@@ -17,7 +17,7 @@ Every translatable unit is a French source and its English translation, side by 
 - A page whose language has no text yet shows the other language, with a note, `noindex`, canonical to the original.
 - `draft: true` (unfinished writing) shows in dev and review builds only; `clearance: ["employer-contract" | "user-consent"]` holds an entry back until those flags are true. GitHub-flavoured Markdown (tables) is on.
 - In MDX, without import: `<Receipt>` (in the page's language), `<Figure src alt caption video?>`, `<Lead>`. Internal links are written as plain paths (`/work/jarvis`) and localized when rendered.
-- UI strings: `src/i18n/fr.ts` (source) and `src/i18n/en.ts` (complete: a French key missing from it fails the typecheck; a key missing from French falls back to English). Markup inside strings: `*em*`, `[label](href)`, `{slot}` (`src/i18n/rich.tsx`).
+- UI strings: `src/i18n/fr.ts` (the source, complete: it gives the dictionary its shape) and `src/i18n/en.ts` (its translation: a key it lacks shows in French on the English site, so a lagging translation never fails the build; `yarn i18n:check` is the strict check). Markup inside strings: `*em*`, `[label](href)`, `{slot}` (`src/i18n/rich.tsx`). French is typed with plain spaces; the no-break spaces of French typography are added when it renders (`src/i18n/typography.ts`, French receipts too).
 
 ## Receipts
 
@@ -35,6 +35,7 @@ Every claim carries a receipt. A receipt lives in `src/content/receipts/<topic>/
 
 ```sh
 yarn i18n:status [--rev HEAD] [--json] [--text] [--all]   # ok · stale · missing · adopt · orphan · French source missing
+yarn i18n:check [--rev HEAD]                              # exits 1 while any English is behind its French
 yarn i18n:lock [--rev HEAD] <id>… | --adopt                # record English as in sync with its French
 yarn i18n:commit "<what>"                                  # commit English files and the lock only
 ```

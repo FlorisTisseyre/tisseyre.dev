@@ -1,5 +1,5 @@
 import { SectionHead } from "@/components/SectionHead";
-import { dict } from "@/i18n";
+import { dict, fmt } from "@/i18n";
 import { formatShortDate, type Lang } from "@/i18n/config";
 import { rich } from "@/i18n/rich";
 
@@ -28,7 +28,7 @@ export function Convictions({ lang, n }: { lang: Lang; n: string }) {
               <time dateTime={c.said}>{formatShortDate(c.said, lang)}</time> · {t.toAgent}
             </p>
             <blockquote className="mt-4 font-serif text-[27px] leading-[1.14] tracking-[-0.02em] text-ink italic text-balance md:text-[30px]">
-              “{t.items[c.id].quote}”
+              {fmt(t.quoted, { quote: t.items[c.id].quote })}
             </blockquote>
             <p className="mt-4 text-[16.5px] leading-relaxed text-muted text-pretty">{t.items[c.id].gloss}</p>
           </li>

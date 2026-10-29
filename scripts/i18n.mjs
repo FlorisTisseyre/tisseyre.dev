@@ -3,6 +3,7 @@
 // and records which French text each English unit was translated from (src/i18n/lock.jsonl).
 //
 //   node scripts/i18n.mjs status [--rev <rev>] [--json] [--text] [--all] [--count]   always exits 0
+//   node scripts/i18n.mjs check  [--rev <rev>]                             exits 1 while any English is behind its French
 //   node scripts/i18n.mjs lock   [--rev <rev>] (<id>… | --adopt)
 //   node scripts/i18n.mjs commit "<what>"                                  commits English + lock only
 //
@@ -14,6 +15,8 @@
 // recorded as in sync, nothing to translate) · orphan (French gone: delete the English) · source-missing (English
 // only: the French is still to write; not the translator's job).
 // --rev reads the French as committed at <rev> (HEAD for the translator), so uncommitted French edits are ignored.
+// Nothing here blocks a build: an English UI key or receipt that lags shows its French on the English site
+// (src/i18n/index.ts, src/lib/proofs.ts). `check` is the strict gate, for agents and the translator's last step.
 // Node ≥ 22.18 (type stripping): the .ts sources are imported as they are, so they only `import type`.
 
 import { execFileSync } from "node:child_process";
@@ -257,10 +260,35 @@ async function status(opts) {
       console.log(`  French source missing: ${Object.entries(by).map(([k, v]) => `${v} ${k}`).join(", ")}${opts.all ? "" : " (--all lists them)"}`);
       if (opts.all) for (const u of all.filter((x) => x.state === "source-missing")) console.log(`    ${u.id}`);
     }
+    const shown = todo.filter((u) => u.type !== "entry" && u.state === "missing").length;
+    if (shown) console.log(`  ${shown} UI string${shown === 1 ? "" : "s"} or receipt${shown === 1 ? "" : "s"} missing in English: the English site shows the French until translated.`);
     if (n("adopt")) console.log("  adopt = French and English both written, never locked: `yarn i18n:lock --adopt` records them as in sync.");
   }
   if (fr !== work) fr.close();
   for (const t of previous.values()) t.close();
+}
+
+/**
+ * The strict check: every French unit has its English, in sync (nothing stale, missing, orphan or to adopt). English
+ * still waiting for its French (source-missing) is reported, not failed: that is French to write, not translation.
+ */
+async function check(opts) {
+  const rev = resolveRev(opts.rev);
+  const fr = rev ? new Tree(rev) : work;
+  const lock = readLock();
+  const all = (await units(fr)).map((u) => ({ ...u, state: stateOf(u, lock) })).filter((u) => u.state);
+  if (fr !== work) fr.close();
+  const at = rev ? ` @ ${rev.slice(0, 7)}` : "";
+  const bad = all.filter((u) => TODO.includes(u.state));
+  const noFrench = all.filter((u) => u.state === "source-missing").length;
+  const note = noFrench ? ` (${noFrench} English unit${noFrench === 1 ? "" : "s"} still without French: not a translation issue)` : "";
+  if (!bad.length) {
+    console.log(`i18n check${at}: English complete and in sync${note}`);
+    return;
+  }
+  console.error(`i18n check${at}: ${bad.length} unit${bad.length === 1 ? "" : "s"} behind their French${note}; \`yarn i18n:status\` says what to do`);
+  for (const u of bad) console.error(`  ${u.state.padEnd(8)} ${u.id}`);
+  process.exitCode = 1;
 }
 
 async function lockCmd(opts) {
@@ -329,10 +357,11 @@ const [cmd, ...rest] = process.argv.slice(2);
 const opts = parse(rest);
 try {
   if (cmd === "status") await status(opts);
+  else if (cmd === "check") await check(opts);
   else if (cmd === "lock") await lockCmd(opts);
   else if (cmd === "commit") commit(opts);
   else {
-    console.error("usage: i18n.mjs status [--rev R] [--json] [--text] [--all] [--count] | lock [--rev R] (<id>… | --adopt) | commit \"<what>\"");
+    console.error("usage: i18n.mjs status [--rev R] [--json] [--text] [--all] [--count] | check [--rev R] | lock [--rev R] (<id>… | --adopt) | commit \"<what>\"");
     process.exit(2);
   }
 } catch (e) {

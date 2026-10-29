@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "i18n:status": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/i18n.mjs status",
+    "i18n:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/i18n.mjs check",
     "i18n:lock": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/i18n.mjs lock",
     "i18n:commit": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/i18n.mjs commit"
   },

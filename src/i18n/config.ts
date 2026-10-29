@@ -1,6 +1,8 @@
 // The site's two languages. French is the source (Floris writes it), English is derived by the translator agent
 // (.claude/skills/translate). URLs: English at the root, French under /fr.
 
+import { frenchTypography } from "./typography";
+
 export const langs = ["en", "fr"] as const;
 export type Lang = (typeof langs)[number];
 
@@ -27,7 +29,7 @@ export const locales = {
     date: "fr-FR",
     short: "FR",
     readIn: "Lire en français",
-    entryFallback: "Pas encore traduit en français : voici l’original anglais.",
+    entryFallback: frenchTypography("Pas encore traduit en français : voici l’original anglais."),
     receiptFallback: "Original anglais, pas encore traduit.",
   },
 } satisfies Record<Lang, Record<string, string>>;
