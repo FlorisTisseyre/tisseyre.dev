@@ -1,0 +1,92 @@
+export const metadata = {
+  title: "Comment j’aborde un nouveau problème",
+  summary:
+    "Six étapes, chacune montrée sur du travail réel d’octobre 2026, chacune laissant derrière elle un fichier, un commit ou un chiffre. Une méthode qui se vérifie au lieu de se croire.",
+  date: "2026-10-29",
+  kicker: "Étude de cas · Méthode",
+  length: "6 min",
+  clearance: ["employer-contract"],
+};
+
+<Lead>Je ne pars pas de mon idée. Je pars de ce que font déjà les meilleurs produits, lu dans leur code. Puis je nomme ce qu’aucun d’eux ne résout, mesuré sur des données réelles, et je construis le plus petit mécanisme qui comble le trou. Le reste, c’est de la preuve : ce qu’un fait peut trancher, la machine le tranche, et je ne reçois que ce qu’elle ne peut pas trancher.</Lead>
+
+Tous les exemples ci-dessous portent sur Jarvis, le système que j’ai construit à l’automne 2026 pour faire tourner de nombreux agents de code en parallèle. La méthode est plus ancienne que les agents. Il y a plus de dix ans, c’était un plan d’amélioration Lean dans une aciérie <Receipt id="arcelor-it" /> ; plus tard, le développement piloté par les tests enseigné à des équipes clientes <Receipt id="method-crafting" />. Les agents ont changé la vitesse, pas la forme.
+
+## 1. Faire le panorama des leaders, dans leur code
+
+La documentation décrit des intentions. Le code décrit un comportement. Le panorama lit donc le code, à un commit épinglé, avec un lien par affirmation, et chaque affirmation est marquée *vérifiée* ou *inférée*.
+
+**Exemple.** Comment montrer le tour d’un agent pendant qu’il travaille, et une fois fini ? L’étude a couvert 20 produits, de Claude Code, Codex et Cursor à Devin, Replit et Copilot. Le meilleur des open source a été lu dans ses sources, pas dans sa documentation <Receipt id="survey-products" />. L’écart entre les deux est réel : au commit étudié, la documentation d’un cockpit décrivait une attribution à l’IA ligne par ligne dans le diff, et ses sources ne l’implémentaient pas encore <Receipt id="combine-docs-vs-code" />.
+
+**Ce qu’il en reste :** une étude avec des permaliens, et la passe d’un vérificateur. La conception de Jarvis repose sur un état de l’art où un agent séparé a confirmé 45 affirmations et en a corrigé 3 <Receipt id="sota-verified" />.
+
+Pour aller plus loin : [Je n’ai pas refait les outils du marché. J’ai combiné les meilleurs.](/writing/combine-the-best)
+
+## 2. Nommer ce que personne ne résout, chiffres à l’appui
+
+Le panorama se termine sur un trou, et ce trou se mesure sur mon propre usage, il ne s’affirme pas.
+
+**Exemple.** En octobre 2026, la plupart des produits repliaient un tour fini en une ligne. Aucun de ceux étudiés ne triait la narration pendant le tour ni ne mettait la conclusion en avant. Sur 2 498 tours réels de mes propres agents, extraits en une passe sans appel de modèle, 60 % des fins de tour avaient une forme visuelle évidente (un tableau, un choix, un ordre) que le texte brut aplatissait <Receipt id="turns-measured" />.
+
+**Ce qu’il en reste :** un script d’extraction et un tableau de chiffres que n’importe qui peut recompter.
+
+Pour aller plus loin : [Montrer plutôt qu’écrire](/writing/show-dont-write)
+
+## 3. Construire le plus petit mécanisme qui le comble
+
+La réponse à un trou est un petit mécanisme testable, pas une plateforme. Et avant d’en faire un appel de modèle, je me demande si un script suffirait.
+
+**Exemple.** Les agents *montrent* désormais au lieu d’écrire. Un outil permet à l’agent de poser une carte (un tableau à cocher, des éléments à classer, des options face à des critères) et d’attendre mon geste, qui lui revient en JSON. La même carte se replie en texte court dans le terminal, et la première réponse l’emporte <Receipt id="cards-not-text" />.
+
+**Le script d’abord.** La maintenance récurrente suit la même règle, vue de l’autre côté : un simple script vérifie, et un agent ne se réveille que sur un fait nouveau. Sur une semaine, 2 143 vérifications sur 2 686 se sont closes sans modèle <Receipt id="ktlo-checks" />.
+
+**Ce qu’il en reste :** un commit par mécanisme, avec ses tests.
+
+Pour aller plus loin : [Le déterministe d’abord](/writing/deterministic-first)
+
+## 4. Corriger ce qui coûte le plus, mesure à l’appui
+
+Avant de corriger ce qui a l’air faux, je mesure ce qui coûte vraiment le plus. Le suspect évident est souvent innocent.
+
+**Exemple.** Les agents semblaient lents dans le cerveau de Jarvis. Le suspect était l’interface. La mesure a désigné autre chose : l’agent de sécurité du portable contrôle chaque lancement de processus, un par un, pour toute la machine, et mes propres outils en arrière-plan lançaient 15 000 à 18 000 processus par heure. Sa file était saturée. J’ai inventorié chaque lanceur, je les ai classés par lancements à l’heure et corrigés du haut vers le bas : un board de revue qui rescannait toutes les 15 secondes, une barre d’état toutes les 4 secondes, et ainsi de suite. En une soirée, dix lancements sont passés de 2,9–3,3 s à 0,03–0,16 s, et un lancement seul est revenu à environ 2 ms <Receipt id="exec-storm" />. À part, le cerveau a cessé de tout relire toutes les quelques secondes et s’est fait pousser les données : de 3–5 s à 17 ms entre la réponse d’un agent et son affichage <Receipt id="ui-latency" />.
+
+**Ce qu’il en reste :** un tableau classé des lanceurs, un commit par correctif, et une vérification d’une ligne que n’importe qui peut relancer : chronométrer dix lancements de `/usr/bin/true`.
+
+Pour aller plus loin : [Jarvis](/work/jarvis)
+
+## 5. Exiger des preuves, pas des promesses
+
+Un agent est assez mauvais pour s’auto-évaluer. Il apporte donc des faits à un juge avant que je voie quoi que ce soit, et c’est le juge qui décide des faits qu’exige le changement.
+
+**Exemple.** Un modèle juge lit chaque commit d’agent et demande des preuves à l’agent : les tests lancés, une capture de chaque écran touché, un vrai appel au bac à sable d’un partenaire, chaque consommateur d’une API modifiée. Sur une fonctionnalité répartie sur deux dépôts, j’ai pris 6 décisions et lu 2 commits ; l’agent a modifié 27 fichiers ; le juge a exigé 81 preuves, en trois tours de demandes au plus par commit <Receipt id="proof-case" />.
+
+L’une de ces demandes de preuve a attrapé une fuite qu’une relecture du diff aurait ratée. Un code secret semblait exclu des logs. Les vrais logs de l’environnement de test montraient le framework journaliser les champs de la commande par réflexion. L’agent l’a corrigé et a ajouté un test à travers le vrai logger, rouge sans le correctif <Receipt id="proof-leak" />.
+
+**Ce qu’il en reste :** un fichier de preuves par commit, et la liste de ce qui est resté non prouvé, c’est-à-dire exactement ce qui m’arrive.
+
+Pour aller plus loin : [La revue par preuves](/work/proof-review) et [Ne lisez pas le code de l’agent. Faites-lui prouver son travail.](/writing/prove-it)
+
+## 6. Relire de façon indépendante, calibré sur moi
+
+Le relecteur ne partage jamais le contexte de l’auteur, et il est mesuré à l’aune de mon propre jugement, pas cru par défaut.
+
+**Exemple.** Le juge est un modèle séparé, sans accès à la session de l’agent : il reçoit le diff, les affirmations et les preuves de l’agent, les instructions du dépôt et les leçons que j’ai adoptées. Je l’ai recalibré en rejouant 15 de mes revues passées : l’accord est passé de 0 à 9 sur 15, et 4 des 6 écarts restants sont des questions produit qu’il doit me poser plutôt que trancher <Receipt id="revue-calibration" />. Une nouvelle leçon n’est adoptée que si, rejouée sur mes revues passées, elle n’ajoute aucun raté. Son coût se suit comme celui de n’importe quel composant : 45,97 $ pour 210 jugements, 0,22 $ en moyenne <Receipt id="revue-cost" />.
+
+La recherche a droit au même traitement. Le vérificateur de l’étape 1, c’est cette étape appliquée à un document au lieu d’un commit.
+
+**Ce qu’il en reste :** un rejeu des revues passées, un fichier de leçons versionné, un journal des coûts.
+
+Pour aller plus loin : [La revue par preuves](/work/proof-review)
+
+## Ce que ça donne
+
+| Étape | Ce qu’elle laisse |
+|---|---|
+| Panorama dans le code | des permaliens, la passe d’un vérificateur |
+| Nommer le trou | une extraction et ses chiffres |
+| Le plus petit mécanisme | un commit et ses tests |
+| Corriger le plus gros coût | un tableau classé, une vérification rejouable |
+| Des preuves, pas des promesses | un fichier de preuves par commit |
+| Relecture calibrée | un rejeu, des leçons versionnées, un journal des coûts |
+
+Mon rôle passe de lire du code à décider, et à juger un résumé qui arrive avec ses preuves. Chaque étape laisse quelque chose sur le disque : la méthode se vérifie au lieu de se croire. C’est aussi pour ça que ce site met un reçu sur chaque affirmation : je m’impose ce que je demande à mes agents.

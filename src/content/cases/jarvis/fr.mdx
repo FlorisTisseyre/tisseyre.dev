@@ -1,0 +1,98 @@
+export const metadata = {
+  title: "Jarvis : un IDE au-dessus de mes agents de code",
+  summary:
+    "Des agents Claude Code en parallèle, un seul ingénieur. Le goulot n’était plus le code, c’était moi : qui attend, ce qui est prouvé, ce qui reste. Jarvis est la couche que j’ai construite au-dessus d’eux en six semaines.",
+  date: "2026-10-29",
+  kicker: "Étude de cas · Outillage d’agents",
+  length: "7 min",
+  demo: "/demos/jarvis",
+  clearance: ["employer-contract"],
+};
+
+<Lead>Jarvis, c’est un démon, un cerveau visuel, 15 mods sur l’API de plugins de Claude Code et environ 37 outils en ligne de commande, construits en <Receipt id="jarvis-commits">801 commits en six semaines</Receipt>. Il a un seul but : limiter la charge mentale de tous ces agents qui tournent en même temps, pour accélérer sans y laisser ma santé mentale.</Lead>
+
+## Le besoin
+
+À l’automne 2026, je faisais tourner chaque jour plusieurs agents Claude Code en parallèle, chacun dans son onglet de terminal, sur plusieurs dépôts. Générer du code n’était plus le plus dur. Trois autres choses l’étaient :
+
+- **Savoir qui m’attend.** Le seul moyen était de faire le tour des onglets.
+- **Lire.** Sur 30 jours, les seules fins de tour de mes agents faisaient <Receipt id="jarvis-text-volume">environ 65 pages de texte par jour travaillé</Receipt>. Du texte brut, dans un terminal, à lire avant de décider quoi que ce soit.
+- **Faire confiance.** Un diff me dit ce qui a changé, pas si ça marche.
+
+Le 5 octobre, je l’ai écrit noir sur blanc dans une session : <Receipt id="jarvis-bottleneck">je devenais le goulot d’étranglement</Receipt>. Ajouter des agents empirait les choses au lieu de les arranger. Le travail à faire n’était pas « plus d’automatisation ». C’était un système qui absorbe la charge mentale de tout ce parallélisme et ne me laisse que les décisions.
+
+## L’approche
+
+### Ce que font déjà les leaders
+
+Je ne suis pas parti de mon idée. Avant la première ligne du démon, j’avais trois études sur la table :
+
+- Un état de l’art sous six angles (mods Claude Code et canaux d’agents, architectures d’IDE, interception et contrats, fenêtrage, protocoles d’interface pour agents, logiciel malléable). Un vérificateur séparé l’a contrôlé : <Receipt id="sota-verified">45 affirmations confirmées, 3 corrigées</Receipt>, chaque correction reportée dans la conception.
+- Un panorama de la façon dont les produits d’agents montrent un tour pendant qu’il tourne et une fois fini : <Receipt id="survey-products">20 produits, le meilleur des open source lu dans son code à un commit épinglé</Receipt>.
+- Une vingtaine de cockpits et de runtimes d’agents open source, <Receipt id="combine-pinned">clonés et lus à des commits épinglés</Receipt>. J’ai aussi <Receipt id="combine-orca-trial">vécu quatre jours dans Orca, le cockpit le plus étoilé</Receipt>, avant de le lâcher. Cette histoire, et ce que j’ai pris à chacun, est dans [Je n’ai pas refait les outils du marché](/writing/combine-the-best).
+
+### Ce que personne ne résout
+
+Le panorama s’est terminé sur un trou, pas sur une liste de fonctionnalités. <Receipt id="jarvis-gap">Aucun des produits trouvés ne modélise le travail comme je le vis</Receipt> : des espaces, des sujets, des tickets, et les agents qui travaillent dessus. Les vues de flotte avaient convergé vers de bonnes idées (celui qui a besoin de vous passe en premier, une ligne d’état par agent), mais <Receipt id="combine-multirepo-gap">limitées à un dépôt par tâche</Receipt>. Mes sujets couvrent plusieurs dépôts, en trunk-based, avec plusieurs agents et un seul humain.
+
+### La réponse : une porte, un écran, des preuves
+
+<Figure
+  src="/images/cases/jarvis/brain.webp"
+  alt="Le cerveau de Jarvis : un graphe radial d’espaces, de sujets et d’agents autour du démon, avec la liste des agents à gauche"
+  caption="Le cerveau sur des données de démo. Les losanges sont les agents, à la couleur de leur espace. Un point d’interrogation : l’agent m’attend ; un œil : des commits à relire. Rien d’autre ne bouge."
+/>
+
+| Pièce | Ce qu’elle fait |
+|---|---|
+| **jarvisd**, le démon | Tient l’état et fait passer chaque action par une seule porte : une commande typée, avec un seul propriétaire. Tout envoi peut être réécrit, puis contrôlé. <Receipt id="jarvis-daemon" /> |
+| **Le cerveau** | Un seul graphe vivant des espaces, sujets, agents et services ; à droite, le tour de l’agent sélectionné. <Receipt id="jarvis-brain" /> |
+| **Le pont** | Un mod dans chaque session interactive, qui transmet le tour au démon sans lancer de processus. Une question s’affiche dans le terminal et dans le navigateur ; la première réponse l’emporte. <Receipt id="jarvis-bridge" /> |
+| **15 mods** | Des garde-fous et des habitudes dans chaque session : pas de `git push` par un agent, une garde de quota, des agents du même dépôt qui se parlent et ne commitent jamais les fichiers des autres. <Receipt id="jarvis-mods" /> |
+| **~37 CLI** | Une porte par besoin, une sortie courte écrite pour un agent, les mêmes codes de sortie partout. <Receipt id="jarvis-clis" /> |
+| **Les boards** | Des pages web locales au-dessus des données des CLI, reliées à une session d’agent dans les deux sens. <Receipt id="jarvis-board" /> |
+
+Deux règles de conception portent l’essentiel.
+
+**L’origine d’une action est tamponnée par le transport, jamais déclarée par l’appelant.** Un agent peut lire tout ce que Jarvis sait. Il ne peut pas lancer un autre agent : le noyau refuse toute écriture d’origine agent qu’une commande n’ouvre pas explicitement aux agents.
+
+**Montrer l’état, pas le flux.** Un tour fini se replie en une ligne (« 5 min de travail · 5 outils »), avec la conclusion dessous. Quand l’agent a besoin d’une décision, il ne finit pas sur un paragraphe : il pose une carte et attend un clic. C’est venu de la mesure de mes propres sessions, et ça a son article : [Montrer plutôt qu’écrire](/writing/show-dont-write).
+
+<Figure
+  src="/images/cases/jarvis/agent-card.webp"
+  alt="Une carte d’agent dans le cerveau : la conclusion d’abord, puis une liste de preuves (bug reproduit, tests verts, la préprod correspond), et la mise en production laissée à ma décision"
+  caption="Un agent, sur des données de démo. La conclusion vient en premier, chaque affirmation porte sa preuve, et il ne me reste que la décision que l’agent ne peut pas prendre."
+/>
+
+### Autour du cerveau
+
+Jarvis tient aussi le travail que je ne veux plus garder en tête :
+
+- **Les agents prouvent leurs commits** à un juge indépendant avant que je les lise. [La revue par preuves](/work/proof-review) est le cas complet.
+- **La maintenance récurrente tourne sans moi.** Un simple script vérifie ; un agent ne se réveille que sur un fait nouveau. Sur une semaine, <Receipt id="ktlo-checks">2 143 vérifications sur 2 686 se sont closes sans aucun appel de modèle</Receipt>. Le principe est dans [Le déterministe d’abord](/writing/deterministic-first).
+- **Chaque sujet garde un court fichier d’état**, <Receipt id="jarvis-state-file">réécrit à chaque étape close</Receipt>. Une nouvelle session s’ouvre à partir de ce seul fichier. Dès qu’un agent est en bonne voie, je ferme le sujet, dans ma tête et à l’écran.
+
+## Le résultat
+
+- **Construit au fil du besoin.** Le document de conception date du 22 octobre ; <Receipt id="jarvis-daemon">le noyau du démon est arrivé quatre jours plus tard</Receipt>, et le cerveau par-dessus le jour même.
+- **Mesurer, puis corriger.** Les agents semblaient lents dans le cerveau. Le suspect évident était l’interface. La mesure a dit autre chose : mes propres outils en arrière-plan lançaient 15 000 à 18 000 processus par heure et saturaient la file de l’agent de sécurité du portable. Classés par lancements à l’heure et corrigés du haut vers le bas, <Receipt id="exec-storm">un lancement de processus est repassé de 255 ms à 2 ms</Receipt>. La latence du cerveau est passée <Receipt id="ui-latency">de 3–5 s à 17 ms</Receipt>.
+- **Économe là où c’est possible.** La plupart des vérifications récurrentes n’appellent jamais de modèle. Quand l’une le fait, le coût est compté : <Receipt id="revue-cost">0,22 $ par jugement en moyenne</Receipt>.
+- **Un plan B gardé, pas livré.** J’ai construit un moteur sans interface sur l’Agent SDK, et je l’ai mesuré. <Receipt id="jarvis-sdk-plan-b">Il reste sur une branche</Receipt> : le pont, dans la vraie session interactive, garde en même temps tous les mods et le terminal vivants.
+
+Ce que je n’ai pas encore mesuré, c’est l’effet sur moi : le temps gagné, les décisions par jour, le nombre d’agents que je peux suivre à la fois. Tant que cette mesure n’existe pas, cette page revendique un outillage, pas une productivité.
+
+## Preuve
+
+Chaque chiffre ci-dessus ouvre son reçu. Le dépôt Jarvis est privé : une visite du code, des commits et des rapports se fait sur demande.
+
+La démo est la vraie interface, pas une maquette. <Receipt id="jarvis-demo-data">Le cerveau et les boards de sujet font tourner leur propre code sur un monde inventé</Receipt> : quatre espaces, douze sujets, dix agents, une épicerie en ligne fictive. Les actions sont inertes.
+
+<Figure
+  src="/demos/jarvis/media/jarvis-demo.mp4"
+  poster="/demos/jarvis/media/poster.png"
+  video
+  alt="Visite de 50 secondes du cerveau de Jarvis sur des données de démo"
+  caption="50 secondes sur des données de démo : ce qui m’attend passe en premier, les agents montrent au lieu d’écrire, chaque sujet est une pile."
+/>
+
+[Entrer dans la démo →](/demos/jarvis)

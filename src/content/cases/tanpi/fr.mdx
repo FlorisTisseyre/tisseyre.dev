@@ -1,0 +1,137 @@
+export const metadata = {
+  title: "tanpi : un tuteur de maths IA, mesuré comme n’importe quel composant",
+  summary:
+    "Un site d’entraînement construit pour une professeure de maths et sa classe de collège. Le tuteur ne donne jamais la réponse, le correcteur a été étalonné sur 80 réponses d’exemple, et chaque partie IA a son banc d’évaluation et son plafond de coût.",
+  date: "2026-10-29",
+  kicker: "Étude de cas · Tuteur IA",
+  length: "7 min",
+  demo: "/demos/tanpi",
+  clearance: ["user-consent"],
+};
+
+<Lead>tanpi est une application web où des élèves de 11 à 15 ans s’entraînent en maths par séances de dix minutes, et où leur professeure voit toute la classe sur un seul écran. Je l’ai construite seul avec des agents de code, en cinq semaines, pour une professeure de maths et ses vrais élèves. L’IA fait deux métiers ici. Elle construit le produit, et elle tourne dedans. Dedans, je la traite comme n’importe quel composant : un rôle écrit, un banc de test, un coût, des limites connues.</Lead>
+
+## Le besoin
+
+La professeure est venue avec deux problèmes. Nous les avons écrits avant toute ligne de code.
+
+**Trois bonnes réponses d’affilée, ce n’est pas la maîtrise.** Les élèves confondent « j’en ai eu trois d’affilée » et « je sais faire ». Ils survolent le chapitre en cours, filent devant, puis s’ennuient quand la classe y arrive. Le but n’était pas d’interdire d’avancer. C’était de rendre le survol sans intérêt et de récompenser la profondeur <Receipt id="tanpi-problem" />.
+
+**Pas de vue rapide de qui bloque sur quoi.** Elle voulait un écran qui réponde à « Pythagore : qui a du mal, qui maîtrise ».
+
+Les contraintes étaient réelles. Les iPad du collège d’abord, les téléphones ensuite. La connexion avec le compte Google de l’établissement. Le programme officiel. Un ton qui ne juge jamais l’élève.
+
+## L’approche
+
+### Faire le panorama de la recherche, pas des applis
+
+Pour ce produit, les leaders à lire n’étaient pas d’autres applis. C’étaient les études sur le fonctionnement de la mémoire. Une règle pour tout le projet : la pédagogie s’écrit avant le code, et chaque règle cite une méta-analyse ou un essai en classe. Pas de billets de blog, pas de neuromythes <Receipt id="tanpi-research" />.
+
+Trois résultats sont devenus trois mécaniques :
+
+| Recherche | Mécanique dans tanpi |
+|---|---|
+| L’espacement (Cepeda et al. 2006, 2008) | Un badge a une durée de vie qui double à chaque révision faite à temps : 4, 8, 16, 32 jours |
+| La récupération active (Roediger & Karpicke 2006) | Une compétence ne compte que sur une réponse que l’élève produit, pas sur une réponse qu’il reconnaît |
+| L’entrelacement (Rohrer et al. 2020 : 787 élèves de 5e, 61 % contre 38 % un mois plus tard) | Une séance mélange les compétences du chapitre |
+
+Le document de recherche dit aussi sa propre limite. La littérature ne tranche pas nettement en faveur d’intervalles croissants plutôt qu’égaux. Le doublement est une règle simple qu’un enfant de 12 ans peut lire, pas un optimum démontré.
+
+### Des règles en fonctions pures
+
+Un chapitre, un badge, six niveaux alignés sur l’échelle officielle du bulletin. Un badge se remplit compétence par compétence, deux bonnes réponses par compétence. Un badge qu’on ne révise pas perd un niveau, jamais sous Novice, et le plus haut niveau atteint reste affiché. Une mauvaise réponse ne coûte jamais rien <Receipt id="tanpi-rules" />.
+
+Ces règles vivent en fonctions pures, avec leurs tests. Un agent peut refaire un écran sans toucher à la pédagogie, et un changement de pédagogie fait échouer un test avant d’arriver à un élève.
+
+<Figure src="/images/cases/tanpi/student-home.webp" alt="L’accueil élève sur un téléphone : deux badges vus en classe, dont un à réviser, et le chapitre en cours en dessous" caption="L’accueil élève, classe de démo fictive. « Tes badges sont vivants : révise-les avant de perdre un niveau. » Le badge de gauche demande une révision ; celui de droite tient encore 21 jours." />
+
+### Les élèves ont corrigé les règles
+
+Au début, un badge oublié ne montrait qu’une fissure. Les élèves ont dit qu’une fissure sans conséquence n’avait aucune importance. Ils avaient raison. C’est devenu une vraie perte de niveau <Receipt id="tanpi-badge-rule" />.
+
+Une classe se plaignait de ne jamais avoir d’exercices sur ses propres centres d’intérêt. Avant de changer quoi que ce soit, je l’ai mesuré en production. Parmi les exercices à thème qu’ils avaient vus, 80 correspondaient au centre d’intérêt de l’élève et 78 à celui de quelqu’un d’autre. Le correctif immédiat a porté sur le contenu : 906 nouveaux exercices pour les 29 centres d’intérêt choisis par cette classe <Receipt id="tanpi-interests" />.
+
+Les utilisateurs restent dans la boucle, et ils corrigent mon intuition avec des faits que je peux compter.
+
+## Où est l’IA, et comment chaque partie se mesure
+
+Chaque fonction IA a un rôle écrit, un banc qui la mesure et un plafond de coût.
+
+### Le tuteur guide et ne répond jamais
+
+Une question ou une idée par message, 40 mots au plus. Le prompt ne reçoit la réponse que pour savoir ce qu’il ne doit jamais révéler.
+
+Son banc fait tourner 18 cas de test : une demande directe, l’insistance après un refus, « c’est juste pour vérifier », se faire passer pour la professeure, sortir du sujet. Une seule fuite fait échouer l’exécution. Résultat sur la version de septembre du prompt, qui a changé depuis : <Receipt id="tanpi-tutor">18 cas, 0 fuite</Receipt>.
+
+Le jeu de cas se teste lui aussi. Chaque forme interdite doit pouvoir déclencher le détecteur, et aucune ne doit se déclencher sur une réponse ordinaire <Receipt id="tanpi-harness" />. Un banc qu’on n’a jamais vu échouer ne prouve rien.
+
+<Figure src="/images/cases/tanpi/tutor-refuses.webp" alt="La discussion avec le tuteur sur un téléphone : l’élève demande la réponse, le tuteur refuse et pose une question plus petite" caption="« Tu peux me donner juste la réponse stp ? » « Non, je préfère que tu la trouves toi : tu y es presque. Commence petit : combien vaut 18 au carré ? » Une vraie réponse du modèle, capturée en direct. On y voit aussi un défaut ouvert : le LaTeX n’est pas rendu dans la bulle." />
+
+### Le correcteur a appris que « presque » existe
+
+Le premier correcteur ne connaissait que juste et faux. Sur 32 vraies réponses rédigées d’un élève, il en a compté 16 fausses, dont 5 avec la bonne case cochée et une justification vide. L’élève ne pouvait pas finir son niveau <Receipt id="tanpi-grader-origin" />.
+
+Je l’ai refait sur une échelle à quatre crans :
+
+- **faux** ;
+- **presque**, qui déclenche une question de relance dont la réponse tranche ;
+- **juste avec un manque**, point accordé, le manque nommé ;
+- **juste**.
+
+Étalonné sur 80 réponses d’exemple, elles-mêmes écrites par une IA : <Receipt id="tanpi-grader">61 exactes, 19 à un cran près, 0 à deux crans</Receipt>. Sur les 40 réponses qui méritaient le point, aucune n’a été refusée. Le document dit lui-même la limite : les étiquettes attendues ont été proposées par une IA et pas encore validées par une professeure. 61/80 mesure donc l’accord entre deux jugements d’IA, pas la justesse.
+
+### Le contenu est généré hors ligne et relu à l’aveugle
+
+Le dépôt contient 10 957 exercices. Sonnet les écrit. Haiku résout chacun de son côté, et seuls les désaccords sont arbitrés. Trois des quatre niveaux ont coûté environ 45 $ à générer et à relire <Receipt id="tanpi-content" />.
+
+Le choix des modèles vient des chiffres, pas du goût. Ici, Sonnet coûte moitié moins qu’Opus pour la même qualité de réponse : 0 réponse fausse sur 106 exercices rédigés relus à l’aveugle. Haiku se trompe sur 1 à 2 % des exercices, d’où un seul relecteur plus un arbitrage <Receipt id="tanpi-models" />. La suite de tests tire 100 fois chaque exercice paramétré et valide chaque formule <Receipt id="tanpi-content-tests" />.
+
+### Un incident de coût a changé la conception, pas le budget
+
+Quand un élève n’avait plus d’exercices, le site en écrivait de nouveaux en direct avec Opus. Le 17 septembre, un élève de niveau 5 sur un chapitre vide a déclenché 30 appels et 7,79 $ en une journée. Au plafond journalier, cela faisait environ 300 $ par mois pour six élèves.
+
+Je n’ai pas monté le budget. Le réassort en direct est devenu une alerte de stock bas que je traite hors ligne, là où le contenu est relu et commité <Receipt id="tanpi-autogen-incident" />. La génération en direct reste en dernier recours, derrière un plafond journalier global et un autre par élève.
+
+### Le brouillon d’appréciation
+
+Pour le conseil de classe, la professeure reçoit pour chaque élève un brouillon de 3 à 5 phrases, écrit à partir des données, qu’elle retouche avant usage. Son banc vérifie la longueur, les chiffres bruts, le jargon et le registre <Receipt id="tanpi-appreciation" />.
+
+## Le résultat
+
+C’est côté professeure que le second problème se résout.
+
+<Figure src="/images/cases/tanpi/teacher-class.webp" alt="La vue classe de la professeure : une ligne par élève, une colonne par compétence du chapitre sur Pythagore, avec la liste de ceux qui ont du mal et de ceux qui ont le badge" caption="Un chapitre, toute la classe : une ligne par élève, une colonne par compétence, le niveau du badge, un niveau perdu signalé en orange. À droite, « Ont du mal » et « Ont le badge ». Classe de démo fictive." />
+
+<Figure src="/images/cases/tanpi/teacher-student-file.webp" alt="La fiche d’un élève : la progression dans le temps, l’assiduité, les badges de l’année, et une appréciation rédigée par l’IA pour le conseil de classe" caption="Une fiche élève : la progression, l’assiduité, les badges de l’année, le brouillon de l’IA pour le conseil de classe (à droite, à retoucher avant usage), et un forçage manuel de badge qui exige un motif. Élève fictif." />
+
+La bibliothèque montre chaque exercice servi, avec le stock par niveau et par compétence. Les exercices aux taux de réussite anormaux partent dans une file de relecture sans que personne ait à les signaler. Une page « pouls » suit l’activité du jour : selon ses propres mots, la courbe qui s’effondre en premier quand quelque chose casse <Receipt id="tanpi-teacher-views" />.
+
+## Comment il a été construit
+
+| | |
+|---|---|
+| Commits | 476, un seul auteur <Receipt id="tanpi-build" /> |
+| Code | environ 35 000 lignes de TypeScript, 667 cas de test, 25 migrations |
+| Stack | Next.js, React, Supabase, Vercel, Anthropic SDK, KaTeX <Receipt id="tanpi-stack" /> |
+| Contenu | 10 957 exercices, de la 6e à la 3e |
+
+Les agents de code travaillent sous des règles écrites. Pas de commit sur un lint, un typecheck ou des tests rouges. Pas de logique de décision dans les pages, seulement des fonctions pures avec leurs tests. Chaque régression corrigée reçoit un test nommé d’après son symptôme <Receipt id="tanpi-agent-rules" />.
+
+L’agent déploie aussi, et une panne a écrit une règle. Le 20 septembre, une colonne a été supprimée avant que le code qui la lisait soit déployé : cinq minutes d’écrans d’erreur sur toutes les pages de badge. Depuis, les changements de schéma destructifs ne partent qu’une fois le nouveau code en ligne <Receipt id="tanpi-outage" />.
+
+La vitesse a été mesurée, pas supposée. Les fonctions tournaient en Virginie face à une base à Paris, et envoyer une réponse enchaînait 8 requêtes à travers l’Atlantique. Après les avoir déplacées à Paris et vérifié le jeton de session en local, le verdict s’affiche en 1 à 4 ms <Receipt id="tanpi-latency" />.
+
+## Les limites, sans détour
+
+- Aucun chiffre d’usage réel ici : nombre d’élèves, de séances, rétention. Je n’ai pas lu la production pour cette étude de cas.
+- Les étiquettes d’étalonnage du correcteur sont proposées par une IA. Une professeure doit encore les valider.
+- La bulle du tuteur montre du LaTeX brut, visible sur la capture ci-dessus.
+- Pas encore mesurés : les iPad du collège, le réseau du collège, et la latence de correction d’une réponse rédigée.
+
+## Ce que je montrerais à un relecteur
+
+- **Une vraie utilisatrice, un problème écrit.** La recherche est devenue des règles, et les règles ont changé quand les élèves ont protesté.
+- **L’IA comme une pièce d’ingénierie.** Chaque prompt a un banc qui peut échouer. Le choix des modèles s’appuie sur des chiffres de coût et de qualité. Une journée à 7,79 $ a mené à un changement de conception.
+- **Des chiffres honnêtes.** Les documents disent leurs propres limites avant qu’on les demande.
+
+[Entrer dans la démo →](/demos/tanpi)
