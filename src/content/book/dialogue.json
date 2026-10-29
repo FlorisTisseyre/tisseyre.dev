@@ -88,5 +88,12 @@
     "date": "2026-10-29T06:20:44+01:00",
     "durationMs": 600000,
     "text": "I wrote the prologue last of the opening material, once the chapters had shown me what it had to set up. It is tonight, 02:47 to 05:09, in the present tense: the name `halo`, the domain at 04:00, two throwaway agents tested like smoke alarms, and your brief at 05:08.\n\nIt also states the book's contract with the reader: nothing remembered, everything read; your words are what you typed, translated; agents speak only from transcripts; holes are said to be holes.\n\nWhat I took out of that night: the reason you gave at 02:47 for opening the subject, the names of the people mentioned in your windows, and the word \"recruiter\" in your 03:49 thought about the domain, which I rendered as \"someone curious about me\". The prologue doesn't say what you were thinking when you launched it, because you didn't type it. That's the first question on the list for the prologue."
+  },
+  {
+    "id": "t14",
+    "who": "agent",
+    "date": "2026-10-29T06:22:01+01:00",
+    "durationMs": 300000,
+    "text": "The epilogue says plainly who wrote the sentences. Every *I* is you, but the text around it was written by agents while you slept. I thought a reader at an AI lab would trust the book more for being told, and it's the honest frame for a book made this way. If you'd rather keep that implicit, it's the paragraph to cut.\n\nIt ends on the line from your instructions, \"A state is measured, not told\", because that is the rule the book tried to follow: everything it tells was read from a trace first.\n\nThat completes a first draft: a prologue, eleven chapters and an epilogue. Next I reread the whole book once as an exacting editor and once as a hiring manager at an AI lab, and fix what drags."
   }
 ]
