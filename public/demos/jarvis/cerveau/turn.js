@@ -1,4 +1,4 @@
-// Snapshot of jarvis boards/cerveau/turn.js @ 39e5c46 (comments removed, UI in English), by src/app/demos/jarvis/_snapshot/snapshot.mjs: do not edit.
+// Snapshot of jarvis boards/cerveau/turn.js @ 39e5c46 (comments removed, UI in English), by src/demos/jarvis/_snapshot/snapshot.mjs: do not edit.
 import { render as renderCard } from './cards.js'
 import { DIAMOND, SIGNS } from './icon.js'
 

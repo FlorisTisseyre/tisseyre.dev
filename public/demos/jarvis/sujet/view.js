@@ -1,4 +1,4 @@
-// Snapshot of jarvis boards/sujet/view.js @ 39e5c46 (comments removed, UI in English), by src/app/demos/jarvis/_snapshot/snapshot.mjs: do not edit.
+// Snapshot of jarvis boards/sujet/view.js @ 39e5c46 (comments removed, UI in English), by src/demos/jarvis/_snapshot/snapshot.mjs: do not edit.
 export const parts = (subject) => {
   const i = subject.indexOf('/')
   return i < 0 ? { space: null, name: subject } : { space: subject.slice(0, i), name: subject.slice(i + 1) }

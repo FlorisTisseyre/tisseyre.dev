@@ -1,4 +1,4 @@
-// Snapshot of jarvis boards/sujet/board.js @ 39e5c46 (comments removed, UI in English), by src/app/demos/jarvis/_snapshot/snapshot.mjs: do not edit.
+// Snapshot of jarvis boards/sujet/board.js @ 39e5c46 (comments removed, UI in English), by src/demos/jarvis/_snapshot/snapshot.mjs: do not edit.
 /* eslint-disable */
 import { source, actionButton, h, morph } from '../kit/kit.js'
 import { CSS as PILOT_CSS, askBlock, agentPilot, keepFocus, composeBox, bridgeView, bridgeTurns, bridgePending, bridgeCompose } from '../cerveau/pilot.js'

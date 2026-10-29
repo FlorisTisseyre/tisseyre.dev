@@ -1,4 +1,4 @@
-// Snapshot of jarvis boards/cerveau/pilot.js @ 39e5c46 (comments removed, UI in English), by src/app/demos/jarvis/_snapshot/snapshot.mjs: do not edit.
+// Snapshot of jarvis boards/cerveau/pilot.js @ 39e5c46 (comments removed, UI in English), by src/demos/jarvis/_snapshot/snapshot.mjs: do not edit.
 /* eslint-disable */
 import { source, actionButton, h } from '../kit/kit.js'
 import { LiveTurn, SubList, subsOf, TURN_CSS } from './turn.js'

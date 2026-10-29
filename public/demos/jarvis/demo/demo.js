@@ -1,10 +1,16 @@
 // The demo's own layer over the real brain page: a badge that says what this is, a short guided tour (skippable,
 // re-openable), the world's notices as toasts, and on a phone a tab bar (brain · agents · card) to reach the side
 // columns the page hides below 1100 px. It drives the page only the way the page itself listens: postMessage
-// { cv: 'select' | 'zoom' | 'unzoom' } (what a board in the slot sends) and window.__cv (positions, state).
+// { cv: 'select' | 'zoom' | 'unzoom' } (what a board in the slot sends) and window.__cv (positions, state). It speaks the
+// page's language (<html lang>, English or French): every text is written in both, L(english, french).
 
-import { h, toast } from '../kit/kit.js'
 import { SID } from './world.js'
+// the kit of the page that loaded this layer (the English snapshot or the French one, ../kit/ from the board page): the
+// same module instance, so its toasts are the page's own
+const { h, toast } = await import(new URL('../kit/kit.js', location.href).href)
+const FR = document.documentElement.lang === 'fr'
+// French typography: a no-break space before : ; ? ! and inside « », so a sign never starts a line
+const L = (en, fr) => (FR ? fr.replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0') : en)
 
 const board = document.getElementById('board')
 const top = board.querySelector('.k-top')
@@ -14,9 +20,9 @@ const send = (m) => postMessage(m, location.origin)
 const store = { get: (k) => { try { return localStorage.getItem(k) } catch { return null } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch {} } }
 
 // ---- the badge and the tour button, in the page's top bar ------------------------------------------------------------
-const tourBtn = h('button', { class: 'jv-tourbtn', 'data-board-id': 'demo:tour', title: 'A two-minute tour of the brain' }, '▶ Tour')
-const badge = h('span', { class: 'jv-badge', title: 'The real Jarvis boards (brain, subject, commit review) on a fictional world. The agents are scripted: no model runs here, every button answers what it would do.' },
-  h('i'), h('b', {}, 'Live demo'), h('span', {}, ' · fictional data, scripted agents'))
+const tourBtn = h('button', { class: 'jv-tourbtn', 'data-board-id': 'demo:tour', title: L('A two-minute tour of the brain', 'Une visite du cerveau en deux minutes') }, L('▶ Tour', '▶ Visite'))
+const badge = h('span', { class: 'jv-badge', title: L('The real Jarvis boards (brain, subject, commit review) on a fictional world. The agents are scripted: no model runs here, every button answers what it would do.', 'Les vrais boards de Jarvis (cerveau, sujet, revue des commits) sur un monde fictif. Les agents sont scriptés : aucun modèle ne tourne ici, chaque bouton répond ce qu’il ferait.') },
+  h('i'), h('b', {}, L('Live demo', 'Démo en direct')), h('span', {}, L(' · fictional data, scripted agents', ' · données fictives, agents scriptés')))
 top.querySelector('h1')?.after(badge, tourBtn)
 tourBtn.onclick = () => tour.open(0)
 badge.onclick = () => tour.open(0)
@@ -38,50 +44,62 @@ const openDiff = () => { const f = [...board.querySelectorAll('.cv-slot-body ifr
 
 const STEPS = [
   {
-    title: 'Jarvis: an IDE above agents',
+    title: L('Jarvis: an IDE above agents', 'Jarvis : un IDE au-dessus des agents'),
     body: [
-      'Floris built Jarvis in six weeks on top of Claude Code, to run many agents in parallel without losing track: 15 mods on the plugin API, a daemon (jarvisd), about 37 frugal CLIs, and this brain.',
-      'What you see is the real interface — the same page code — on a fictional world: a made-up grocery shop (northwind), side projects (studio), a garden. The agents are scripted, so nothing here costs a token.',
+      L('Floris built Jarvis in six weeks on top of Claude Code, to run many agents in parallel without losing track: 15 mods on the plugin API, a daemon (jarvisd), about 37 frugal CLIs, and this brain.',
+        'Floris a construit Jarvis en six semaines au-dessus de Claude Code, pour mener de nombreux agents en parallèle sans perdre le fil : 15 mods sur l’API des plugins, un démon (jarvisd), environ 37 outils en ligne de commande frugaux, et ce cerveau.'),
+      L('What you see is the real interface — the same page code — on a fictional world: a made-up grocery shop (northwind), side projects (studio), a garden. The agents are scripted, so nothing here costs a token.',
+        'Ce que tu vois est la vraie interface — le même code de page — sur un monde fictif : une épicerie en ligne inventée (northwind), des projets perso (studio), un potager. Les agents sont scriptés : rien ici ne coûte un token.'),
     ],
     target: null, tab: 'graph', go: home,
   },
   {
-    title: 'The brain',
+    title: L('The brain', 'Le cerveau'),
     body: [
-      'jarvisd is the orange hexagon at the centre; each ring is a space, each dot a subject, each diamond an agent in its space\'s colour. The sign inside says where an agent stands: ⚡ works, ? waits for you, an eye: commits to review, ✓ your turn.',
-      'Only what waits for your gesture pulses. The left column is the same list in words. Watch the comets: an agent calling a tool lights it on the pale belt of mods, skills and CLIs.',
+      L('jarvisd is the orange hexagon at the centre; each ring is a space, each dot a subject, each diamond an agent in its space\'s colour. The sign inside says where an agent stands: ⚡ works, ? waits for you, an eye: commits to review, ✓ your turn.',
+        'jarvisd est l’hexagone orange au centre ; chaque anneau est un espace, chaque rond un sujet, chaque losange un agent, à la couleur de son espace. Le signe à l’intérieur dit où en est l’agent : ⚡ il travaille, ? il t’attend, un œil : des commits à revoir, ✓ à toi.'),
+      L('Only what waits for your gesture pulses. The left column is the same list in words. Watch the comets: an agent calling a tool lights it on the pale belt of mods, skills and CLIs.',
+        'Seul ce qui attend ton geste pulse. La colonne de gauche dit la même liste en mots. Regarde les comètes : un agent qui appelle un outil l’allume sur la ceinture pâle des mods, skills et outils.'),
     ],
     target: '.cv-center', tab: 'graph', go: home,
   },
   {
-    title: 'An agent asks — with a card',
+    title: L('An agent asks — with a card', 'Un agent demande — avec une carte'),
     body: [
-      'NW-212 finished its work and needs one decision. Instead of a wall of text it shows a card (the show tool of the bridge mod): two options, pros and cons, the recommended one marked.',
-      'Pick one: the answer goes back to the agent and it carries on, live in this card. The box under it steers any agent mid-turn.',
+      L('NW-212 finished its work and needs one decision. Instead of a wall of text it shows a card (the show tool of the bridge mod): two options, pros and cons, the recommended one marked.',
+        'NW-212 a fini son travail et attend une seule décision. Au lieu d’un pavé de texte, il montre une carte (l’outil show du mod bridge) : deux options, leurs pour et contre, la recommandée marquée.'),
+      L('Pick one: the answer goes back to the agent and it carries on, live in this card. The box under it steers any agent mid-turn.',
+        'Choisis-en une : la réponse repart à l’agent, qui continue, en direct dans cette carte. Le champ en dessous oriente n’importe quel agent en plein tour.'),
     ],
     target: '.cv-side.r', tab: 'card', go: () => { send({ cv: 'unzoom' }); select(`agent:${SID.flag}`) },
   },
   {
-    title: 'A subject: one list',
+    title: L('A subject: one list', 'Un sujet : une seule liste'),
     body: [
-      'Each subject has its board: what waits for you first, then what runs, then the tickets — ▶ ready to launch, a funnel to refine, a no-entry sign when blocked — each drawn as the agent it will become.',
-      'Click NW-219 and Launch: in the real Jarvis that starts a Claude Code session on the ticket, in its own terminal tab. Here a scripted agent appears in the graph.',
+      L('Each subject has its board: what waits for you first, then what runs, then the tickets — ▶ ready to launch, a funnel to refine, a no-entry sign when blocked — each drawn as the agent it will become.',
+        'Chaque sujet a son board : d’abord ce qui t’attend, puis ce qui tourne, puis les tickets — ▶ prêt à lancer, un entonnoir à raffiner, un sens interdit quand il est bloqué —, chacun dessiné comme l’agent qu’il deviendra.'),
+      L('Click NW-219 and Launch: in the real Jarvis that starts a Claude Code session on the ticket, in its own terminal tab. Here a scripted agent appears in the graph.',
+        'Clique NW-219 puis Lancer : dans le vrai Jarvis, cela démarre une session Claude Code sur le ticket, dans son propre onglet de terminal. Ici, un agent scripté apparaît dans le graphe.'),
     ],
     target: '.cv-side.r', tab: 'card', go: () => { send({ cv: 'unzoom' }); select('subject:northwind/checkout') },
   },
   {
-    title: 'Proof before code',
+    title: L('Proof before code', 'La preuve avant le code'),
     body: [
-      'Floris does not read an agent\'s code first. An independent judge — a model with no context — reads every agent commit, sets the attention it deserves (nothing to see, skim, careful read) and asks the agent for proofs: tests, real calls, edge cases, measures. Then it asks Floris only what the proofs cannot settle.',
-      'Real figures: 210 agent commits judged by the model across 19 repos since October 6; the judge recalibrated on 15 replayed reviews. Validate pushes the commit; Send back returns it to the agent.',
+      L('Floris does not read an agent\'s code first. An independent judge — a model with no context — reads every agent commit, sets the attention it deserves (nothing to see, skim, careful read) and asks the agent for proofs: tests, real calls, edge cases, measures. Then it asks Floris only what the proofs cannot settle.',
+        'Floris ne lit pas d’abord le code d’un agent. Un juge indépendant — un modèle sans contexte — lit chaque commit d’agent, fixe l’attention qu’il mérite (rien à voir, survol, lecture attentive) et demande des preuves à l’agent : tests, vrais appels, cas limites, mesures. Puis il ne pose à Floris que ce que les preuves ne peuvent pas trancher.'),
+      L('Real figures: 210 agent commits judged by the model across 19 repos since October 6; the judge recalibrated on 15 replayed reviews. Validate pushes the commit; Send back returns it to the agent.',
+        'Chiffres réels : 210 commits d’agents jugés par le modèle sur 19 dépôts depuis le 6 octobre ; le juge recalibré sur 15 revues rejouées. « Valider et pousser » pousse le commit ; « À reprendre » le renvoie à l’agent.'),
     ],
     target: '.cv-side.r', tab: 'card', go: () => { select(`agent:${SID.typo}`); setTimeout(() => { if (!mobile()) send({ cv: 'zoom' }) }, 350); setTimeout(openDiff, 1300) },
   },
   {
-    title: 'Over to you',
+    title: L('Over to you', 'À toi'),
     body: [
-      'Click any node; double-click opens it full size; j and k walk the agents; / searches. The world keeps moving: agents finish, a CI trigger fires about a minute in and launches its own agent, a new commit reaches the review.',
-      'Every button answers what it would do in the real Jarvis. The tour is one click away, top left.',
+      L('Click any node; double-click opens it full size; j and k walk the agents; / searches. The world keeps moving: agents finish, a CI trigger fires about a minute in and launches its own agent, a new commit reaches the review.',
+        'Clique n’importe quel nœud ; un double-clic l’ouvre en grand ; j et k parcourent les agents ; / cherche. Le monde continue de bouger : des agents finissent, un déclencheur de CI part au bout d’une minute environ et lance son propre agent, un nouveau commit arrive dans la revue.'),
+      L('Every button answers what it would do in the real Jarvis. The tour is one click away, top left.',
+        'Chaque bouton répond ce qu’il ferait dans le vrai Jarvis. La visite est à un clic, en haut à gauche.'),
     ],
     target: null, tab: 'graph', go: home,
   },
@@ -124,14 +142,14 @@ const tour = (() => {
     html.classList.add('jv-touring')
     if (mobile()) tabs.set(s.tab)
     s.go?.()
-    const next = h('button', { class: 'jv-next', 'data-board-id': 'demo:next' }, at === STEPS.length - 1 ? 'Explore ✓' : 'Next →')
+    const next = h('button', { class: 'jv-next', 'data-board-id': 'demo:next' }, at === STEPS.length - 1 ? L('Explore ✓', 'Explorer ✓') : L('Next →', 'Suivant →'))
     next.onclick = () => { if (at === STEPS.length - 1) close(); else show(at + 1) }
     const back = at ? h('button', { class: 'jv-back', 'data-board-id': 'demo:back' }, '←') : null
     if (back) back.onclick = () => show(at - 1)
-    const skip = h('button', { class: 'jv-skip', title: 'Close the tour (Esc)', 'data-board-id': 'demo:skip' }, at === STEPS.length - 1 ? '×' : 'Skip')
+    const skip = h('button', { class: 'jv-skip', title: L('Close the tour (Esc)', 'Fermer la visite (Échap)'), 'data-board-id': 'demo:skip' }, at === STEPS.length - 1 ? '×' : L('Skip', 'Passer'))
     skip.onclick = close
     card.replaceChildren(
-      h('div', { class: 'jv-k' }, h('span', {}, `Tour · ${at + 1} / ${STEPS.length}`), skip),
+      h('div', { class: 'jv-k' }, h('span', {}, `${L('Tour', 'Visite')} · ${at + 1} / ${STEPS.length}`), skip),
       h('h2', {}, s.title), ...s.body.map((p) => h('p', {}, p)),
       h('div', { class: 'jv-acts' }, h('div', { class: 'jv-dots' }, ...STEPS.map((_, k) => h('i', { class: k === at ? 'on' : k < at ? 'past' : '' }))), back, next))
     requestAnimationFrame(place)
@@ -155,7 +173,7 @@ const tour = (() => {
 const tabs = (() => {
   let cur = 'graph', lastSel = null
   const btn = (id, label) => { const b = h('button', { 'data-tab': id, 'data-board-id': `demo:tab:${id}` }, label); b.onclick = () => set(id); return b }
-  const bar = h('nav', { class: 'jv-tabs' }, btn('graph', 'Brain'), btn('agents', 'Agents'), btn('card', 'Card'))
+  const bar = h('nav', { class: 'jv-tabs' }, btn('graph', L('Brain', 'Cerveau')), btn('agents', 'Agents'), btn('card', L('Card', 'Carte')))
   board.append(bar)
   function set(id) {
     cur = id
