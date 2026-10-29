@@ -1,0 +1,93 @@
+export const metadata = {
+  title: "How I approach a new problem",
+  summary:
+    "Six steps, each shown on real work from October 2026, each leaving a file, a commit or a number behind. A method you can check instead of believe.",
+  date: "2026-10-29",
+  kicker: "Case study · Method",
+  length: "6 min",
+  draft: true,
+  clearance: ["employer-contract"],
+};
+
+<Lead>I don't start from my idea. I start from what the best products already do, read in their code. Then I name what none of them solves, measured on real data, and build the smallest mechanism that closes the gap. The rest is proof: what a fact can settle is settled by the machine, and I only receive what it cannot.</Lead>
+
+The subject of every example below is Jarvis, the system I built in the autumn of 2026 to run many coding agents in parallel. The method is older than the agents. More than ten years ago it was a Lean improvement plan in a steel plant <Receipt id="arcelor-it" />; later it was test-driven development taught to client teams <Receipt id="method-crafting" />. The agents changed the speed, not the shape.
+
+## 1. Survey the leaders, in their code
+
+Documentation describes intentions. Code describes behaviour. So the survey reads the code, at a pinned commit, with one link per claim, and every claim is tagged *verified* or *inferred*.
+
+**Example.** How should an agent's turn be shown while it works, and after it ends? The study covered 20 products, from Claude Code, Codex and Cursor to Devin, Replit and Copilot. The strongest open-source one was read in its source, not its docs <Receipt id="survey-products" />. The gap between the two is real: at the commit studied, one cockpit's docs described per-line AI attribution in the diff, and its source did not implement it yet <Receipt id="combine-docs-vs-code" />.
+
+**What it leaves:** a study with permalinks, and a verifier's pass over it. The Jarvis design rests on a digest where a separate agent confirmed 45 claims and corrected 3 <Receipt id="sota-verified" />.
+
+Deeper: [I didn't rebuild the market's tools. I combined the best of them.](/writing/combine-the-best)
+
+## 2. Name what nobody solves, with data
+
+The survey ends on a gap, and the gap is measured on my own usage, not asserted.
+
+**Example.** By October 2026 most products folded a finished turn into one line. None of those studied sorted the narration during the turn or put the conclusion forward. On 2,498 real turns of my own agents, extracted in one pass with no model call, 60% of turn endings had an obvious visual form (a table, a choice, an order) that plain text flattened <Receipt id="turns-measured" />.
+
+**What it leaves:** an extraction script and a table of numbers anyone can recount.
+
+Deeper: [Show, don't write](/writing/show-dont-write)
+
+## 3. Build the smallest mechanism that closes it
+
+The answer to a gap is a small, testable mechanism, not a platform. And before it is a model call, I ask whether a script would do.
+
+**Example.** Agents now *show* instead of write. A tool lets the agent pose a card (a table to tick, items to rank, options against criteria) and wait for my gesture, which comes back to the agent as JSON. The same card falls back to short text in the terminal, and the first answer wins <Receipt id="cards-not-text" />.
+
+**The script first.** Recurring upkeep follows the same rule from the other side: a plain script checks, and an agent wakes only when a fact is new. Over one week, 2,143 of 2,686 checks closed without a model <Receipt id="ktlo-checks" />.
+
+**What it leaves:** a commit per mechanism, with its tests.
+
+Deeper: [Deterministic first](/writing/deterministic-first)
+
+## 4. Fix what costs the most, measured
+
+Before fixing what looks wrong, I measure what actually costs the most. The obvious suspect is often innocent.
+
+**Example.** Agents felt slow in the Jarvis brain. The suspect was the interface. The measurement pointed elsewhere: the laptop's endpoint security agent checks every process launch, one at a time, for the whole machine, and my own background tooling was launching 15,000 to 18,000 processes an hour. Its queue was saturated. I inventoried every launcher, ranked them by launches per hour, and fixed them top-down: a review board rescanning every 15 seconds, a status strip every 4 seconds, and so on. In one evening, ten launches went from 2.9–3.3 s to 0.03–0.16 s, and a single launch back to about 2 ms <Receipt id="exec-storm" />. Separately, the brain stopped re-reading everything every few seconds and had the data pushed to it: from 3–5 s to 17 ms between an agent's reply and its display <Receipt id="ui-latency" />.
+
+**What it leaves:** a ranked table of launchers, one commit per fix, and a one-line check anyone can rerun: time ten launches of `/usr/bin/true`.
+
+Deeper: [Jarvis](/work/jarvis)
+
+## 5. Ask for proofs, not promises
+
+An agent is bad at grading its own work. So it brings facts to a judge before I see anything, and the judge decides which facts the change requires.
+
+**Example.** A judge model reads each agent commit and asks the agent for evidence: the tests it ran, a capture of each screen it touched, a real call to a partner's sandbox, every consumer of an API it changed. On one feature across two repositories, I made 6 decisions and read 2 commits; the agent changed 27 files; the judge demanded 81 proofs, over at most three rounds of requests per commit <Receipt id="proof-case" />.
+
+One of those proof requests caught a leak a diff review would have missed. A secret code looked excluded from the logs. The real logs of the test environment showed the framework logging the order's fields by reflection. The agent fixed it and added a test through the real logger, red without the fix <Receipt id="proof-leak" />.
+
+**What it leaves:** a proof file per commit, and the list of what remained unproven, which is exactly what reaches me.
+
+Deeper: [Proof review](/work/proof-review) and [Don't read the agent's code. Make it prove its work.](/writing/prove-it)
+
+## 6. Review independently, calibrated on me
+
+The reviewer never shares the author's context, and it is measured against my own judgment, not trusted by default.
+
+**Example.** The judge is a separate model with no access to the agent's session: it gets the diff, the agent's claims and proofs, the repository's instructions and the lessons I adopted. I recalibrated it by replaying 15 of my past reviews: agreement went from 0 to 9 out of 15, and 4 of the 6 remaining gaps are product questions it should ask me rather than decide <Receipt id="revue-calibration" />. A new lesson is adopted only if, replayed on my past reviews, it adds no miss. Its cost is tracked like any other component: $44 for 203 judgments, $0.22 on average <Receipt id="revue-cost" />.
+
+Research gets the same treatment. The verifier of step 1 is this step applied to a document instead of a commit.
+
+**What it leaves:** a replay of past reviews, a lesson file under version control, a cost log.
+
+Deeper: [Proof review](/work/proof-review)
+
+## What it adds up to
+
+| Step | Leaves behind |
+|---|---|
+| Survey in the code | permalinks, a verifier's pass |
+| Name the gap | an extraction and its numbers |
+| Smallest mechanism | a commit and its tests |
+| Fix the biggest cost | a ranked table, a rerunnable check |
+| Proofs, not promises | a proof file per commit |
+| Calibrated review | a replay, versioned lessons, a cost log |
+
+My role moves from reading code to deciding, and to judging a summary that arrives with its proofs. Every step leaves something on disk, so the method can be checked rather than believed. It is also why this site puts a receipt on every claim: I hold myself to what I ask of my agents.

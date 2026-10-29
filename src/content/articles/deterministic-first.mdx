@@ -1,0 +1,96 @@
+export const metadata = {
+  title: "Deterministic first: wake the agent only when a fact changes",
+  summary:
+    "Most recurring work doesn't need a model. A plain script checks, and an agent wakes only on a fact it hasn't seen. One week: 2,686 checks, 2,143 closed by a script, agents in 20 sessions.",
+  date: "2026-10-29",
+  kicker: "Essay · Agent design",
+  length: "6 min",
+  draft: true,
+  clearance: ["employer-contract"],
+};
+
+<Lead>In June I asked an agent: why burn tokens when a predictable script will do? <Receipt id="det-formula" /> The question became a design rule. A script decides whether there is anything to do. A model runs only when there is. And what the model reads is compressed before it reads it.</Lead>
+
+## The work that comes back every day
+
+Some work never ends: dependency alerts, a red build on main, a release waiting to be merged, a flaky test, a change to watch after a push. I have 15 recurring tasks of that kind.
+
+The tempting design is an agent that wakes every fifteen minutes, looks around and reports. It works. It also burns tokens and quota, and every run writes text that someone, me, has to read. Most of those runs would find nothing new.
+
+## The check is a script
+
+So each task starts with a check: a plain script, no model. It prints one line per fact, and nothing when all is well. One line per open alert, one per red build.
+
+A fact line has two parts, `verb target · detail`. The part before the dot is the key, the only thing deduplication sees. The detail is for me. An age or a title can change without waking anything.
+
+The fingerprint of a check is its sorted lines. Then three cases:
+
+- **Empty:** the task is ok, and what was handled before is forgotten.
+- **Same as the one already handled:** nothing wakes. The last outcome stands.
+- **New:** now, and only now, an agent runs.
+
+Silence must never mean "fine". A check that can't reach its source exits with a code that marks the task blind, and the blind task shows on my radar. <Receipt id="det-ktlo-cycle" />
+
+## Not every fact needs an agent
+
+A new fact doesn't always call for a model either. Each task has a level:
+
+| Level | What happens on a new fact |
+|---|---|
+| Observe | no agent; the facts go to my radar |
+| Propose | an agent investigates; no edit, no commit |
+| Fix | an agent commits locally; the commit goes to my [review judge](/work/proof-review) |
+| Act | no agent; one action script runs once per new fact, some actions wait for my click |
+
+Agents never push or merge themselves. They hand back the actions they want, like "push this branch". A script runs them, only for the verbs the task allows, with its own checks. Each task also has a budget, ten dollars by default.
+
+## One week of numbers
+
+The runner went live on 21 October. In its first week it did 2,686 checks over the 15 tasks. 2,143 of them closed "ok" with nothing but a script. <Receipt id="ktlo-checks" /> Over the same week, agents ran in 20 sessions. One week is a short series; it shows the shape, not a trend. <Receipt id="det-ktlo-sessions" />
+
+The decision to wake an agent never involved a model. The model only came in for what a script can't do: read a failing build, find a cause, write a fix.
+
+The same rule runs inside my review judge. A commit that only bumps dependency versions within a major, with no payment or access package, gets "nothing to see" without a model call. <Receipt id="revue-deps" />
+
+## What the agent reads is paid for
+
+Once an agent is awake, everything it reads costs tokens and attention. The worst offender is test output: hundreds of lines of build noise around the one line that matters.
+
+So I wrote adapters that make a test run print only what matters: failures grouped by root cause, nothing when all is green. The agent and I get the same output, so I can audit exactly what it saw.
+
+| Output | Before | After | Cut |
+|---|---|---|---|
+| Kotlin backend tests, chatty logs | 138,264 tokens | 4,571 | 97% |
+| Kotlin backend tests, terse | 4,306 | 1,768 | 59% |
+| Vitest, 30 failures from one cause | 7,018 | 584 | 92% |
+| Vitest, a passing file | 113 | 17 | 85% |
+
+Counted with the model provider's token-counting API, on real runs. <Receipt id="tokens-gradle" /> <Receipt id="det-adapters-range" />
+
+The spread is the lesson. The cut scales with how chatty the tool is. Measure the vanilla output first. Some tools don't need an adapter.
+
+Orientation gets the same treatment. Before an agent opens files in a backend, a static map gives it the request flow: entry point, command, handler, ports. About 3k tokens instead of 89k to read the sources, and 5k instead of 252k on a Java-heavy module. No model call to build it. <Receipt id="det-maps" />
+
+## When a script fans out a model
+
+Deterministic code that *calls* a model is the dangerous case. On 6 October I tested a prompt case by case: 335 headless Haiku runs, eight at a time. Each run loaded my whole configuration. In nine minutes the five-hour subscription window went from 62% to 100%, and the extra-usage allowance with it.
+
+The same day, a guard went into my setup. It blocks that kind of fan-out and pauses sessions at 90% of the window. <Receipt id="det-quota" /> The rule now: put all the cases in one prompt.
+
+## Deterministic isn't free either
+
+A polling script is cheap per run, not per hour. My own background checks once launched 15,000 to 18,000 processes an hour, enough to make every launch on the laptop wait. <Receipt id="exec-storm" />
+
+Same principle, one level down: do nothing unless something changed. Watch a file instead of polling a command. Cache on modification times. One call for N items rather than N calls.
+
+## How to apply it
+
+1. **Write the check before the agent.** For each recurring task, ask: which fact means there is something to do? Make the script print one line per fact, nothing otherwise.
+2. **Split key and detail.** The key says what the fact is. The detail can change freely without waking anything.
+3. **Remember what was handled.** Fingerprint the sorted keys. Wake only on a new one. Forget a fact once it disappears, so it can wake again if it comes back.
+4. **Make silence loud.** A check that fails is not a check that passed. Mark the task blind and show it.
+5. **Give each task a level.** Start at "observe". Promote a task to "fix" only once you trust what it does.
+6. **Keep agents' hands off the irreversible.** They hand back actions. Scripts run them, with their own guards.
+7. **Compress what agents read.** Adapt the noisiest outputs first, and count tokens on real runs before and after.
+8. **Guard every fan-out.** One prompt with N cases, not N processes. A budget per task.
+9. **Track the ratio.** Checks against wakes. If the agent wakes on most checks, the check is too vague.

@@ -1,0 +1,84 @@
+export const metadata = {
+  title: "I didn't rebuild the market's tools. I combined the best of them.",
+  summary:
+    "With agents, building is so cheap that the real risk is building something that already exists, only worse. My rule: read the leaders in their code, try the best one for real, take the idea and credit it, and build only the gap.",
+  date: "2026-10-29",
+  kicker: "Essay · Method",
+  length: "7 min",
+  draft: true,
+  clearance: ["employer-contract"],
+};
+
+<Lead>When an agent can build a feature in an hour, building too slowly stops being the risk. The risk is building, in an afternoon, a worse copy of something that already exists. One evening in October I suspected I had done exactly that. This is the routine that came out of it, and that I now run before the first line.</Lead>
+
+## The night I asked whether I'd reinvented gunpowder
+
+By mid-October 2026, Jarvis, the layer I was building above my coding agents, already had command-line tools, mods and boards. One evening I stopped and typed: <Receipt id="combine-gunpowder">"I'm going to bed thinking we've just reinvented gunpowder. Can you do a full survey of what exists?"</Receipt>
+
+The survey came back on six angles: Claude Code's mods and agent channels, IDE architectures, interception and contracts, windowing and terminals, agent-UI protocols, malleable software. Then a second agent, with none of the first one's context, checked it claim by claim: <Receipt id="sota-verified">45 confirmed, 3 corrected</Receipt>.
+
+The corrections were worth more than the confirmations. <Receipt id="combine-corrections">Each one changed a line of the design</Receipt>:
+
+- JetBrains' Split Mode *recommends* splitting a plugin between frontend and backend; it does not impose it.
+- cmux, my terminal, does have a replayable event stream. It stays a source and a surface under the GPL, not the bus of my system.
+- An App Intent reaches Spotlight and Siri only once promoted to an App Shortcut.
+
+A digest that nobody checks is a list of plausible sentences. The check is what makes it a basis for decisions.
+
+## Read the code, not the docs
+
+Documentation describes what a product intends to do. Code describes what it does. So the second study, on open-source cockpits and agent runtimes, read <Receipt id="combine-pinned">about twenty projects in their source</Receipt>: shallow clones, read-only, nothing installed or run. Every claim links to a file and a line range at a pinned commit, so anyone can reopen exactly what I read.
+
+It paid off at once. At the commit studied, <Receipt id="combine-docs-vs-code">one cockpit's documentation described per-line AI attribution in the diff, and its source had no implementation of it</Receipt>. Read from the docs, it was a feature to copy. Read from the code, it was a roadmap item.
+
+The study also recorded what docs rarely put up front: licence, activity, whether the project is alive. One cockpit had pushed no code for a year, with an open issue asking whether it was dead. Another was sunsetting. Both would have looked fine on a comparison page.
+
+## Try the best one for real, with an end date
+
+Reading is not using. The most-starred cockpit, Orca, was the obvious candidate, so <Receipt id="combine-orca-trial">I set it up in one night</Receipt>: a launcher that opens one of my subjects in an Orca tab, its hooks installed, a week planned.
+
+I dropped it after four days. Not because it was weak: its users call it "already strong at one repo, many agents", and the way it sends text to a live terminal agent is better than what I had. I dropped it because its unit of work is one repository per task, with a branch and a pull request. Mine is a subject that spans several repositories, committed straight to the main branch. A separate study confirmed it was not Orca's problem alone: <Receipt id="combine-multirepo-gap">multi-repository tasks are a gap of the whole sector</Receipt>, and an Orca maintainer calls it "the honest gap".
+
+A trial with an end date and a written question settles in four days what a feature matrix never does.
+
+## Take the idea, credit the source
+
+Then I took what was best, mechanism by mechanism. <Receipt id="combine-taken">Each piece names where it comes from</Receipt>:
+
+| Mechanism | Taken from | Where it lives in Jarvis |
+|---|---|---|
+| Stream deltas coalesced in at most 60 ms; pending text flushed before any question, so an approval never overtakes the text | Orca | the bridge mod in each session |
+| Numbered event log: a snapshot, then the tail; a gap in the numbers triggers a fresh snapshot | OpenCode, Codex app-server | the daemon's channels |
+| A pending question goes to every client; the first answer wins | OpenCode, Codex app-server | answer in the browser, the terminal dialog closes |
+| Once a turn has its answer, everything before folds into one line; questions never fold | Happy | the brain's turn view |
+| Reply to a live terminal agent with one bracketed paste, then a separate Enter | Orca, nimbalyst | replies from the brain |
+| Know a repository is unchanged without launching git: compare HEAD, refs and file stamps | Orca | the review queue cache |
+| Interception as an onion: observe, rewrite, answer or refuse; rewrite, then guard | Claude Code mods, Kubernetes admission | every command of the daemon |
+
+Where a constant comes from elsewhere, the code can say so. The bridge's coalescing window is one line, `GAP_MS = 60`, with "Orca" in the comment.
+
+**Combining is not copying.** Every borrowed rule meets my own data before I trust it. Happy's fold rule is a good example. On my own sessions, <Receipt id="combine-fold-measured">25 turns had the real answer in an intermediate message</Receipt> while the final text was under 300 characters. Folding everything before the end would have hidden them. So Jarvis folds the chatter and keeps any long or structured intermediate message visible.
+
+**Taking the idea means not taking the code.** The licence decides how close I may come. cmux is GPL: I talk to it through its socket and its command line, and never fork it. A protocol three weeks old becomes a model to follow, not a dependency.
+
+**Refusing is part of combining.** <Receipt id="combine-refused">The design lists what to avoid, with the reason</Receipt>: a UI described as JSON (I want typed React components), iframes that reload every time a panel moves, libraries abandoned or too heavy for the job. I even built a headless engine on the Agent SDK and measured it. <Receipt id="jarvis-sdk-plan-b">It stayed on a branch</Receipt>: the bridge inside the real interactive session kept my mods and the terminal alive at the same time.
+
+## Build only the gap
+
+After all that, what was left to build was small and precise. <Receipt id="jarvis-gap">No product modelled the work the way I live it</Receipt>: spaces, subjects, tickets, and the agents on them. And only two let one module intercept another's work: Claude Code's mods, inside a single session, and Theia, by dependency injection.
+
+That gap is what I built: a daemon with a single door for every action, and a brain that shows who is waiting on me. <Receipt id="jarvis-daemon">The kernel landed four days after the design document</Receipt>, in good part because everything around it was taken, not rebuilt. cmux stays my terminal. Claude Code stays the agent. Its plugin API is the extension point.
+
+The gap was never "a better agent". It was the mental load of running many of them at once. That is a problem only the person running them can see, and it is the one part I could not borrow.
+
+## How to apply it
+
+1. **Write the question in one sentence** before any survey. "How should an agent's turn be shown while it runs and after it ends?" beats "look at agent tools".
+2. **Survey in the code.** Shallow-clone, read-only, pin the commit, one permalink per claim, each claim tagged *verified* or *inferred*. Note the licence and whether the project is alive. Agents do the reading; you read the digest.
+3. **Have a second agent verify it** without the first one's context. Count what it confirms and corrects, and carry every correction into the design.
+4. **Try the best candidate on your real work**, with an end date and the question it must answer. Write down why you keep it or drop it.
+5. **Make the table**: mechanism, source, where it lands. Put the credit in the code where a number or a rule comes from elsewhere.
+6. **Check each borrowed rule against your own data** before trusting it.
+7. **Build only what is left**, and say in one line what the gap is. If you cannot, you have not finished the survey.
+
+The design work is the same as before agents: understand what exists, name what is missing, decide. What changed is the price of reading twenty codebases. Agents do the reading and I read the digest, so there is no longer an excuse for skipping it.

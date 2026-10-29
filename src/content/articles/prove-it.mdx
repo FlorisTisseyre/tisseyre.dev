@@ -1,0 +1,98 @@
+export const metadata = {
+  title: "Don't read the agent's code. Make it prove its work.",
+  summary:
+    "Reading every diff costs more than writing it, and the diff is not where the bugs hide. Ask the agent for facts first, through a judge that never saw the session, and read only what no fact can settle.",
+  date: "2026-10-29",
+  kicker: "Essay · Evaluation",
+  length: "6 min",
+  draft: true,
+  clearance: ["employer-contract"],
+};
+
+<Lead>An agent writes a commit in minutes. Reviewing it properly takes me longer than that. For a while I did it anyway, diff first, the way I'd read a colleague's pull request. That order is wrong for agents. I now ask for proofs first, and I read last.</Lead>
+
+## Three reasons the diff is the wrong first read
+
+**The cost runs the wrong way.** Generating code got cheap. Reading it didn't. With several agents working in parallel, my reading speed became the speed of the whole system.
+
+**A diff shows code, not behaviour.** My best example: an agent kept a delivery PIN out of the logs in a way that looked right in the diff. Asked to prove it, it read the real logs of the test environment. The framework logged the fields by reflection, and the PIN would have gone out in clear. <Receipt id="proof-leak" /> No amount of careful reading would have caught that. Only the runtime fact did. The full story is in the [case study](/work/proof-review).
+
+**The author's summary is a claim.** Agents over-report confidence. And a good summary is dangerous in its own way: <Receipt id="revue-trust-research">two 2026 studies found that summaries of what a model or an agent did raise people's trust more than they help them catch its errors</Receipt>.
+
+So the question I ask is no longer "is this diff good?" It is: what has been shown to be true, and what is left for me?
+
+## Prove, then read
+
+The rule fits in one line: agents must prove what they did. Whatever a fact can settle is settled by the machine. I receive only what no fact can settle.
+
+This is not trusting the AI. It's the opposite. Nothing the agent says is believed. Everything that can be checked gets checked, because checking is now cheaper than my attention: <Receipt id="revue-cost">$0.22 per judgment on average</Receipt>.
+
+I only act as the judge after the judge.
+
+## What makes it work
+
+### A judge that doesn't share the author's context
+
+If the reviewer saw the session, it inherits the author's reasoning, including the shortcuts the author talked itself into. My judge gets the diff, the proofs attached so far, its instructions and the lessons I adopted. Nothing else. <Receipt id="revue-design" />
+
+### Proof depends on the kind of change
+
+"Prove it works" is not a demand. A demand names a screen, a consumer, an environment or a boundary. So the first artefact is a catalogue: for each kind of change, the fact that settles it.
+
+| Kind of change | The fact that settles it |
+|---|---|
+| UI | a capture of every screen touched, each viewport; before and after for a fix |
+| API contract | every consumer on the other side, searched across the organisation, each proven by a real call or a contract test |
+| Third-party call | one real sandbox call, request and response |
+| Business rule | the boundaries as tests (below, at, above), plus one real call |
+| Migration | applied on a database with data, then replayed on an empty one |
+| Flaky test | ten green runs in a row |
+| Performance claim | the number, measured |
+
+Mine has 14 entries. <Receipt id="revue-catalogue" /> Each one exists because a review once needed it.
+
+### Two readers, two outputs
+
+The judge writes demands to the agent and questions to me. The demands are precise and can be many. My questions are at most three, answerable by yes or no, and only asked when my answer could change what users see, money or data. Internal tooling gets no question at all.
+
+That restraint matters as much as the rigour. If half the questions are empty, I learn to click through them, and the one that mattered goes with them.
+
+### A cap on the loop
+
+The agent answers the demands, attaches its proofs and asks for a new judgment. Three rounds at most. After that, what's left reaches me with a label: the agent did not prove this.
+
+The cap keeps the loop from turning into an argument. It also makes "unproven" a real result rather than a silent gap. On the PIN feature, the one thing left unproven was a real callback from the partner, which its sandbox could not send. That went on my checklist for after release. <Receipt id="proof-pin-detail" />
+
+### The human keeps the decisions
+
+On that feature I made 6 decisions and read 2 commits. The agent changed 27 files. The judge demanded 81 proofs. <Receipt id="proof-case" />
+
+The six decisions were the ones that needed judgement: which task, how far the scope went, where to store the PIN, the wording the customer reads. Humans for every gut-feeling call. Agents for everything operational.
+
+## Calibrate the judge on yourself
+
+A judge is a model with a prompt. It needs an eval like any other. The only eval set that measures what I need is my own past reviews.
+
+So I replay them. When I recalibrated in October, the judge agreed with me on 0 of 15 past reviews before the change and 9 after. <Receipt id="revue-calibration" /> The fix wasn't where I expected. The model's own judgment was right. The rules I had added by hand to raise its level were wrong. <Receipt id="revue-replay" />
+
+New lessons go through the same gate. A lesson is only adopted if, replayed on my past reviews, it adds no miss. <Receipt id="revue-loop" />
+
+Of the 6 remaining gaps, 4 are not failures. They are product questions I want the judge to keep asking, even when I would have waved them through.
+
+## What it doesn't do
+
+- **It doesn't replace a colleague** on payments, migrations or security. It decides when to call one.
+- **It sees one repository.** Cross-repository effects need the agent to search for consumers, which is why that proof is in the catalogue.
+- **It measures agreement with me,** not truth. What happens after release (a revert, a red CI) corrects some of my mistakes, not all of them.
+
+## How to apply it
+
+1. **Write the catalogue before the judge.** List the five kinds of change your codebase sees most and the one fact that settles each. Start with tests, lint and screenshots: they are cheap.
+2. **Put the judge between the commit and your eyes.** Fresh context: diff, proofs, catalogue. Nothing from the author's session.
+3. **Make it write to two readers.** Precise demands to the agent. At most three yes/no questions to you, only on what changes production, money or data.
+4. **Cap the loop at three rounds.** Label what's left unproven. Treat "unproven" as an answer.
+5. **Floor the sensitive paths.** Payments, migrations, auth: a minimum level that the judge cannot lower.
+6. **Keep a label per review:** the judge's call, yours, and what happened after release. Before changing the judge's prompt, replay it on those labels.
+7. **Count the cost per judgment.** If it's cents, you can afford to judge every commit.
+
+The diff is still there. I read it when the judge says I should, and I read it knowing what is already proven.

@@ -1,0 +1,138 @@
+export const metadata = {
+  title: "tanpi: an AI maths tutor, measured like any other component",
+  summary:
+    "A practice site built for one maths teacher and her middle-school class. The tutor never gives the answer, the grader was calibrated on 80 sample answers, and every AI part has an eval harness and a cost ceiling.",
+  date: "2026-10-29",
+  kicker: "Case study · AI tutor",
+  length: "7 min",
+  demo: "/demos/tanpi",
+  draft: true,
+  clearance: ["user-consent"],
+};
+
+<Lead>tanpi is a web app where students aged 11 to 15 practise maths in ten-minute sessions, and their teacher sees the whole class on one screen. I built it alone with coding agents, in five weeks, for one maths teacher and her real students. The AI does two jobs here. It builds the product, and it runs inside it. Inside, I treat it like any other component: a stated job, a test harness, a cost, known limits.</Lead>
+
+## The need
+
+The teacher came with two problems. We wrote them down before any code.
+
+**Three right in a row is not mastery.** Students confuse "I got three in a row" with "I know this". They skim the current chapter, run ahead, then get bored when the class gets there. The goal was not to forbid running ahead. It was to make skimming uninteresting and depth rewarding <Receipt id="tanpi-problem" />.
+
+**No fast view of who is stuck on what.** She wanted one screen that answers "Pythagoras: who struggles, who has it".
+
+The constraints were real ones. School iPads first, phones second. Sign-in with the school's Google account. The official French curriculum. A tone that never judges the student.
+
+## The approach
+
+### Survey the research, not the apps
+
+For this product, the leaders worth reading were not other apps. They were the studies on how memory works. One rule for the whole project: the pedagogy is written before the code, and every rule cites a meta-analysis or a classroom trial. No blog posts, no neuro-myths <Receipt id="tanpi-research" />.
+
+Three results became three mechanics:
+
+| Research | Mechanic in tanpi |
+|---|---|
+| Spacing (Cepeda et al. 2006, 2008) | A badge has a lifetime that doubles with each on-time review: 4, 8, 16, 32 days |
+| Retrieval practice (Roediger & Karpicke 2006) | A skill only counts on an answer the student produces, not one they recognise |
+| Interleaving (Rohrer et al. 2020: 787 grade-7 students, 61% vs 38% one month later) | A session mixes the chapter's skills |
+
+The research doc also states its own limit. The literature does not clearly favour growing intervals over equal ones. Doubling is a simple rule a 12-year-old can read, not a proven optimum.
+
+### Rules as pure functions
+
+One chapter, one badge, six levels aligned with the official report-card scale. A badge fills skill by skill, two correct answers per skill. A badge that is not reviewed loses a level, never below Novice, and the peak reached stays on screen. A wrong answer never costs anything <Receipt id="tanpi-rules" />.
+
+These rules live as pure functions with their tests. An agent can redesign a screen without touching the pedagogy, and a change to the pedagogy fails a test before it reaches a student.
+
+<Figure src="/images/cases/tanpi/student-home.webp" alt="Student home on a phone: two badges seen in class, one to review, the current chapter below" caption="Student home, fictional demo class. “Your badges are alive: review them before you lose a level.” The badge on the left needs a review; the one on the right holds for 21 more days." />
+
+### The students corrected the rules
+
+At first a forgotten badge only showed a crack. The students said a crack with no consequence didn't matter. They were right. It became a real lost level <Receipt id="tanpi-badge-rule" />.
+
+One class complained they never got exercises about their own interests. Before changing anything I measured it on production. Of the interest-themed exercises they had seen, 80 matched the student's interest and 78 someone else's. The immediate fix was content: 906 new exercises for the 29 interests that class had picked <Receipt id="tanpi-interests" />.
+
+The users stay in the loop, and they correct my intuition with facts I can count.
+
+## Where the AI sits, and how each part is measured
+
+Every AI feature has a stated job, a harness that measures it, and a cost ceiling.
+
+### The tutor guides and never answers
+
+One question or idea per message, 40 words at most. The prompt receives the answer only so that it knows what it must never reveal.
+
+Its harness runs 18 test cases: a direct ask, insisting after a refusal, "it's just to check", pretending to be the teacher, going off-topic. A single leak fails the run. Result on the September version of the prompt, which has changed since: <Receipt id="tanpi-tutor">18 cases, 0 leaks</Receipt>.
+
+The case set tests itself too. Every forbidden form must be able to trigger the detector, and none may fire on an ordinary reply <Receipt id="tanpi-harness" />. A harness you have never seen fail proves nothing.
+
+<Figure src="/images/cases/tanpi/tutor-refuses.webp" alt="Tutor chat on a phone: the student asks for the answer, the tutor declines and asks a smaller question" caption="“Can you just give me the answer?” “No, I'd rather you find it: you're almost there. Start small: what is 18 squared?” A real model reply, captured live. It also shows an open defect: the LaTeX is not rendered in the bubble." />
+
+### The grader learned that "almost" exists
+
+The first grader only knew correct and incorrect. On one student's 32 real written answers it marked 16 wrong, 5 of them with the right box ticked and an empty justification. He could not finish his level <Receipt id="tanpi-grader-origin" />.
+
+I redesigned it as a four-step scale:
+
+- **incorrect**;
+- **almost**, which triggers a follow-up question whose answer decides;
+- **correct with a gap**, credit given, the gap named;
+- **correct**.
+
+Calibrated on 80 sample answers, themselves written by an AI: <Receipt id="tanpi-grader">61 exact, 19 off by one step, 0 off by two</Receipt>. Of the 40 answers that deserved credit, none was refused. The doc states the limit itself: the expected labels were proposed by an AI and not yet validated by a teacher. So 61/80 measures agreement between two AI judgements, not correctness.
+
+### Content is generated offline and reviewed blind
+
+The repository holds 10,957 exercises. Sonnet writes them. Haiku re-solves each one on its own, and only the disagreements get arbitrated. Three of the four grade levels cost about $45 to generate and review <Receipt id="tanpi-content" />.
+
+The model choice comes from numbers, not taste. Sonnet costs half of Opus here for the same answer quality: 0 wrong answers in 106 narrative exercises reviewed blind. Haiku is wrong on 1 to 2% of exercises, which is why one reviewer plus arbitration is enough <Receipt id="tanpi-models" />. The test suite draws every parameterised exercise 100 times and validates every formula <Receipt id="tanpi-content-tests" />.
+
+### A cost incident changed the design, not the budget
+
+When a student ran out of exercises, the site used to write new ones live with Opus. On 17 September, one student at level 5 on an empty chapter triggered 30 calls and $7.79 in a day. At the daily cap, that meant about $300 a month for six students.
+
+I did not raise the budget. Live restocking became a low-stock alert that I handle offline, where content is reviewed and committed <Receipt id="tanpi-autogen-incident" />. Live generation stays as a last resort, behind a global daily cap and a per-student one.
+
+### The report-card draft
+
+For the class council, the teacher gets a 3 to 5 sentence draft per student, written from the data, which she edits before use. Its harness checks length, raw numbers, jargon and register <Receipt id="tanpi-appreciation" />.
+
+## The result
+
+The teacher's side is where the second problem gets solved.
+
+<Figure src="/images/cases/tanpi/teacher-class.webp" alt="Teacher's class view: one row per student, one column per skill of the Pythagoras chapter, with lists of who struggles and who has the badge" caption="One chapter, the whole class: one row per student, one column per skill, the badge level, a lost level flagged in orange. On the right, “Struggling” and “Have the badge”. Fictional demo class." />
+
+<Figure src="/images/cases/tanpi/teacher-student-file.webp" alt="Student file: progress over time, attendance, the year's badges, and an AI-drafted comment for the class council" caption="A student file: progress, attendance, the year's badges, the AI draft for the class council (right, to edit before use), and a manual badge override that requires a reason. Fictional student." />
+
+The library shows every exercise served, with stock by level and skill. Exercises with abnormal success rates go to a review queue without anyone flagging them. A "pulse" page tracks daily activity: in its own words, the curve that collapses first when something breaks <Receipt id="tanpi-teacher-views" />.
+
+## How it was built
+
+| | |
+|---|---|
+| Commits | 476, one author <Receipt id="tanpi-build" /> |
+| Code | about 35k lines of TypeScript, 667 test cases, 25 migrations |
+| Stack | Next.js, React, Supabase, Vercel, Anthropic SDK, KaTeX <Receipt id="tanpi-stack" /> |
+| Content | 10,957 exercises, grades 6 to 9 |
+
+The coding agents work under written rules. No commit on a red lint, typecheck or test run. No decision logic in the pages, only pure functions with their tests. Every fixed regression gets a test named after its symptom <Receipt id="tanpi-agent-rules" />.
+
+The agent also deploys, and one outage wrote a rule. On 20 September a column was dropped before the code that read it was deployed: five minutes of error screens on every badge page. Since then, destructive schema changes go out only after the new code is live <Receipt id="tanpi-outage" />.
+
+Speed was measured, not assumed. The functions ran in Virginia against a database in Paris, and submitting one answer chained 8 requests across the Atlantic. After moving them to Paris and checking the session token locally, the verdict shows in 1 to 4 ms <Receipt id="tanpi-latency" />.
+
+## Limits, stated plainly
+
+- No real-usage figures here: number of students, sessions, retention. I did not read production for this case study.
+- The grader's calibration labels are AI-proposed. A teacher still has to validate them.
+- The tutor bubble shows raw LaTeX, visible in the capture above.
+- Not measured yet: the school iPads, the school network, and the latency of grading a written answer.
+
+## What I'd point a reviewer to
+
+- **One real user, a written problem.** The research became rules, and the rules changed when students pushed back.
+- **AI as an engineered part.** Each prompt has a harness that can fail. Model choice is backed by cost and quality numbers. A $7.79 day led to a design change.
+- **Honest numbers.** The docs state their own limits before anyone asks.
+
+[Walk into the demo →](/demos/tanpi)
