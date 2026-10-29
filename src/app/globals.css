@@ -284,13 +284,17 @@ body {
   text-decoration-style: solid;
 }
 
+/* The mark is a no-break space painted with the glyph: it glues to the claim's last word and to the
+   punctuation after it, so neither ever starts a line alone (an inline-block or SVG would not). */
 .rc-inline .rc-mark {
-  display: inline-block;
-  width: 0.62em;
-  height: 0.62em;
-  margin-left: 0.12em;
-  vertical-align: 0.5em;
-  color: var(--accent);
+  padding-left: 0.5em;
+  margin-left: 0.08em;
+  letter-spacing: -0.12em;
+  vertical-align: 0.3em;
+  font-size: 0.85em;
+  background-color: var(--accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14' fill='none' stroke='%23000'%3E%3Cpath d='M1.5 1h9v11.5l-1.5-1-1.5 1-1.5-1-1.5 1-1.5-1-1.5 1V1Z' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M3.6 4.2h4.8M3.6 6.4h4.8M3.6 8.6h2.6' stroke-width='1.1'/%3E%3C/svg%3E") no-repeat right 0.05em top 0 / 0.62em 0.72em;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14' fill='none' stroke='%23000'%3E%3Cpath d='M1.5 1h9v11.5l-1.5-1-1.5 1-1.5-1-1.5 1-1.5-1-1.5 1V1Z' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M3.6 4.2h4.8M3.6 6.4h4.8M3.6 8.6h2.6' stroke-width='1.1'/%3E%3C/svg%3E") no-repeat right 0.05em top 0 / 0.62em 0.72em;
 }
 
 .rc-bare {

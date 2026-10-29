@@ -29,7 +29,8 @@ const GAP = 10;
 export function ReceiptTrigger({ proof, variant, label, children, className }: Props) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const slipId = `receipt-${proof.id}-${uid}`;
-  const trigger = useRef<HTMLButtonElement>(null);
+  const trigger = useRef<HTMLElement>(null);
+  const wasOpen = useRef(false);
   const slip = useRef<HTMLDivElement>(null);
   const mounted = useSyncExternalStore(noop, isClient, isServer);
   const [open, setOpen] = useState(false);
@@ -46,7 +47,9 @@ export function ReceiptTrigger({ proof, variant, label, children, className }: P
         el.style.left = "";
         return;
       }
-      const r = btn.getBoundingClientRect();
+      // an inline claim can wrap: anchor the slip on its last line, where the mark is
+      const rects = btn.getClientRects();
+      const r = rects.length ? rects[rects.length - 1] : btn.getBoundingClientRect();
       const w = el.offsetWidth || SLIP_WIDTH;
       const h = el.offsetHeight;
       const left = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), window.innerWidth - w - 12);
@@ -81,7 +84,7 @@ export function ReceiptTrigger({ proof, variant, label, children, className }: P
   }, [mounted]);
 
   const common = {
-    ref: trigger,
+    ref: trigger as React.RefObject<HTMLButtonElement | null>,
     type: "button" as const,
     popoverTarget: slipId,
     "aria-expanded": open,
@@ -97,12 +100,39 @@ export function ReceiptTrigger({ proof, variant, label, children, className }: P
       </button>
     );
   } else if (variant === "inline") {
+    // A <button> is always inline-block, so a long claim would wrap as one box and leave its
+    // trailing punctuation alone on the next line. A span flows with the text; it opens the
+    // same popover by script (the light dismiss has already closed it when the claim is clicked again).
+    const toggle = () => {
+      const el = slip.current;
+      if (!el) return;
+      if (wasOpen.current) el.hidePopover();
+      else el.showPopover();
+    };
     button = (
-      <button {...common} className={`rc-inline ${className ?? ""}`}>
+      <span
+        ref={trigger}
+        role="button"
+        tabIndex={0}
+        aria-expanded={open}
+        aria-haspopup="dialog"
+        aria-controls={slipId}
+        className={`rc-inline ${className ?? ""}`}
+        onPointerDown={() => {
+          wasOpen.current = !!slip.current?.matches(":popover-open");
+        }}
+        onClick={toggle}
+        onKeyDown={(e) => {
+          if (e.key !== "Enter" && e.key !== " ") return;
+          e.preventDefault();
+          wasOpen.current = !!slip.current?.matches(":popover-open");
+          toggle();
+        }}
+      >
         {children}
-        <ReceiptGlyph className="rc-mark" />
+        <span className="rc-mark" aria-hidden="true">{"\u00a0"}</span>
         <span className="sr-only"> (open receipt)</span>
-      </button>
+      </span>
     );
   } else {
     button = (
