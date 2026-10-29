@@ -2,6 +2,13 @@
   "summary": "An engineer's three years with AI, told from the traces they left: a button with a logo in 2023, a bot that learned to use tools, the first rules written for agents, a maths site for a real class, a writing studio for one novelist, and a system of agents that must prove what they did.",
   "events": [
     {
+      "date": "2026-10-29",
+      "title": "Night shift",
+      "text": "A name at 02:51, a domain at 04:00, a brief at 05:08.",
+      "chapter": "00-night-shift",
+      "intensity": 2
+    },
+    {
       "date": "2023-03-25",
       "title": "99.91 percent",
       "text": "Three nights hand-tuning a rule that cleans names, measured on a dataset.",

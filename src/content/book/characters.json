@@ -13,6 +13,10 @@
     "traits": "Measures before he believes. Writes rules down. Renames things until they say what they do.",
     "arc": [
       {
+        "chapter": "00-night-shift",
+        "text": "names a new project at 02:47 and asks agents to write his story while he sleeps"
+      },
+      {
         "chapter": "01-a-button-with-a-logo",
         "text": "ships a first model as a button, and renames it from generate to suggest"
       },
@@ -89,6 +93,10 @@
       }
     ],
     "arc": [
+      {
+        "chapter": "00-night-shift",
+        "text": "name themselves after their tickets and stay out of each other's way"
+      },
       {
         "chapter": "01-a-button-with-a-logo",
         "text": "suggests a reply to a review"
