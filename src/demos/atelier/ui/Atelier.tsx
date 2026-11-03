@@ -193,8 +193,8 @@ function Shell() {
               <Icon name="reset" /> <span className="max-md:hidden">{t.reset}</span>
             </button>
           ) : null}
-          <button type="button" onClick={tour.start} className="rounded-md p-1.5 max-sm:hidden text-(--muted) hover:bg-(--surface) hover:text-(--ink)" aria-label={t.intro} title={t.intro}>
-            <Icon name="help" />
+          <button type="button" onClick={tour.start} className="flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs text-(--muted) hover:bg-(--surface) hover:text-(--ink)" title={t.intro}>
+            <Icon name="help" /> <span>{t.tour}</span>
           </button>
           <button
             type="button"

@@ -30,16 +30,17 @@ const en = {
   resetTitle: "Put the book back as it was published",
   reset: "Reset",
   intro: "Show the intro again",
+  tour: "Tour",
   toLight: "Switch to light",
   toDark: "Switch to dark",
 
   // Tour
-  realUse: "In her hands, 191 of her messages became 1,250 versions of the manuscript, in 11 days.",
+  realUse: "In one week, from 21 to 28 October, her 165 review passes became 7,065 adjustments to the manuscript, each one reviewed and accepted.",
   steps: [
     {
       title: "A writing studio built for one novelist",
       body: (realUse: string) =>
-        `Floris built this interface for a novelist who writes her book by talking to an agent: every change the agent makes is visible, reviewable, and can be undone. ${realUse} Here, the same studio holds a different book — his own story of learning to work with AI, from 2023 to now.`,
+        `I built this interface for a novelist who writes her book by talking to an agent: every change the agent makes is visible, reviewable, and can be undone. ${realUse} Here, the same studio holds a different book: my own story, an engineer learning to work with AI, from 2023 to now.`,
     },
     {
       title: "The book, and the dialogue that wrote it",
@@ -244,15 +245,16 @@ const fr: Strings = {
   resetTitle: "Remettre le livre tel qu’il a été publié",
   reset: "Repartir à zéro",
   intro: "Revoir la présentation",
+  tour: "Visite",
   toLight: "Passer en clair",
   toDark: "Passer en sombre",
 
-  realUse: "Entre ses mains, 191 de ses messages sont devenus 1 250 versions du manuscrit, en 11 jours.",
+  realUse: "En une semaine, du 21 au 28 octobre, ses 165 passes de relecture sont devenues 7 065 ajustements du manuscrit, chacun relu et accepté.",
   steps: [
     {
       title: "Un atelier d’écriture fait pour une romancière",
       body: (realUse: string) =>
-        `Floris a construit cette interface pour une romancière qui écrit son livre en parlant à un agent : chaque changement de l’agent se voit, se relit et s’annule. ${realUse} Ici, le même atelier contient un autre livre : sa propre histoire, celle d’un ingénieur qui apprend à travailler avec l’IA, de 2023 à aujourd’hui.`,
+        `J’ai construit cette interface pour une romancière qui écrit son livre en parlant à un agent : chaque changement de l’agent se voit, se relit et s’annule. ${realUse} Ici, le même atelier contient un autre livre : ma propre histoire, celle d’un ingénieur qui apprend à travailler avec l’IA, de 2023 à aujourd’hui.`,
     },
     {
       title: "Le livre, et le dialogue qui l’a écrit",

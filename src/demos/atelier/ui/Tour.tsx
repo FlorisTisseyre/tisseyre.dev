@@ -111,7 +111,7 @@ export function Tour({ step, setStep, close, onReview }: { step: number; setStep
 
   return (
     <>
-      <div className="tour-veil" onClick={close} aria-hidden />
+      <div className="tour-veil" aria-hidden />
       {rect ? (
         <div className="tour-hole" style={{ top: rect.top - pad, left: rect.left - pad, width: rect.width + 2 * pad, height: rect.height + 2 * pad }} />
       ) : (
