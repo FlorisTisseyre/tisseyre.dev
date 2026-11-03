@@ -17,7 +17,7 @@ export const fr = {
   header: {
     skip: "Aller au contenu",
     navLabel: "Principale",
-    nav: { work: "Projets", writing: "Notes", cv: "CV", contact: "Contact" },
+    nav: { demos: "Démos", work: "Réalisations", writing: "Notes", cv: "CV" },
   },
 
   theme: { label: "Passer en thème clair ou sombre", title: "Clair / sombre" },
@@ -28,7 +28,7 @@ export const fr = {
     site: "Site",
     elsewhere: "Ailleurs",
     colophon: "Colophon",
-    links: { demos: "Démos", work: "Projets", writing: "Notes", cv: "CV", email: "E-mail", github: "GitHub", linkedin: "LinkedIn", cvPdf: "CV (PDF)" },
+    links: { demos: "Démos", work: "Réalisations", writing: "Notes", cv: "CV", email: "E-mail", github: "GitHub", linkedin: "LinkedIn", cvPdf: "CV (PDF)" },
     colophonText: "Composé en Newsreader et IBM Plex Mono. Construit avec Next.js, par moi et une équipe d’agents Claude Code.",
     copyright: "© 2026 {name}",
     checked: "Dernière vérification des reçus : 29 oct. 2026",
@@ -132,7 +132,7 @@ export const fr = {
     },
 
     walkIn: {
-      label: "Entrer",
+      label: "Démos",
       title: "Ne lisez pas, *entrez.*",
       aside: "{count} d’interfaces que j’ai construites pour de vraies personnes, qui tournent ici sur des données d’exemple. Cliquez partout.",
       count: { one: "Un extrait vivant", two: "Deux extraits vivants", three: "Trois extraits vivants", many: "Des extraits vivants" },
@@ -294,9 +294,9 @@ export const fr = {
   },
 
   work: {
-    meta: { title: "Projets", description: "Études de cas : le besoin, l’approche, le résultat, et un reçu pour chaque affirmation." },
-    label: "Projets",
-    title: "Études de cas, *avec leurs reçus.*",
+    meta: { title: "Réalisations", description: "Études de cas : le besoin, l’approche, le résultat, et un reçu pour chaque affirmation." },
+    label: "Réalisations",
+    title: "Réalisations, *avec leurs reçus.*",
     aside: "Chacune suit la même forme : le besoin, l’approche, le résultat, et la preuve. Rien n’est affirmé sans elle.",
     pending: "Les études de cas sont en cours d’écriture. En attendant, les interfaces elles-mêmes sont ouvertes :",
     empty: "Les études de cas sont en cours d’écriture.",

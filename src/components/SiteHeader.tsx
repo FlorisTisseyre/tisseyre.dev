@@ -10,11 +10,11 @@ async function navItems(lang: Lang) {
   const t = dict(lang).header.nav;
   const [cases, articles] = await Promise.all([publishedCases(lang), publishedArticles(lang)]);
   return [
+    publishedDemos().length > 0 && { href: "/#demos", label: t.demos },
     (cases.length > 0 || publishedDemos().length > 0) && { href: "/work", label: t.work },
     articles.length > 0 && { href: "/writing", label: t.writing },
     { href: "/cv", label: t.cv },
-    { href: "/#contact", label: t.contact, wide: true },
-  ].filter(Boolean) as { href: string; label: string; wide?: boolean }[];
+  ].filter(Boolean) as { href: string; label: string }[];
 }
 
 const navLink = "label rounded-full px-2 py-2 !text-[11.5px] text-ink-2 transition-colors hover:text-ink sm:px-3";
@@ -39,7 +39,7 @@ export async function SiteHeader({ lang, path }: { lang: Lang; path: string }) {
         </Link>
         <nav aria-label={t.header.navLabel} className="flex items-center gap-0.5 sm:gap-2">
           {nav.map((item) => (
-            <Link key={item.href} href={localize(lang, item.href)} className={`${navLink} ${item.wide ? "hidden sm:inline" : ""}`}>
+            <Link key={item.href} href={localize(lang, item.href)} className={navLink}>
               {item.label}
             </Link>
           ))}
