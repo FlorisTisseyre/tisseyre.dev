@@ -14,8 +14,8 @@ import type { ProofId } from "./proofs";
 export const clearance = {
   /** The employment contract allows showing Jarvis (built on the job) and the proof-review case. */
   "employer-contract": false,
-  /** The person tanpi and the writing studio were built for agrees to show them. */
-  "user-consent": false,
+  /** The person tanpi and the writing studio were built for agrees to show them (given 3 Nov 2026). */
+  "user-consent": true,
 } satisfies Record<string, boolean>;
 
 export type Flag = keyof typeof clearance;
@@ -28,8 +28,8 @@ const flagsOf = (gate: Gate | undefined): readonly Flag[] => (!gate ? [] : typeo
 export const demoGates = {
   jarvis: "employer-contract",
   tanpi: "user-consent",
-  // The book is shown inside this clone of her studio, and it tells of work done on the job.
-  atelier: ["user-consent", "employer-contract"],
+  // The book inside tells of work done on the job: read for confidential data and published as is (3 Nov 2026).
+  atelier: "user-consent",
 } satisfies Record<string, Gate>;
 
 /** Every receipt of proofs.ts, classified (a new id fails the typecheck until it is listed). null = public. */
