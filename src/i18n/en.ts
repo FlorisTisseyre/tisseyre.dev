@@ -19,7 +19,7 @@ export const en = {
   header: {
     skip: "Skip to content",
     navLabel: "Main",
-    nav: { work: "Work", writing: "Writing", cv: "CV", contact: "Contact" },
+    nav: { demos: "Demos", work: "Work", writing: "Writing", cv: "CV" },
   },
 
   theme: { label: "Switch light or dark theme", title: "Light / dark" },
@@ -134,7 +134,7 @@ export const en = {
     },
 
     walkIn: {
-      label: "Walk in",
+      label: "Demos",
       title: "Don't read about it. *Walk in.*",
       aside: "{count} of interfaces I built for real people, running here on sample data. Click around.",
       count: { one: "One live extract", two: "Two live extracts", three: "Three live extracts", many: "Live extracts" },
@@ -298,7 +298,7 @@ export const en = {
   work: {
     meta: { title: "Work", description: "Case studies: the need, the approach, the result, and a receipt for every claim." },
     label: "Work",
-    title: "Case studies, *with receipts.*",
+    title: "Work, *with receipts.*",
     aside: "Each one follows the same shape: the need, the approach, the result, and the proof. Nothing claimed without one.",
     pending: "The case studies are being written. Meanwhile, the interfaces themselves are open:",
     empty: "The case studies are being written.",

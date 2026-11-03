@@ -34,7 +34,7 @@ Fixed translations for the translator agent (.claude/skills/translate). One line
 | reçu de preuve | proof receipt | |
 | force (d'un reçu) | strength | |
 | vérifié | checked | receipt date |
-| Projets | Work | nav and section |
+| Réalisations | Work | nav and section |
 | Notes | Writing | nav and section (short for « Notes de terrain »); one piece: article → essay, article |
 | Parcours | Career | home section |
 | Dans mes mots | In my own words | home section |
