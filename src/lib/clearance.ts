@@ -12,8 +12,8 @@
 import type { ProofId } from "./proofs";
 
 export const clearance = {
-  /** The employment contract allows showing Jarvis (built on the job) and the proof-review case. */
-  "employer-contract": false,
+  /** Jarvis and the proof-review case: cleared by Floris on 13 Nov 2026 (fictional data, no employer data). */
+  "employer-contract": true,
   /** The person tanpi and the writing studio were built for agrees to show them (given 3 Nov 2026). */
   "user-consent": true,
 } satisfies Record<string, boolean>;
