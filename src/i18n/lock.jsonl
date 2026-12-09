@@ -287,7 +287,7 @@
 {"id":"ui:cv.jobs.0.intro","fr":"7c9089864713"}
 {"id":"ui:cv.jobs.0.org","fr":"c75cdd00c30a"}
 {"id":"ui:cv.jobs.0.place","fr":"5519cf05390e"}
-{"id":"ui:cv.jobs.0.role","fr":"c0dc1b65d330"}
+{"id":"ui:cv.jobs.0.role","fr":"cb5269c6e353","at":"2544398c22c919d6cebc948a6e9b08ec96caaa61"}
 {"id":"ui:cv.jobs.0.years","fr":"d39dd648b1a5"}
 {"id":"ui:cv.jobs.1.bullets.0","fr":"30e0ad4e39c7"}
 {"id":"ui:cv.jobs.1.bullets.1","fr":"c5683991b09e"}
@@ -477,7 +477,7 @@
 {"id":"ui:home.career.roles.octo.years","fr":"4b51e19a9c92"}
 {"id":"ui:home.career.roles.scaleup.line","fr":"2ffb0fd864d1"}
 {"id":"ui:home.career.roles.scaleup.org","fr":"08991b3f48f6"}
-{"id":"ui:home.career.roles.scaleup.role","fr":"c0dc1b65d330"}
+{"id":"ui:home.career.roles.scaleup.role","fr":"cb5269c6e353","at":"2544398c22c919d6cebc948a6e9b08ec96caaa61"}
 {"id":"ui:home.career.roles.scaleup.years","fr":"d39dd648b1a5"}
 {"id":"ui:home.career.roles.steria.line","fr":"ab577f51f8e9"}
 {"id":"ui:home.career.roles.steria.org","fr":"2a7c179474b1"}
