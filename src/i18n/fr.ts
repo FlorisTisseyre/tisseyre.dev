@@ -250,7 +250,7 @@ export const fr = {
       roles: {
         scaleup: {
           years: "2021 — aujourd’hui",
-          role: "Senior Software Engineer",
+          role: "Staff Software Engineer",
           org: "Une scale-up parisienne · en full remote depuis les Alpes",
           line: "Conception de la plateforme initiale (services orientés domaine, CQRS, événementiel), direction de l’équipe d’outillage interne, et pionnier de l’ingénierie augmentée par l’IA : agents dans l’IDE, agents de CI pour la revue et la sécurité, serveurs MCP maison.",
         },
@@ -403,7 +403,7 @@ export const fr = {
     experienceLabel: "Expérience",
     jobs: [
       {
-        role: "Senior Software Engineer",
+        role: "Staff Software Engineer",
         org: "Une scale-up parisienne",
         years: "2021 — aujourd’hui",
         place: "En full remote depuis Gap",
