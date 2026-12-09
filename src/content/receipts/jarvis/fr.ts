@@ -6,19 +6,19 @@ import type { facts } from "./facts";
 
 export const fr: Partial<Record<keyof typeof facts, ProofText>> = {
   "jarvis-commits": {
-    claim: "801 commits sur Jarvis entre le 15 septembre et le 29 octobre 2026 : six semaines, un ingénieur et ses agents.",
+    claim: "1 006 commits sur Jarvis entre le 17 novembre et le 9 décembre 2026 : trois semaines, un ingénieur et ses agents. Le 17 novembre, Jarvis a eu son propre dépôt ; avant, 801 commits du 15 septembre au 29 octobre.",
     chip: "git log",
     source: "Historique git du dépôt Jarvis",
-    method: "Commits comptés du 15 septembre au 29 octobre 2026",
+    method: "Commits comptés dans le dépôt Jarvis le 9 décembre 2026 : git log | wc -l",
   },
   "jarvis-mods": {
-    claim: "15 mods construits sur l’API de plugins de Claude Code : panneaux, hooks, garde-fous, un gardien de quota, des agents qui se parlent.",
+    claim: "23 mods construits sur l’API de plugins de Claude Code : panneaux, hooks, garde-fous, un gardien de quota, des agents qui se parlent.",
     chip: "manifeste",
     source: "Manifeste de la marketplace de plugins du dépôt Jarvis",
     ref: "claude/mods/.claude-plugin/marketplace.json",
   },
   "jarvis-clis": {
-    claim: "Environ 37 outils en ligne de commande conçus pour les agents : une porte par besoin, une sortie courte, les mêmes codes de sortie partout.",
+    claim: "56 outils en ligne de commande conçus pour les agents : une porte par besoin, une sortie courte, les mêmes codes de sortie partout.",
     chip: "tools/",
     source: "Dossier tools/ du dépôt Jarvis, un README par outil",
   },
@@ -41,7 +41,7 @@ export const fr: Partial<Record<keyof typeof facts, ProofText>> = {
     source: "README des outils de sortie compacte Gradle et Vitest",
   },
   "ktlo-checks": {
-    claim: "2 686 vérifications de maintenance sur 15 tâches récurrentes en une semaine (21–28 octobre 2026) ; 2 143 closes « ok » par un simple script. Un agent ne se réveille que sur un fait nouveau.",
+    claim: "15 102 vérifications de maintenance sur 26 tâches récurrentes, du 21 octobre au 9 décembre 2026 ; 11 269 closes « ok » par un simple script. Un agent ne se réveille que sur un fait nouveau.",
     chip: "journal des runs",
     source: "Journal d’exécution de l’outil de maintenance (runs.jsonl)",
     ref: "premier commit jarvis 8b37cbb (21 oct.)",
@@ -113,6 +113,13 @@ export const fr: Partial<Record<keyof typeof facts, ProofText>> = {
     chip: "démo",
     source: "Notes de build et jeu de données de la démo (demo/serve.mjs, demo/data.mjs)",
     access: "Démo publique",
+  },
+  "jarvis-app": {
+    claim: "Le 23 novembre 2026, Jarvis devient une app Mac : ses propres terminaux, la barre des agents, la revue d’un commit dans l’onglet de l’agent qui l’a écrit, les sites ouverts dans l’app. 99 fonctionnalités livrées sur l’app en 17 jours.",
+    chip: "git log",
+    source: "Historique git du dépôt Jarvis",
+    method: "Commits feat(app) comptés du 23 novembre au 9 décembre 2026",
+    ref: "premier commit jarvis dad3461 (23 nov.)",
   },
   "popper-killed": {
     claim: "Popper, un mod où un modèle relecteur jugeait chaque étape du travail d’un agent dans un panneau latéral, a été construit en 5 commits le 9 octobre 2026 à partir de 9 h 53 et supprimé le 10 octobre à 10 h 33 : environ 25 heures. Mes raisons, tapées ce matin-là : les étapes s’effondraient dès qu’il fallait les ajuster ; refuser des commits cassait le relecteur, celui qui apportait de la valeur ; le panneau était surtout du bruit, « une fenêtre de plus dans laquelle du texte est vomi par un LLM » ; et il brûlait mon quota.",

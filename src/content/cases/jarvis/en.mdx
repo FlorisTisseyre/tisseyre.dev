@@ -1,7 +1,7 @@
 export const metadata = {
   title: "Jarvis: an IDE above my coding agents",
   summary:
-    "Many Claude Code agents in parallel, one engineer. The bottleneck stopped being code and became me: who is waiting, what is proven, what is left. Jarvis is the layer I built above them in six weeks.",
+    "Many Claude Code agents in parallel, one engineer. The bottleneck stopped being code and became me: who is waiting, what is proven, what is left. Jarvis is the layer I have built above them since September 2026.",
   date: "2026-10-29",
   kicker: "Case study · Agent tooling",
   length: "7 min",
@@ -9,7 +9,7 @@ export const metadata = {
   clearance: ["employer-contract"],
 };
 
-<Lead>Jarvis is a daemon, a visual brain, 15 mods on Claude Code's plugin API and about 37 command-line tools, built in <Receipt id="jarvis-commits">801 commits over six weeks</Receipt>. It has one job: cut the mental load of running many agents at once, so I go faster without burning out.</Lead>
+<Lead>Jarvis is a daemon, a visual brain, 23 mods on Claude Code's plugin API and 56 command-line tools. It grows fast: <Receipt id="jarvis-commits">1,006 commits over the last three weeks</Receipt>. It has one job: cut the mental load of running many agents at once, so I go faster without burning out.</Lead>
 
 ## The need
 
@@ -48,8 +48,8 @@ The survey ended on a gap, not a feature list. <Receipt id="jarvis-gap">No produ
 | **jarvisd**, the daemon | Holds the state and routes every action through one door: a typed command with one owner. Every dispatch can be rewritten, then guarded. <Receipt id="jarvis-daemon" /> |
 | **The brain** | One live graph of spaces, subjects, agents and services; the selected agent's turn on the right. <Receipt id="jarvis-brain" /> |
 | **The bridge** | A mod in each interactive session that streams the turn to the daemon, with no process launched. A question shows in the terminal and in the browser; the first answer wins. <Receipt id="jarvis-bridge" /> |
-| **15 mods** | Guards and habits inside every session: no `git push` by an agent, a quota guard, agents in the same repo that talk and never commit each other's files. <Receipt id="jarvis-mods" /> |
-| **~37 CLIs** | One door per need, short output written for an agent, the same exit codes everywhere. <Receipt id="jarvis-clis" /> |
+| **23 mods** | Guards and habits inside every session: no `git push` by an agent, a quota guard, agents in the same repo that talk and never commit each other's files. <Receipt id="jarvis-mods" /> |
+| **56 CLIs** | One door per need, short output written for an agent, the same exit codes everywhere. <Receipt id="jarvis-clis" /> |
 | **Boards** | Local web pages over CLI data, linked to an agent session in both directions. <Receipt id="jarvis-board" /> |
 
 Two design rules carry most of the weight.
@@ -69,15 +69,16 @@ Two design rules carry most of the weight.
 Jarvis also holds the work I no longer want to hold in my head:
 
 - **Agents prove their commits** to an independent judge before I read them. [Proof review](/work/proof-review) is the full case.
-- **Recurring upkeep runs without me.** A plain script checks; an agent wakes only when a fact is new. Over one week, <Receipt id="ktlo-checks">2,143 of 2,686 checks closed with no model call</Receipt>. The principle is in [Deterministic first](/writing/deterministic-first).
+- **Recurring upkeep runs without me.** A plain script checks; an agent wakes only when a fact is new. Over seven weeks, <Receipt id="ktlo-checks">11,269 of 15,102 checks closed with no model call</Receipt>. The principle is in [Deterministic first](/writing/deterministic-first).
 - **Each subject keeps a short state file**, <Receipt id="jarvis-state-file">rewritten at every closed step</Receipt>. A new session opens from that file alone. Once an agent is on track, I close the subject, in my head and on screen.
 
 ## The result
 
 - **Built along the need.** The design document is dated 22 October; <Receipt id="jarvis-daemon">the daemon kernel landed four days later</Receipt>, with the brain on top of it the same day.
 - **Measured, then fixed.** Agents felt slow in the brain. The obvious suspect was the interface. Measurement said otherwise: my own background tooling was launching 15,000 to 18,000 processes an hour and saturating the laptop's security agent queue. Ranked by launches per hour and fixed top-down, <Receipt id="exec-storm">a process launch went back from 255 ms to 2 ms</Receipt>. The brain's latency went <Receipt id="ui-latency">from 3–5 s to 17 ms</Receipt>.
-- **Cheap where it can be.** Most recurring checks never call a model. When one does, the cost is counted: <Receipt id="revue-cost">$0.22 per judgment on average</Receipt>.
+- **Cheap where it can be.** Most recurring checks never call a model. When one does, the cost is counted: <Receipt id="revue-cost">$0.14 per judgment on average</Receipt>.
 - **Plan B kept, not shipped.** I built a headless engine on the Agent SDK and measured it. <Receipt id="jarvis-sdk-plan-b">It stays on a branch</Receipt>: the bridge inside the real interactive session keeps every mod and the terminal alive at the same time.
+- **Now an app.** Since 23 November, <Receipt id="jarvis-app">Jarvis is also a Mac app</Receipt>: its own terminals, the agents bar, a commit's review in the tab of the agent that wrote it. The agents no longer need another terminal.
 
 What I have not measured yet is the effect on me: time saved, decisions per day, agents I can follow at once. Until that measurement exists, this page claims tooling, not productivity.
 

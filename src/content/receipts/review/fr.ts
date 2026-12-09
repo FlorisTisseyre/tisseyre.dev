@@ -6,10 +6,10 @@ import type { facts } from "./facts";
 
 export const fr: Partial<Record<keyof typeof facts, ProofText>> = {
   "revue-judged": {
-    claim: "210 commits d’agent jugés par un modèle indépendant avant que je les lise, sur 19 dépôts, du 6 au 28 octobre 2026. 19 autres ont été enregistrés sans jamais recevoir de verdict du modèle.",
+    claim: "565 commits d’agent jugés par un modèle indépendant avant que je les lise, sur 35 dépôts, du 6 octobre au 9 décembre 2026. 21 autres ont été enregistrés sans verdict du modèle.",
     chip: "logs du juge",
     source: "Un fichier de verdict par commit jugé",
-    method: "Recompté depuis les enregistrements bruts le 29 octobre 2026 : 229 enregistrés ; 210 avec un verdict du modèle (106 survol, 81 rien à voir, 15 revue par un collègue, 8 lecture attentive) ; 17 passés par défaut en survol quand le juge n’a pas répondu, 2 montées de version de dépendances validées sans modèle. Dépôts comptés par nom, le dépôt Jarvis une seule fois malgré son renommage",
+    method: "Recompté depuis les fichiers de verdict le 9 décembre 2026 : 586 enregistrés, dont 565 portent un coût de modèle. Dépôts comptés par nom de dossier",
     ref: "premier commit jarvis be7c793 (5 oct.)",
   },
   "revue-calibration": {
@@ -20,10 +20,16 @@ export const fr: Partial<Record<keyof typeof facts, ProofText>> = {
     ref: "jarvis 23bc282",
   },
   "revue-cost": {
-    claim: "Juger coûte 45,97 $ pour 210 jugements : 0,22 $ en moyenne, 0,75 $ au p90.",
+    claim: "Juger coûte 80,40 $ pour 565 jugements : 0,14 $ en moyenne, 0,20 $ au p90. Sur les 210 premiers, la moyenne était de 0,22 $.",
     chip: "journal des coûts",
     source: "Coût suivi par jugement par l’outil de revue",
     method: "Somme, moyenne et p90 au rang le plus proche du coût enregistré dans chaque fichier de verdict",
+  },
+  "revue-tasks": {
+    claim: "Depuis le 19 novembre 2026, une tâche d’agent porte un plan de preuves par étape : local avant le commit, alpha après le push, prod en production. Elle finit tenue, non tenue ou non prouvée. 666 tâches enregistrées au 9 décembre.",
+    chip: "README",
+    source: "README de l’outil de revue, § Tâches prouvées, et registre des tâches",
+    ref: "jarvis 01b8ab5 (19 nov.) ; tools/review-cli/README.md",
   },
   "proof-case": {
     claim: "Une fonctionnalité sur deux dépôts : j’ai pris 6 décisions et lu 2 commits ; l’agent a modifié 27 fichiers ; le juge a exigé 81 preuves, en trois tours de demandes au plus par commit.",

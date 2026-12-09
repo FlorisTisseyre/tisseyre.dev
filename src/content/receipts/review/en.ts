@@ -6,10 +6,10 @@ import type { facts } from "./facts";
 
 export const en: Partial<Record<keyof typeof facts, ProofText>> = {
   "revue-judged": {
-    claim: "210 agent commits judged by an independent model before I read them, across 19 repositories, 6–28 Oct 2026. 19 more were recorded but never got a model verdict.",
+    claim: "565 agent commits judged by an independent model before I read them, across 35 repositories, from 6 Oct to 9 Dec 2026. 21 more were recorded without a model verdict.",
     chip: "judge logs",
     source: "One verdict file per judged commit",
-    method: "Recounted from the raw records on 29 Oct 2026: 229 recorded; 210 with a model verdict (106 skim, 81 nothing to see, 15 colleague review, 8 closer reading); 17 defaulted to skim when the judge did not answer, 2 dependency bumps cleared without a model. Repositories counted by name, the Jarvis repository once though it was renamed",
+    method: "Recounted from the verdict files on 9 Dec 2026: 586 recorded, 565 of them with a model cost. Repositories counted by folder name",
     ref: "first commit jarvis be7c793 (5 Oct)",
   },
   "revue-calibration": {
@@ -20,10 +20,16 @@ export const en: Partial<Record<keyof typeof facts, ProofText>> = {
     ref: "jarvis 23bc282",
   },
   "revue-cost": {
-    claim: "Judging costs $45.97 for 210 judgments: $0.22 on average, $0.75 at p90.",
+    claim: "Judging costs $80.40 for 565 judgments: $0.14 on average, $0.20 at p90. Over the first 210, the average was $0.22.",
     chip: "cost log",
     source: "Cost tracked per judgment by the review tool",
     method: "Sum, mean and nearest-rank p90 of the cost recorded in each verdict file",
+  },
+  "revue-tasks": {
+    claim: "Since 19 Nov 2026, an agent task carries a proof plan per stage: local before the commit, alpha after the push, prod in production. It ends held, not held, or unproven. 666 tasks recorded as of 9 Dec.",
+    chip: "README",
+    source: "Review tool README, § Proven tasks, and the task registry",
+    ref: "jarvis 01b8ab5 (19 Nov); tools/review-cli/README.md",
   },
   "proof-case": {
     claim: "One feature across two repositories: I made 6 decisions and read 2 commits; the agent changed 27 files; the judge demanded 81 proofs, over at most three rounds of requests per commit.",

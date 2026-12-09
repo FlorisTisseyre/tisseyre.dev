@@ -40,8 +40,8 @@ type OgInput = {
 
 // The default receipt, minus what this build holds back (src/lib/clearance.ts). Words: og.* in src/i18n.
 const measured = [
-  { id: "commits", value: "801", proof: "jarvis-commits" },
-  { id: "judged", value: "210", proof: "revue-judged" },
+  { id: "commits", value: "1 006", proof: "jarvis-commits" },
+  { id: "judged", value: "565", proof: "revue-judged" },
   { id: "proofs", value: "81", proof: "proof-case" },
   { id: "read", value: "2", proof: "proof-case" },
 ] as const;

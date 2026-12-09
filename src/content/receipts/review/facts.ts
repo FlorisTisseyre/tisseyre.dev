@@ -4,9 +4,10 @@
 import type { ProofFacts } from "@/lib/proof-format";
 
 export const facts = {
-  "revue-judged": { checked: "2026-10-29", strength: "measured", access: "private-repo" },
+  "revue-judged": { checked: "2026-12-09", strength: "measured", access: "private-repo" },
   "revue-calibration": { checked: "2026-10-25", strength: "measured", access: "private-repo" },
-  "revue-cost": { checked: "2026-10-29", strength: "measured", access: "private-repo" },
+  "revue-cost": { checked: "2026-12-09", strength: "measured", access: "private-repo" },
+  "revue-tasks": { checked: "2026-12-09", strength: "artifact", access: "private-repo" },
   "proof-case": { checked: "2026-10-26", strength: "artifact" },
   "proof-leak": { checked: "2026-10-26", strength: "artifact" },
   "revue-design": { checked: "2026-10-29", strength: "artifact", access: "private-repo" },

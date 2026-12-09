@@ -1,7 +1,7 @@
 export const metadata = {
   title: "Jarvis : un IDE au-dessus de mes agents de code",
   summary:
-    "Des agents Claude Code en parallèle, un seul ingénieur. Le goulot n’était plus le code, c’était moi : qui attend, ce qui est prouvé, ce qui reste. Jarvis est la couche que j’ai construite au-dessus d’eux en six semaines.",
+    "Des agents Claude Code en parallèle, un seul ingénieur. Le goulot n’était plus le code, c’était moi : qui attend, ce qui est prouvé, ce qui reste. Jarvis est la couche que j’ai construite au-dessus d’eux depuis septembre 2026.",
   date: "2026-10-29",
   kicker: "Étude de cas · Outillage d’agents",
   length: "7 min",
@@ -9,7 +9,7 @@ export const metadata = {
   clearance: ["employer-contract"],
 };
 
-<Lead>Jarvis, c’est un démon, un cerveau visuel, 15 mods sur l’API de plugins de Claude Code et environ 37 outils en ligne de commande, construits en <Receipt id="jarvis-commits">801 commits en six semaines</Receipt>. Il a un seul but : limiter la charge mentale de tous ces agents qui tournent en même temps, pour accélérer sans y laisser ma santé mentale.</Lead>
+<Lead>Jarvis, c’est un démon, un cerveau visuel, 23 mods sur l’API de plugins de Claude Code et 56 outils en ligne de commande. Il grandit vite : <Receipt id="jarvis-commits">1 006 commits sur les trois dernières semaines</Receipt>. Il a un seul but : limiter la charge mentale de tous ces agents qui tournent en même temps, pour accélérer sans y laisser ma santé mentale.</Lead>
 
 ## Le besoin
 
@@ -48,8 +48,8 @@ Le panorama s’est terminé sur un trou, pas sur une liste de fonctionnalités.
 | **jarvisd**, le démon | Tient l’état et fait passer chaque action par une seule porte : une commande typée, avec un seul propriétaire. Tout envoi peut être réécrit, puis contrôlé. <Receipt id="jarvis-daemon" /> |
 | **Le cerveau** | Un seul graphe vivant des espaces, sujets, agents et services ; à droite, le tour de l’agent sélectionné. <Receipt id="jarvis-brain" /> |
 | **Le pont** | Un mod dans chaque session interactive, qui transmet le tour au démon sans lancer de processus. Une question s’affiche dans le terminal et dans le navigateur ; la première réponse l’emporte. <Receipt id="jarvis-bridge" /> |
-| **15 mods** | Des garde-fous et des habitudes dans chaque session : pas de `git push` par un agent, une garde de quota, des agents du même dépôt qui se parlent et ne commitent jamais les fichiers des autres. <Receipt id="jarvis-mods" /> |
-| **~37 CLI** | Une porte par besoin, une sortie courte écrite pour un agent, les mêmes codes de sortie partout. <Receipt id="jarvis-clis" /> |
+| **23 mods** | Des garde-fous et des habitudes dans chaque session : pas de `git push` par un agent, une garde de quota, des agents du même dépôt qui se parlent et ne commitent jamais les fichiers des autres. <Receipt id="jarvis-mods" /> |
+| **56 CLI** | Une porte par besoin, une sortie courte écrite pour un agent, les mêmes codes de sortie partout. <Receipt id="jarvis-clis" /> |
 | **Les boards** | Des pages web locales au-dessus des données des CLI, reliées à une session d’agent dans les deux sens. <Receipt id="jarvis-board" /> |
 
 Deux règles de conception portent l’essentiel.
@@ -69,15 +69,16 @@ Deux règles de conception portent l’essentiel.
 Jarvis tient aussi le travail que je ne veux plus garder en tête :
 
 - **Les agents prouvent leurs commits** à un juge indépendant avant que je les lise. [La revue par preuves](/work/proof-review) est le cas complet.
-- **La maintenance récurrente tourne sans moi.** Un simple script vérifie ; un agent ne se réveille que sur un fait nouveau. Sur une semaine, <Receipt id="ktlo-checks">2 143 vérifications sur 2 686 se sont closes sans aucun appel de modèle</Receipt>. Le principe est dans [Le déterministe d’abord](/writing/deterministic-first).
+- **La maintenance récurrente tourne sans moi.** Un simple script vérifie ; un agent ne se réveille que sur un fait nouveau. En sept semaines, <Receipt id="ktlo-checks">11 269 vérifications sur 15 102 se sont closes sans aucun appel de modèle</Receipt>. Le principe est dans [Le déterministe d’abord](/writing/deterministic-first).
 - **Chaque sujet garde un court fichier d’état**, <Receipt id="jarvis-state-file">réécrit à chaque étape close</Receipt>. Une nouvelle session s’ouvre à partir de ce seul fichier. Dès qu’un agent est en bonne voie, je ferme le sujet, dans ma tête et à l’écran.
 
 ## Le résultat
 
 - **Construit au fil du besoin.** Le document de conception date du 22 octobre ; <Receipt id="jarvis-daemon">le noyau du démon est arrivé quatre jours plus tard</Receipt>, et le cerveau par-dessus le jour même.
 - **Mesurer, puis corriger.** Les agents semblaient lents dans le cerveau. Le suspect évident était l’interface. La mesure a dit autre chose : mes propres outils en arrière-plan lançaient 15 000 à 18 000 processus par heure et saturaient la file de l’agent de sécurité du portable. Classés par lancements à l’heure et corrigés du haut vers le bas, <Receipt id="exec-storm">un lancement de processus est repassé de 255 ms à 2 ms</Receipt>. La latence du cerveau est passée <Receipt id="ui-latency">de 3–5 s à 17 ms</Receipt>.
-- **Économe là où c’est possible.** La plupart des vérifications récurrentes n’appellent jamais de modèle. Quand l’une le fait, le coût est compté : <Receipt id="revue-cost">0,22 $ par jugement en moyenne</Receipt>.
+- **Économe là où c’est possible.** La plupart des vérifications récurrentes n’appellent jamais de modèle. Quand l’une le fait, le coût est compté : <Receipt id="revue-cost">0,14 $ par jugement en moyenne</Receipt>.
 - **Un plan B gardé, pas livré.** J’ai construit un moteur sans interface sur l’Agent SDK, et je l’ai mesuré. <Receipt id="jarvis-sdk-plan-b">Il reste sur une branche</Receipt> : le pont, dans la vraie session interactive, garde en même temps tous les mods et le terminal vivants.
+- **Devenu une app.** Depuis le 23 novembre, <Receipt id="jarvis-app">Jarvis est aussi une app Mac</Receipt> : ses propres terminaux, la barre des agents, la revue d’un commit dans l’onglet de l’agent qui l’a écrit. Les agents n’ont plus besoin d’un autre terminal.
 
 Ce que je n’ai pas encore mesuré, c’est l’effet sur moi : le temps gagné, les décisions par jour, le nombre d’agents que je peux suivre à la fois. Tant que cette mesure n’existe pas, cette page revendique un outillage, pas une productivité.
 

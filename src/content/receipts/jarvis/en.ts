@@ -6,19 +6,19 @@ import type { facts } from "./facts";
 
 export const en: Partial<Record<keyof typeof facts, ProofText>> = {
   "jarvis-commits": {
-    claim: "801 commits on Jarvis between 15 Sep and 29 Oct 2026: six weeks, one engineer and his agents.",
+    claim: "1,006 commits on Jarvis between 17 Nov and 9 Dec 2026: three weeks, one engineer and his agents. On 17 Nov, Jarvis got its own repository; before that, 801 commits from 15 Sep to 29 Oct.",
     chip: "git log",
     source: "Git history of the Jarvis repository",
-    method: "Commits counted from 15 Sep to 29 Oct 2026",
+    method: "Commits counted in the Jarvis repository on 9 Dec 2026: git log | wc -l",
   },
   "jarvis-mods": {
-    claim: "15 mods built on Claude Code's plugin API: panes, hooks, guardrails, a quota guard, agents that talk to each other.",
+    claim: "23 mods built on Claude Code's plugin API: panes, hooks, guardrails, a quota guard, agents that talk to each other.",
     chip: "manifest",
     source: "Plugin marketplace manifest of the Jarvis repository",
     ref: "claude/mods/.claude-plugin/marketplace.json",
   },
   "jarvis-clis": {
-    claim: "About 37 command-line tools designed for agents: one door per need, short output, the same exit codes everywhere.",
+    claim: "56 command-line tools designed for agents: one door per need, short output, the same exit codes everywhere.",
     chip: "tools/",
     source: "tools/ directory of the Jarvis repository, one README per tool",
   },
@@ -41,7 +41,7 @@ export const en: Partial<Record<keyof typeof facts, ProofText>> = {
     source: "READMEs of the Gradle and Vitest compact-output tools",
   },
   "ktlo-checks": {
-    claim: "2,686 maintenance checks over 15 recurring tasks in one week (21–28 Oct 2026); 2,143 closed “ok” by a plain script. An agent wakes up only on a new fact.",
+    claim: "15,102 maintenance checks over 26 recurring tasks, from 21 Oct to 9 Dec 2026; 11,269 closed “ok” by a plain script. An agent wakes up only on a new fact.",
     chip: "run log",
     source: "Run log of the maintenance tool (runs.jsonl)",
     ref: "first commit jarvis 8b37cbb (21 Oct)",
@@ -113,6 +113,13 @@ export const en: Partial<Record<keyof typeof facts, ProofText>> = {
     chip: "demo",
     source: "Demo build notes and dataset (demo/serve.mjs, demo/data.mjs)",
     access: "Public demo",
+  },
+  "jarvis-app": {
+    claim: "On 23 Nov 2026, Jarvis became a Mac app: its own terminals, the agents bar, a commit's review in the tab of the agent that wrote it, websites opened inside the app. 99 features shipped on the app in 17 days.",
+    chip: "git log",
+    source: "Git history of the Jarvis repository",
+    method: "feat(app) commits counted from 23 Nov to 9 Dec 2026",
+    ref: "first commit jarvis dad3461 (23 Nov)",
   },
   "popper-killed": {
     claim: "Popper, a mod where a reviewer model judged each step of an agent's work in a side panel, was built in 5 commits on 9 Oct 2026 from 09:53 and deleted on 10 Oct at 10:33: about 25 hours. My reasons, typed that morning: steps collapsed as soon as they needed adjusting; refusing commits broke the reviewer that did add value; the panel was mostly noise, “one more window where an LLM spills text”; and it burned my quota.",
