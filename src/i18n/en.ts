@@ -253,7 +253,7 @@ export const en = {
         scaleup: {
           years: "2021 — now",
           role: "Staff Software Engineer",
-          org: "A Paris scale-up · fully remote from the Alps",
+          org: "sunday, restaurant payments · fully remote from the Alps",
           line: "Designed the initial platform (domain-driven services, CQRS, event-driven), led the internal tooling team, and pioneered AI-augmented engineering: IDE agents, CI agents for review and security, in-house MCP servers.",
         },
         octo: {
@@ -406,12 +406,12 @@ export const en = {
     jobs: [
       {
         role: "Staff Software Engineer",
-        org: "A Paris scale-up",
+        org: "sunday · payments, FinTech",
         years: "2021 — present",
         place: "Fully remote from Gap",
         intro: "Build robust, scalable systems at high velocity.",
         bullets: [
-          "Designed and built the initial platform: domain-driven microservices, CQRS, Kafka and Pub/Sub; in production in 6 weeks across all the restaurants of a group.",
+          "Designed and built the initial platform: domain-driven microservices, CQRS, Kafka and Pub/Sub; in production in 6 weeks across all Big Mamma restaurants.",
           {
             text: "POS integrations:",
             sub: [

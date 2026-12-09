@@ -57,7 +57,7 @@ And the domain expert comes into the loop. The teacher reviewed 40 generated exe
 
 ## Reconciliation: replaying a whole day
 
-In the spring, at a Paris scale-up, I worked on a reconciliation engine: it matches, line by line, the operations of two systems that describe the same reality. The cases worth digging into came from three sources: human reports, the daily replay sorted by worst score, and an analysis written by an agent for each scope of the day <Receipt id="recon-replay" />.
+In the spring, at sunday, I worked on a reconciliation engine: it matches, line by line, the operations of two systems that describe the same reality. The cases worth digging into came from three sources: human reports, the daily replay sorted by worst score, and an analysis written by an agent for each scope of the day <Receipt id="recon-replay" />.
 
 Two case sets: twelve frozen real days, and a non-regression set of 21 operations, each with its expected result and the reason why. A script pulled an operation out of a day and added it to the set <Receipt id="recon-cases" />. On every change, we replayed everything; a single line that differed from what was expected, and the replay failed.
 

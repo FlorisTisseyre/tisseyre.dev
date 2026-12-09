@@ -1,13 +1,13 @@
 {"id":"articles/combine-the-best","fr":"f90a14cf92ee"}
 {"id":"articles/deterministic-first","fr":"c6f96500c611"}
 {"id":"articles/discovery-to-reflex","fr":"24c23f820980"}
-{"id":"articles/engineer-not-coder","fr":"016f55e3e04f"}
+{"id":"articles/engineer-not-coder","fr":"961aa3bb43ad"}
 {"id":"articles/idea-triangle","fr":"253265f8e3ce"}
 {"id":"articles/learning-is-the-cost","fr":"4ab5cb711771"}
 {"id":"articles/prove-it","fr":"ae14f1967ae8"}
 {"id":"articles/show-dont-write","fr":"7b78c1fdbd04"}
 {"id":"articles/software-that-bends","fr":"ce041cabd229"}
-{"id":"articles/supervised-improvement","fr":"e0cf9775fbd9"}
+{"id":"articles/supervised-improvement","fr":"f0ddcbdbf575"}
 {"id":"articles/temporary-interfaces","fr":"ae10402d40ed"}
 {"id":"articles/why-receipts","fr":"1dc85feebc31"}
 {"id":"book/book","fr":"82f4647372c6","at":"1b1de4cbef9512eaff7ea03f5f3662d784e40252"}
@@ -268,7 +268,7 @@
 {"id":"ui:cv.download","fr":"19fddfbf35da"}
 {"id":"ui:cv.education","fr":"dea758074c1a"}
 {"id":"ui:cv.experienceLabel","fr":"bf1761e70643"}
-{"id":"ui:cv.jobs.0.bullets.0","fr":"214052701aba"}
+{"id":"ui:cv.jobs.0.bullets.0","fr":"e8dfe7a82f9f"}
 {"id":"ui:cv.jobs.0.bullets.1.sub.0","fr":"b94c877c677a"}
 {"id":"ui:cv.jobs.0.bullets.1.sub.1","fr":"c136e420ae9b"}
 {"id":"ui:cv.jobs.0.bullets.1.sub.2","fr":"a00c468e593d"}
@@ -285,7 +285,7 @@
 {"id":"ui:cv.jobs.0.bullets.5.sub.3","fr":"858a43174f9f"}
 {"id":"ui:cv.jobs.0.bullets.5.text","fr":"c21bd42ceb12"}
 {"id":"ui:cv.jobs.0.intro","fr":"7c9089864713"}
-{"id":"ui:cv.jobs.0.org","fr":"c75cdd00c30a"}
+{"id":"ui:cv.jobs.0.org","fr":"0f7e2d329183"}
 {"id":"ui:cv.jobs.0.place","fr":"5519cf05390e"}
 {"id":"ui:cv.jobs.0.role","fr":"cb5269c6e353","at":"2544398c22c919d6cebc948a6e9b08ec96caaa61"}
 {"id":"ui:cv.jobs.0.years","fr":"d39dd648b1a5"}
@@ -484,7 +484,7 @@
 {"id":"ui:home.career.roles.octo.role","fr":"aa1509cbaddd"}
 {"id":"ui:home.career.roles.octo.years","fr":"4b51e19a9c92"}
 {"id":"ui:home.career.roles.scaleup.line","fr":"2ffb0fd864d1"}
-{"id":"ui:home.career.roles.scaleup.org","fr":"08991b3f48f6"}
+{"id":"ui:home.career.roles.scaleup.org","fr":"0e7f5b6fdc3e"}
 {"id":"ui:home.career.roles.scaleup.role","fr":"cb5269c6e353","at":"2544398c22c919d6cebc948a6e9b08ec96caaa61"}
 {"id":"ui:home.career.roles.scaleup.years","fr":"d39dd648b1a5"}
 {"id":"ui:home.career.roles.steria.line","fr":"ab577f51f8e9"}

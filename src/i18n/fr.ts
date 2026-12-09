@@ -251,7 +251,7 @@ export const fr = {
         scaleup: {
           years: "2021 — aujourd’hui",
           role: "Staff Software Engineer",
-          org: "Une scale-up parisienne · en full remote depuis les Alpes",
+          org: "sunday, paiement au restaurant · en full remote depuis les Alpes",
           line: "Conception de la plateforme initiale (services orientés domaine, CQRS, événementiel), direction de l’équipe d’outillage interne, et pionnier de l’ingénierie augmentée par l’IA : agents dans l’IDE, agents de CI pour la revue et la sécurité, serveurs MCP maison.",
         },
         octo: {
@@ -404,12 +404,12 @@ export const fr = {
     jobs: [
       {
         role: "Staff Software Engineer",
-        org: "Une scale-up parisienne",
+        org: "sunday · paiement, FinTech",
         years: "2021 — aujourd’hui",
         place: "En full remote depuis Gap",
         intro: "Construire des systèmes robustes, qui tiennent la charge, à grande vitesse.",
         bullets: [
-          "Conception et construction de la plateforme initiale : micro-services orientés domaine, CQRS, Kafka et Pub/Sub ; en production en 6 semaines dans tous les restaurants d’un groupe.",
+          "Conception et construction de la plateforme initiale : micro-services orientés domaine, CQRS, Kafka et Pub/Sub ; en production en 6 semaines dans tous les restaurants Big Mamma.",
           {
             text: "Intégrations de caisses (POS) :",
             sub: [
