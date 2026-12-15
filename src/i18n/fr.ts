@@ -196,7 +196,7 @@ export const fr = {
         calibration: { figure: "0 → 9", unit: "", text: "accords avec mes verdicts sur 15 revues rejouées, après recalibrage du juge" },
         cost: { figure: "0,14 $", unit: "", text: "coût moyen d’un jugement, sur 565" },
         launch: { figure: "2", unit: "ms", text: "par lancement de processus, contre 255 ms avant que je trouve ma propre tempête de lancements" },
-        tokens: { figure: "−97", unit: "%", text: "de tokens dans un log de build, avec un adaptateur de sortie écrit pour les agents" },
+        recon: { figure: "12", unit: "", text: "journées de production figées, où chaque version d’un moteur de réconciliation est rejouée et notée" },
         checks: { figure: "11 269", unit: "", text: "des 15 102 vérifications de maintenance closes par un simple script, sans réveiller d’agent" },
       },
       more: "Comment fonctionne le juge, et ce qu’il a attrapé →",
@@ -252,7 +252,7 @@ export const fr = {
           years: "2021 — aujourd’hui",
           role: "Staff Software Engineer",
           org: "sunday, paiement au restaurant · en full remote depuis les Alpes",
-          line: "Conception de la plateforme initiale (services orientés domaine, CQRS, événementiel), direction de l’équipe d’outillage interne, et pionnier de l’ingénierie augmentée par l’IA : agents dans l’IDE, agents de CI pour la revue et la sécurité, serveurs MCP maison.",
+          line: "Conception de la plateforme initiale (services orientés domaine, CQRS, événementiel), direction de l’équipe d’outillage interne, moteur de réconciliation noté à chaque version sur des journées de production figées, et pionnier de l’ingénierie augmentée par l’IA : agents dans l’IDE, agents de CI pour la revue et la sécurité, serveurs MCP maison.",
         },
         octo: {
           years: "2018 — 2021",
@@ -390,7 +390,7 @@ export const fr = {
     tags: {
       practices: ["eXtreme Programming", "Domain-Driven Design", "CQRS et événementiel", "TDD, Clean Code"],
       stack: ["Kotlin", "Java", "Spring", "TypeScript", "React", "Python", "PostgreSQL", "PHP", "C#", "C++", "Fortran", "Ada"],
-      ai: ["Claude Code : plugins, hooks, skills, Agent SDK", "Serveurs MCP, outils conçus pour les agents", "Évals par modèle juge, calibrées sur des revues humaines", "Flottes d’agents en parallèle : garde-fous, quotas, coût en tokens"],
+      ai: ["Claude Code : plugins, hooks, skills, Agent SDK", "Serveurs MCP, outils conçus pour les agents", "Évals : rejeux figés de la production, non-régression, juge LLM calibré", "Flottes d’agents en parallèle : garde-fous, quotas, coût en tokens"],
     },
     leadership: "Motivation et engagement des équipes ; sens, amélioration continue, innovation de rupture.",
     languages: "Français, langue maternelle · Anglais, courant (au quotidien, en équipes internationales à distance)",
@@ -418,7 +418,7 @@ export const fr = {
               "une intégration POS complexe (Espagne).",
             ],
           },
-          "Plateforme financière : fiabilité et réconciliation des flux de paiement ; une codebase refaite par un agent IA continu.",
+          "Moteur de réconciliation piloté par l’évaluation : les agents en génèrent des variantes à volonté ; chacune est notée sur 12 journées figées de données de production et sur un jeu de non-régression qui grandit à chaque nouveau cas métier.",
           "Retrait et livraison : de 6 à 70 restaurants en 3 mois (2026).",
           {
             text: "Direction de l’outillage interne :",
@@ -445,7 +445,7 @@ export const fr = {
         years: "2023 — aujourd’hui",
         place: "tisseyre.dev",
         bullets: [
-          "Jarvis, une couche au-dessus de mes agents de code : app Mac, démon, 23 plugins Claude Code, 56 CLI frugales ; 1 006 commits en 3 semaines ; lancement de processus de 255 ms à 2 ms.",
+          "Jarvis, une couche au-dessus de mes agents de code : app Mac, démon, 23 plugins Claude Code, 56 CLI frugales ; 1 006 commits en 3 semaines ; chaque nuit, un agent change les règles d’après les frictions du jour, recomptées sept jours plus tard.",
           "Revue par preuves : un juge LLM indépendant évalue chaque commit d’agent. 565 commits sur 35 dépôts, 0,14 $ chacun ; recalibré sur mes propres revues.",
           "tanpi, un tuteur de maths qui se répare, utilisé dans une vraie classe : 10 957 exercices générés, adaptés aux centres d’intérêt de chaque élève ; le signalement d’un élève envoie l’exercice à un agent qui le corrige.",
           "Des apps scolaires pour mes deux ados : portails, devoirs et manuels au même endroit, pour que des agents adaptent les révisions ; ma fille a remodelé son app en lui parlant.",

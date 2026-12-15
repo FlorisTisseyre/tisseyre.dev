@@ -70,6 +70,7 @@ export const receiptGates = {
   "jarvis-sdk-plan-b": "employer-contract",
   "jarvis-app": "employer-contract",
   "jarvis-demo-data": "employer-contract",
+  "jarvis-dream": "employer-contract",
   "combine-gunpowder": "employer-contract",
   "combine-corrections": "employer-contract",
   "combine-pinned": "employer-contract",

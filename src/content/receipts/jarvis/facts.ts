@@ -23,6 +23,7 @@ export const facts = {
   "jarvis-sdk-plan-b": { checked: "2026-10-28", strength: "artifact", access: "private-repo" },
   "jarvis-demo-data": { checked: "2026-10-29", strength: "artifact", href: "/demos/jarvis" },
   "jarvis-app": { checked: "2026-12-09", strength: "measured", access: "private-repo" },
+  "jarvis-dream": { checked: "2026-12-15", strength: "measured", access: "private-repo" },
   "popper-killed": { checked: "2026-10-29", strength: "measured", access: "private-repo" },
   "prodfix-rollback": { checked: "2026-10-29", strength: "artifact", access: "private-repo" },
 } satisfies Record<string, ProofFacts>;

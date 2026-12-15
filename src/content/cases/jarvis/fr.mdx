@@ -70,6 +70,7 @@ Jarvis tient aussi le travail que je ne veux plus garder en tête :
 
 - **Les agents prouvent leurs commits** à un juge indépendant avant que je les lise. [La revue par preuves](/work/proof-review) est le cas complet.
 - **La maintenance récurrente tourne sans moi.** Un simple script vérifie ; un agent ne se réveille que sur un fait nouveau. En sept semaines, <Receipt id="ktlo-checks">11 269 vérifications sur 15 102 se sont closes sans aucun appel de modèle</Receipt>. Le principe est dans [Le déterministe d’abord](/writing/deterministic-first).
+- **Le système se règle la nuit.** Un agent relit les frictions des sessions du jour : mes corrections, les blocages, les erreurs répétées. Il propose au plus trois changements, chacun avec son compteur, recompté sept jours plus tard. <Receipt id="jarvis-dream">9 changements de règles sur 11 ont fait baisser leur friction</Receipt>.
 - **Chaque sujet garde un court fichier d’état**, <Receipt id="jarvis-state-file">réécrit à chaque étape close</Receipt>. Une nouvelle session s’ouvre à partir de ce seul fichier. Dès qu’un agent est en bonne voie, je ferme le sujet, dans ma tête et à l’écran.
 
 ## Le résultat

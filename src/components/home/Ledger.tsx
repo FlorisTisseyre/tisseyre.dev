@@ -17,7 +17,7 @@ const entries: Entry[] = [
   { id: "calibration", proof: "revue-calibration" },
   { id: "cost", proof: "revue-cost" },
   { id: "launch", proof: "exec-storm" },
-  { id: "tokens", proof: "tokens-gradle" },
+  { id: "recon", proof: "recon-cases" },
   { id: "checks", proof: "ktlo-checks" },
 ];
 

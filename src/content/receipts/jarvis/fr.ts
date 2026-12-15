@@ -121,6 +121,13 @@ export const fr: Partial<Record<keyof typeof facts, ProofText>> = {
     method: "Commits feat(app) comptés du 23 novembre au 9 décembre 2026",
     ref: "premier commit jarvis dad3461 (23 nov.)",
   },
+  "jarvis-dream": {
+    claim: "Depuis le 24 nov. 2026, chaque nuit, un agent relit les frictions des sessions du jour (mes corrections, les blocages de hooks, les erreurs répétées) et propose au plus 3 changements : une règle, ou un ticket quand il faut du code. Chacun note combien de fois sa friction est apparue. Sept jours plus tard, il recompte : moins qu’avant, le changement a tenu ; sinon il est retiré ou réécrit. Au 15 déc. : 35 changements, 22 rejugés ; 9 des 11 changements de règles ont fait baisser leur friction, contre 3 des 11 tickets, qui attendent encore leur code.",
+    chip: "registre",
+    source: "Dépôt Jarvis : la consigne de la tâche de nuit et le registre des changements, avec leur compte de départ et leur verdict à sept jours",
+    method: "Lignes du registre au 15 déc. 2026, comptées par verdict et par cible (règle ou ticket).",
+    ref: "jarvis f5492e1 (23 nov.)",
+  },
   "popper-killed": {
     claim: "Popper, un mod où un modèle relecteur jugeait chaque étape du travail d’un agent dans un panneau latéral, a été construit en 5 commits le 9 octobre 2026 à partir de 9 h 53 et supprimé le 10 octobre à 10 h 33 : environ 25 heures. Mes raisons, tapées ce matin-là : les étapes s’effondraient dès qu’il fallait les ajuster ; refuser des commits cassait le relecteur, celui qui apportait de la valeur ; le panneau était surtout du bruit, « une fenêtre de plus dans laquelle du texte est vomi par un LLM » ; et il brûlait mon quota.",
     chip: "git log",
