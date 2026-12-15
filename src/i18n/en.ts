@@ -198,7 +198,7 @@ export const en = {
         calibration: { figure: "0 → 9", unit: "", text: "agreement with my verdicts after recalibrating the judge on 15 replays" },
         cost: { figure: "$0.14", unit: "", text: "average cost of one judgment, over 565" },
         launch: { figure: "2", unit: "ms", text: "per process launch, down from 255 ms once I found my own launch storm" },
-        tokens: { figure: "−97", unit: "%", text: "tokens in a build log, with an output adapter written for agents" },
+        recon: { figure: "12", unit: "", text: "frozen production days on which every version of a reconciliation engine is replayed and scored" },
         checks: { figure: "11,269", unit: "", text: "of 15,102 maintenance checks closed by a plain script, no agent woken" },
       },
       more: "How the judge works, and what it caught →",
@@ -254,7 +254,7 @@ export const en = {
           years: "2021 — now",
           role: "Staff Software Engineer",
           org: "sunday, restaurant payments · fully remote from the Alps",
-          line: "Designed the initial platform (domain-driven services, CQRS, event-driven), led the internal tooling team, and pioneered AI-augmented engineering: IDE agents, CI agents for review and security, in-house MCP servers.",
+          line: "Designed the initial platform (domain-driven services, CQRS, event-driven), led the internal tooling team, built a reconciliation engine scored at every version on frozen production days, and pioneered AI-augmented engineering: IDE agents, CI agents for review and security, in-house MCP servers.",
         },
         octo: {
           years: "2018 — 2021",
@@ -392,7 +392,7 @@ export const en = {
     tags: {
       practices: ["eXtreme Programming", "Domain-Driven Design", "CQRS & event-driven", "TDD, Clean Code"],
       stack: ["Kotlin", "Java", "Spring", "TypeScript", "React", "Python", "PostgreSQL", "PHP", "C#", "C++", "Fortran", "Ada"],
-      ai: ["Claude Code: plugins, hooks, skills, Agent SDK", "MCP servers, tool design for agents", "LLM-as-judge evals, calibrated on human reviews", "Parallel agent fleets: guardrails, quotas, token cost"],
+      ai: ["Claude Code: plugins, hooks, skills, Agent SDK", "MCP servers, tool design for agents", "Evals: frozen production replays, non-regression, calibrated LLM judge", "Parallel agent fleets: guardrails, quotas, token cost"],
     },
     leadership: "Team motivation and engagement; purpose, continuous improvement, breakthrough innovation.",
     languages: "French, native · English, fluent (daily in remote, international teams)",
@@ -420,7 +420,7 @@ export const en = {
               "a complex POS integration (Spain).",
             ],
           },
-          "Financial platform: reliability and reconciliation of payment flows; a codebase rebuilt by a continuous AI agent.",
+          "Evaluation-driven reconciliation engine: agents generate variants of it at will; each is scored on 12 frozen days of production data and on a non-regression set that grows with every new business case.",
           "Pickup & delivery: from 6 to 70 restaurants in 3 months (2026).",
           {
             text: "Led internal tooling:",
@@ -447,7 +447,7 @@ export const en = {
         years: "2023 — present",
         place: "tisseyre.dev",
         bullets: [
-          "Jarvis, a layer above my coding agents: Mac app, daemon, 23 Claude Code plugins, 56 frugal CLIs; 1,006 commits in 3 weeks; process launch from 255 ms to 2 ms.",
+          "Jarvis, a layer above my coding agents: Mac app, daemon, 23 Claude Code plugins, 56 frugal CLIs; 1,006 commits in 3 weeks; every night, an agent changes the rules based on the day’s frictions, recounted seven days later.",
           "Proof-based review: an independent LLM judge rates each agent commit. 565 commits across 35 repos, $0.14 each; recalibrated on my own reviews.",
           "tanpi, a self-repairing maths tutor used in a real class: 10,957 generated exercises, tailored to each student's interests; a student's flag sends the exercise to an agent that fixes it.",
           "School apps for my two teenagers: portals, homework and textbooks in one place, so agents tailor revision; my daughter reshaped her app by talking to it.",

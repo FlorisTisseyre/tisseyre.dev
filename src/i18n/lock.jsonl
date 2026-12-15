@@ -7,7 +7,7 @@
 {"id":"articles/prove-it","fr":"ae14f1967ae8"}
 {"id":"articles/show-dont-write","fr":"7b78c1fdbd04"}
 {"id":"articles/software-that-bends","fr":"ce041cabd229"}
-{"id":"articles/supervised-improvement","fr":"f0ddcbdbf575"}
+{"id":"articles/supervised-improvement","fr":"0995055d620d","at":"ac410f4d8fb8ca2cece85f2affbd4f0985e1043b"}
 {"id":"articles/temporary-interfaces","fr":"ae10402d40ed"}
 {"id":"articles/why-receipts","fr":"1dc85feebc31"}
 {"id":"book/book","fr":"82f4647372c6","at":"1b1de4cbef9512eaff7ea03f5f3662d784e40252"}
@@ -30,7 +30,7 @@
 {"id":"book/proposals","fr":"9e396ec724a8","at":"1b1de4cbef9512eaff7ea03f5f3662d784e40252"}
 {"id":"cases/_template","fr":"d49b0cebc7c5","at":"43ece39473b91d765f1307b99779d7a090baf0dd"}
 {"id":"cases/atelier","fr":"f0f4d3da6228"}
-{"id":"cases/jarvis","fr":"9975889e3c86"}
+{"id":"cases/jarvis","fr":"9bd575b05380","at":"ac410f4d8fb8ca2cece85f2affbd4f0985e1043b"}
 {"id":"cases/method","fr":"c9eccc070459"}
 {"id":"cases/proof-review","fr":"e8e1a60132e0"}
 {"id":"cases/tanpi","fr":"7926298e7818"}
@@ -114,6 +114,7 @@
 {"id":"receipt:jarvis-commits","fr":"8420baa14c65"}
 {"id":"receipt:jarvis-daemon","fr":"464d2053da0d"}
 {"id":"receipt:jarvis-demo-data","fr":"f908cad93ea0"}
+{"id":"receipt:jarvis-dream","fr":"ab4805233d4d","at":"ac410f4d8fb8ca2cece85f2affbd4f0985e1043b"}
 {"id":"receipt:jarvis-gap","fr":"d0c51b040a18"}
 {"id":"receipt:jarvis-harness-inbox","fr":"ee610a635b10"}
 {"id":"receipt:jarvis-mods","fr":"84d80407f7b3"}
@@ -273,7 +274,7 @@
 {"id":"ui:cv.jobs.0.bullets.1.sub.1","fr":"c136e420ae9b"}
 {"id":"ui:cv.jobs.0.bullets.1.sub.2","fr":"a00c468e593d"}
 {"id":"ui:cv.jobs.0.bullets.1.text","fr":"d1a16cbd3f47"}
-{"id":"ui:cv.jobs.0.bullets.2","fr":"b18ffd858d09"}
+{"id":"ui:cv.jobs.0.bullets.2","fr":"e9dd6205ff7a","at":"ac410f4d8fb8ca2cece85f2affbd4f0985e1043b"}
 {"id":"ui:cv.jobs.0.bullets.3","fr":"0c1724741e8b"}
 {"id":"ui:cv.jobs.0.bullets.4.sub.0","fr":"08a3c71d3431"}
 {"id":"ui:cv.jobs.0.bullets.4.sub.1","fr":"89ce14a9db36"}
@@ -289,7 +290,7 @@
 {"id":"ui:cv.jobs.0.place","fr":"5519cf05390e"}
 {"id":"ui:cv.jobs.0.role","fr":"cb5269c6e353","at":"2544398c22c919d6cebc948a6e9b08ec96caaa61"}
 {"id":"ui:cv.jobs.0.years","fr":"d39dd648b1a5"}
-{"id":"ui:cv.jobs.1.bullets.0","fr":"365f854ae4dc"}
+{"id":"ui:cv.jobs.1.bullets.0","fr":"9b5889304541","at":"ac410f4d8fb8ca2cece85f2affbd4f0985e1043b"}
 {"id":"ui:cv.jobs.1.bullets.1","fr":"52ddd608bf45"}
 {"id":"ui:cv.jobs.1.bullets.2","fr":"747aa8824e56"}
 {"id":"ui:cv.jobs.1.bullets.3","fr":"fa0453a03eeb"}
@@ -366,7 +367,7 @@
 {"id":"ui:cv.tagline","fr":"77c248fc68cd"}
 {"id":"ui:cv.tags.ai.0","fr":"65ebe7a56383"}
 {"id":"ui:cv.tags.ai.1","fr":"212616a0123c"}
-{"id":"ui:cv.tags.ai.2","fr":"a6c30a398966"}
+{"id":"ui:cv.tags.ai.2","fr":"902fad08fb84","at":"ac410f4d8fb8ca2cece85f2affbd4f0985e1043b"}
 {"id":"ui:cv.tags.ai.3","fr":"1cc6c4ed48dc"}
 {"id":"ui:cv.tags.practices.0","fr":"08d5437ac665"}
 {"id":"ui:cv.tags.practices.1","fr":"d6dd31e8745c"}
@@ -483,7 +484,7 @@
 {"id":"ui:home.career.roles.octo.org","fr":"1f9fabf532aa"}
 {"id":"ui:home.career.roles.octo.role","fr":"aa1509cbaddd"}
 {"id":"ui:home.career.roles.octo.years","fr":"4b51e19a9c92"}
-{"id":"ui:home.career.roles.scaleup.line","fr":"2ffb0fd864d1"}
+{"id":"ui:home.career.roles.scaleup.line","fr":"769239f717eb","at":"ac410f4d8fb8ca2cece85f2affbd4f0985e1043b"}
 {"id":"ui:home.career.roles.scaleup.org","fr":"0e7f5b6fdc3e"}
 {"id":"ui:home.career.roles.scaleup.role","fr":"cb5269c6e353","at":"2544398c22c919d6cebc948a6e9b08ec96caaa61"}
 {"id":"ui:home.career.roles.scaleup.years","fr":"d39dd648b1a5"}
@@ -583,9 +584,9 @@
 {"id":"ui:home.ledger.entries.proofs.figure","fr":"d6b25b04e029"}
 {"id":"ui:home.ledger.entries.proofs.text","fr":"01e5dd04cd73"}
 {"id":"ui:home.ledger.entries.proofs.unit","fr":"dd29ecf524b0"}
-{"id":"ui:home.ledger.entries.tokens.figure","fr":"6f83a307252e"}
-{"id":"ui:home.ledger.entries.tokens.text","fr":"f92c1ae9081b"}
-{"id":"ui:home.ledger.entries.tokens.unit","fr":"d5d8946ac8e4"}
+{"id":"ui:home.ledger.entries.recon.figure","fr":"b7eb99d0d566","at":"ac410f4d8fb8ca2cece85f2affbd4f0985e1043b"}
+{"id":"ui:home.ledger.entries.recon.text","fr":"8f6e8a5c6a7a","at":"ac410f4d8fb8ca2cece85f2affbd4f0985e1043b"}
+{"id":"ui:home.ledger.entries.recon.unit","fr":"dd29ecf524b0","at":"ac410f4d8fb8ca2cece85f2affbd4f0985e1043b"}
 {"id":"ui:home.ledger.label","fr":"d79e3919c1cf"}
 {"id":"ui:home.ledger.more","fr":"f287182d7628"}
 {"id":"ui:home.ledger.title","fr":"49bed97adc6f"}

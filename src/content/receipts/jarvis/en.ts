@@ -121,6 +121,13 @@ export const en: Partial<Record<keyof typeof facts, ProofText>> = {
     method: "feat(app) commits counted from 23 Nov to 9 Dec 2026",
     ref: "first commit jarvis dad3461 (23 Nov)",
   },
+  "jarvis-dream": {
+    claim: "Since 24 Nov 2026, every night, an agent rereads the frictions of the day's sessions (my corrections, hook blocks, repeated errors) and proposes 3 changes at most: a rule, or a ticket when code is needed. Each records how many times its friction appeared. Seven days later, it recounts: fewer than before, the change held; otherwise it is withdrawn or rewritten. As of 15 Dec: 35 changes, 22 rejudged; 9 of the 11 rule changes brought their friction down, against 3 of the 11 tickets, which are still waiting for their code.",
+    chip: "register",
+    source: "Jarvis repository: the night task's instruction and the register of changes, with their starting count and their seven-day verdict",
+    method: "Register lines as of 15 Dec 2026, counted by verdict and by target (rule or ticket).",
+    ref: "jarvis f5492e1 (23 Nov)",
+  },
   "popper-killed": {
     claim: "Popper, a mod where a reviewer model judged each step of an agent's work in a side panel, was built in 5 commits on 9 Oct 2026 from 09:53 and deleted on 10 Oct at 10:33: about 25 hours. My reasons, typed that morning: steps collapsed as soon as they needed adjusting; refusing commits broke the reviewer that did add value; the panel was mostly noise, “one more window where an LLM spills text”; and it burned my quota.",
     chip: "git log",
