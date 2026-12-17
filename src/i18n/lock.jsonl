@@ -7,7 +7,7 @@
 {"id":"articles/prove-it","fr":"ae14f1967ae8"}
 {"id":"articles/show-dont-write","fr":"7b78c1fdbd04"}
 {"id":"articles/software-that-bends","fr":"ce041cabd229"}
-{"id":"articles/supervised-improvement","fr":"0995055d620d","at":"ac410f4d8fb8ca2cece85f2affbd4f0985e1043b"}
+{"id":"articles/supervised-improvement","fr":"166fbb6c83ba","at":"789b08e59105eab068a08f45c0192bcbc848179a"}
 {"id":"articles/temporary-interfaces","fr":"ae10402d40ed"}
 {"id":"articles/why-receipts","fr":"1dc85feebc31"}
 {"id":"book/book","fr":"82f4647372c6","at":"1b1de4cbef9512eaff7ea03f5f3662d784e40252"}
@@ -169,6 +169,7 @@
 {"id":"receipt:recon-ab","fr":"5f09ca834df9"}
 {"id":"receipt:recon-cadence","fr":"6d0e148ef162"}
 {"id":"receipt:recon-cases","fr":"a4b6e1ec454d"}
+{"id":"receipt:recon-live","fr":"9b4e25a70e2f","at":"789b08e59105eab068a08f45c0192bcbc848179a"}
 {"id":"receipt:recon-moving-day","fr":"07cc6871e6ed"}
 {"id":"receipt:recon-replay","fr":"61d93874eb44"}
 {"id":"receipt:ref-evals","fr":"62a37ae01750"}
@@ -274,7 +275,7 @@
 {"id":"ui:cv.jobs.0.bullets.1.sub.1","fr":"c136e420ae9b"}
 {"id":"ui:cv.jobs.0.bullets.1.sub.2","fr":"a00c468e593d"}
 {"id":"ui:cv.jobs.0.bullets.1.text","fr":"d1a16cbd3f47"}
-{"id":"ui:cv.jobs.0.bullets.2","fr":"e9dd6205ff7a","at":"ac410f4d8fb8ca2cece85f2affbd4f0985e1043b"}
+{"id":"ui:cv.jobs.0.bullets.2","fr":"203251e611fb","at":"789b08e59105eab068a08f45c0192bcbc848179a"}
 {"id":"ui:cv.jobs.0.bullets.3","fr":"0c1724741e8b"}
 {"id":"ui:cv.jobs.0.bullets.4.sub.0","fr":"08a3c71d3431"}
 {"id":"ui:cv.jobs.0.bullets.4.sub.1","fr":"89ce14a9db36"}

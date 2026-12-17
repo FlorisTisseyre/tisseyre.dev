@@ -420,7 +420,7 @@ export const en = {
               "a complex POS integration (Spain).",
             ],
           },
-          "Evaluation-driven reconciliation engine: agents generate variants of it at will; each is scored on 12 frozen days of production data and on a non-regression set that grows with every new business case.",
+          "Evaluation-driven reconciliation engine: agents generate variants of it at will; each is scored on 12 frozen days of production data and on a non-regression set that grows with every new business case. Piloted in April, in production in all of sunday’s restaurants in December.",
           "Pickup & delivery: from 6 to 70 restaurants in 3 months (2026).",
           {
             text: "Led internal tooling:",

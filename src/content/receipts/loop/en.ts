@@ -82,6 +82,12 @@ export const en: Partial<Record<keyof typeof facts, ProofText>> = {
     method: "git tag -l 'v0.*' --sort=creatordate.",
     access: "Private work repository",
   },
+  "recon-live": {
+    claim: "AI Reconciliation “finds the root cause of every gap between sunday payments and the POS”. “Launched in April on selected venues. Now live for every restaurant.” At Dishoom: “For the servers, they leave their shift happy, on time.”",
+    chip: "sunday CEO",
+    source: "Victor Lugger, CEO of sunday, LinkedIn post of 7 Dec 2026",
+    method: "Public post read on 17 Dec 2026.",
+  },
   "atelier-observe-sources": {
     claim: "To improve the novelist's agent, my development agent reads three things: the raw transcripts of her agent's sessions (19 from 21 to 28 Oct), the state of the studio's conversations, and the book's git history, where each version carries the message that asked for it (1,223 commits with that trailer).",
     chip: "sources",
