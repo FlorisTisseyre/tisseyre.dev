@@ -245,6 +245,7 @@ export const receiptGates = {
   "recon-ab": "employer-contract",
   "recon-moving-day": "employer-contract",
   "recon-cadence": "employer-contract",
+  "recon-live": "employer-contract",
   "atelier-observe-sources": "user-consent",
   "atelier-compaction": "user-consent",
   "atelier-delete": "user-consent",

@@ -16,6 +16,7 @@ export const facts = {
   "recon-ab": { checked: "2026-10-29", strength: "artifact" },
   "recon-moving-day": { checked: "2026-10-29", strength: "measured" },
   "recon-cadence": { checked: "2026-10-29", strength: "measured" },
+  "recon-live": { checked: "2026-12-17", strength: "artifact", href: "https://www.linkedin.com/posts/victorlugger_at-1140pm-a-restaurant-manager-is-still-ugcPost-7535670839552180224-JCGE/", access: "public" },
   "atelier-observe-sources": { checked: "2026-10-29", strength: "artifact", access: "private-repo" },
   "atelier-compaction": { checked: "2026-10-29", strength: "measured", access: "private-repo" },
   "atelier-delete": { checked: "2026-10-29", strength: "artifact", access: "private-repo" },

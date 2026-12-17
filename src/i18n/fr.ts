@@ -418,7 +418,7 @@ export const fr = {
               "une intégration POS complexe (Espagne).",
             ],
           },
-          "Moteur de réconciliation piloté par l’évaluation : les agents en génèrent des variantes à volonté ; chacune est notée sur 12 journées figées de données de production et sur un jeu de non-régression qui grandit à chaque nouveau cas métier.",
+          "Moteur de réconciliation piloté par l’évaluation : les agents en génèrent des variantes à volonté ; chacune est notée sur 12 journées figées de données de production et sur un jeu de non-régression qui grandit à chaque nouveau cas métier. Pilote en avril, en production dans tous les restaurants de sunday en décembre.",
           "Retrait et livraison : de 6 à 70 restaurants en 3 mois (2026).",
           {
             text: "Direction de l’outillage interne :",
